@@ -1,4 +1,4 @@
-# ProjectFlow – Project Management & Issue Tracking System
+# ProjectFlow - Project Management & Issue Tracking System
 
 A Django-based web application for managing projects, tasks, issues, sprints, comments, team users, and reports.
 

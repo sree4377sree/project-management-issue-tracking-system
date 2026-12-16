@@ -2,12 +2,21 @@
 
 A Django-based web application for managing projects, tasks, issues, sprints, comments, team users, and reports.
 
+## Live Demo
+
+- **Live URL:** https://project-management-issue-tracking-system-cnmr.onrender.com/login/
+- **Register:** https://project-management-issue-tracking-system-cnmr.onrender.com/register/
+
 ## Tech Stack
 
 - **Backend:** Python, Django 6.1.2, Django REST Framework
 - **Frontend:** Django Templates, HTML, CSS, JavaScript (Tailwind CDN / Material Symbols on some pages)
 - **Database:** MySQL (default), PostgreSQL supported via `DATABASE_URL` (for deployment)
 - **Other:** WhiteNoise (static files), Gunicorn (production server), OpenPyXL (Excel export)
+
+## Screenshots
+
+_Add screenshots here (Home, Login, Dashboard, Projects, Sprint Board, Reports)._
 
 ## Main Features
 

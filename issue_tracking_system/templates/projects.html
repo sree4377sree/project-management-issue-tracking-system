@@ -1,0 +1,306 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}Projects | ProjectFlow{% endblock %}
+{% block body_class %}{% endblock %}
+{% block extra_head %}
+    
+    
+    
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=12" />
+    <style>
+      html, body {
+        min-height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        background: var(--bg);
+        font-family: Arial, Helvetica, sans-serif;
+        color: var(--heading);
+      }
+      .dashboard-container {
+        flex: 1 0 auto;
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 28px 24px 60px;
+        width: 100%;
+      }
+      .projects-table-container {
+        background: var(--surface);
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        margin-top: 25px;
+      }
+      .projects-header-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+      .btn-new-project {
+        background: var(--primary);
+        color: white;
+        padding: 10px 18px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn-new-project:hover {
+        background: var(--primary-hover);
+      }
+      .project-actions {
+        white-space: nowrap;
+      }
+      .project-actions .action-link {
+        margin-right: 12px;
+      }
+      .action-link {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--primary);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .action-link:hover {
+        text-decoration: underline;
+      }
+      .action-link.delete {
+        color: var(--err-text);
+      }
+      .delete-form {
+        display: inline;
+        margin: 0;
+      }
+      .messages {
+        margin-top: 20px;
+      }
+      .alert {
+        padding: 12px 18px;
+        border: 1px solid var(--ok-border);
+        border-radius: 10px;
+        background: var(--ok-bg);
+        color: var(--ok-text);
+        font-size: 14px;
+      }
+      .alert.error {
+        border-color: var(--err-bg);
+        background: var(--err-bg);
+        color: var(--err-text);
+      }
+      .status-pill {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+      }
+      .status-active { background: var(--primary-soft); color: var(--primary-hover); }
+      .status-completed { background: var(--ok-bg); color: var(--ok-text); }
+      .status-on-hold { background: var(--warn-bg); color: var(--warn-text); }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th, td {
+        padding: 14px 16px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+      }
+      th {
+        color: var(--text);
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      td {
+        font-size: 14px;
+        color: var(--heading);
+      }
+      /* Global Site Footer */
+      .site-footer {
+        flex-shrink: 0;
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        width: 100%;
+        padding: 24px 0;
+      }
+      .footer-container {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .footer-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .footer-tagline {
+        color: var(--text);
+        font-size: 13px;
+        border-left: 1px solid var(--border);
+        padding-left: 14px;
+        margin: 0;
+      }
+      .footer-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .footer-links a {
+        text-decoration: none;
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 500;
+        transition: color 0.15s ease;
+      }
+      .footer-links a:hover {
+        color: var(--primary);
+      }
+      .footer-bottom {
+        border-top: 1px solid var(--surface-2);
+        padding-top: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--muted);
+        font-size: 12px;
+      }
+    </style>
+{% endblock %}
+
+{% block content %}
+<header class="topbar">
+      {% include 'partials/brand.html' %}
+
+      <nav class="navigation">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'projects' %}" class="active">Projects</a>
+        <a href="{% url 'issues' %}">Sprint Board</a>
+        </nav>
+
+      <div class="header-right">
+        <form action="{% url 'search' %}" method="get" style="display: flex; margin: 0;">
+          <input type="search" name="q" placeholder="Search projects..." />
+        </form>
+        {% if request.session.user_id %}
+          <a href="{% url 'dashboard' %}" class="profile" style="text-decoration: none; color: inherit;">
+            <span>👤</span>
+            <span>{{ request.session.user_name }}</span>
+          </a>
+          <a href="{% url 'logout' %}" style="text-decoration: none; color: var(--priority-high); font-weight: 600; font-size: 13px;">Logout</a>
+        {% else %}
+          <a href="{% url 'login' %}" class="profile" style="text-decoration: none; color: inherit;">
+            <span>👤</span>
+            <span>Login</span>
+          </a>
+        {% endif %}
+      </div>
+</header>
+
+    <main class="dashboard-container">
+      <div class="dashboard-heading">
+        <div>
+          <h1>Projects Management</h1>
+          <p>Organize, track, and manage all your active projects.</p>
+        </div>
+      </div>
+
+      {% if messages %}
+        <div class="messages">
+          {% for message in messages %}
+            <div class="alert {{ message.tags }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <section class="projects-table-container">
+        <div class="projects-header-actions">
+          <h2>All Projects ({{ projects.count|default:1 }})</h2>
+          <a href="{% url 'create_project' %}" class="btn-new-project">+ New Project</a>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Project Name</th>
+              <th>Status</th>
+              <th>Manager</th>
+              <th>Start Date</th>
+              <th>End Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for project in projects %}
+            <tr>
+              <td><strong>{{ project.project_name }}</strong></td>
+              <td><span class="status-pill status-active">{{ project.status }}</span></td>
+              <td>{{ project.manager.full_name|default:"Elena Vance" }}</td>
+              <td>{{ project.start_date|default:"Oct 14, 2026" }}</td>
+              <td>{{ project.end_date|default:"Nov 28, 2026" }}</td>
+              <td class="project-actions">
+                <a href="{% url 'project_detail' project.project_id %}" class="action-link">View</a>
+                <a href="{% url 'edit_project' project.project_id %}" class="action-link">Edit</a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td><strong>Phoenix Platform (Core)</strong></td>
+              <td><span class="status-pill status-active">In Progress</span></td>
+              <td>Elena Vance</td>
+              <td>Oct 14, 2026</td>
+              <td>Nov 28, 2026</td>
+              <td>
+                <span style="color: var(--muted);">—</span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <!-- Global Site Footer -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="{% url 'home' %}" class="brand" style="font-size: 18px; text-decoration: none; color: inherit;">
+              <span class="brand-icon" style="width: 30px; height: 30px; font-size: 15px;">P</span>
+              <span>ProjectFlow</span>
+            </a>
+            <p class="footer-tagline">Enterprise Project Management & Issue Tracking System</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© {% now "Y" %} ProjectFlow. All rights reserved.</p>
+          <span>Enterprise Edition v2.4</span>
+        </div>
+      </div>
+    </footer>
+{% endblock %}

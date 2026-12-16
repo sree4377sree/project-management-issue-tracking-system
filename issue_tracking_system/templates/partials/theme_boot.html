@@ -1,0 +1,6 @@
+{% load static %}
+{% comment %}
+Design system loader. ProjectHub is dark-mode only, so the theme is fixed
+in base.html (data-theme="dark") and no theme script is needed.
+{% endcomment %}
+<link rel="stylesheet" href="{% static 'css/theme.css' %}?v=12" />

@@ -1,0 +1,59 @@
+<div
+  class="issue-card bg-surface-container-lowest border border-outline-variant hover:border-outline p-3 rounded-lg shadow-sm hover:shadow transition-all cursor-pointer group"
+  draggable="true"
+  data-issue-id="{{ issue.issue_id }}"
+  data-key="ISS-{{ issue.issue_id }}"
+  data-priority="{{ issue.priority }}"
+  data-assignee="{{ issue.assigned_to.full_name|default:'Unassigned' }}"
+  data-title="{{ issue.issue_title }}"
+  data-tags="{{ issue.project.project_name }}"
+  data-project="{{ issue.project.project_name }}"
+  data-status="{{ issue.status }}"
+  data-description="{{ issue.description|default:''|truncatechars:700 }}"
+  data-url="{% url 'edit_issue' issue.issue_id %}"
+  data-status-url="{% url 'update_issue_status' issue.issue_id %}"
+>
+  <div class="flex items-center justify-between mb-1.5">
+    <div class="flex items-center space-x-1.5">
+      {% if issue.status == 'Resolved' or issue.status == 'Closed' %}
+        <span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+      {% elif issue.status == 'In Progress' %}
+        <span class="material-symbols-outlined text-primary text-[16px]">radio_button_checked</span>
+      {% else %}
+        <span class="material-symbols-outlined text-error text-[16px]">bug_report</span>
+      {% endif %}
+      <span class="text-label-sm font-label-sm text-primary font-semibold">ISS-{{ issue.issue_id }}</span>
+    </div>
+    {% if issue.priority == 'Critical' %}
+      <span class="material-symbols-outlined text-error text-[16px]">keyboard_double_arrow_up</span>
+    {% elif issue.priority == 'High' %}
+      <span class="material-symbols-outlined text-error text-[16px]">keyboard_arrow_up</span>
+    {% elif issue.priority == 'Medium' %}
+      <span class="material-symbols-outlined text-tertiary text-[16px]">drag_handle</span>
+    {% else %}
+      <span class="material-symbols-outlined text-outline text-[16px]">keyboard_arrow_down</span>
+    {% endif %}
+  </div>
+
+  <h3 class="text-body-md font-body-md text-on-surface font-medium leading-snug line-clamp-2 mb-2 group-hover:text-primary transition-colors">
+    {{ issue.issue_title }}
+  </h3>
+
+  <div class="flex items-center gap-1.5 mb-2.5 flex-wrap">
+    <span class="px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-surface-container text-on-surface-variant">
+      {{ issue.project.project_name }}
+    </span>
+    {% if issue.priority == 'Critical' %}
+      <span class="px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-error-container text-on-error-container font-semibold">Critical</span>
+    {% endif %}
+  </div>
+
+  <div class="flex items-center justify-between pt-2 border-t border-outline-variant/40">
+    <span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed font-semibold">
+      {{ issue.priority }}
+    </span>
+    <span class="text-xs text-outline font-medium">
+      {{ issue.assigned_to.full_name|default:"Unassigned" }}
+    </span>
+  </div>
+</div>

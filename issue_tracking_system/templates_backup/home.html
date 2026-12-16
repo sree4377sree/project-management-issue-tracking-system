@@ -1,0 +1,333 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="ProjectHub keeps your projects, tasks, and issues in one place."
+    />
+    <title>ProjectHub | Project &amp; Issue Management</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div
+        class="nav-container"
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 24px;
+          max-width: 1240px;
+          margin: 0 auto;
+          padding: 0 24px;
+        "
+      >
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            min-width: 0;
+          "
+        >
+          {% include 'partials/brand.html' %}
+          <nav class="nav-links" aria-label="Main navigation">
+            <a href="#features">Features</a>
+            <a href="#about">About Us</a>
+          </nav>
+        </div>
+
+        {% if request.session.user_id %}
+        <div
+          class="nav-actions"
+          style="
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            white-space: nowrap;
+          "
+        >
+          <a href="{% url 'logout' %}" class="btn btn-ghost">Logout</a>
+          <a href="{% url 'dashboard' %}" class="btn btn-primary">Dashboard</a>
+        </div>
+        {% endif %}
+      </div>
+    </header>
+
+    <main>
+      {% if messages %}
+      <div style="max-width: 1120px; margin: 16px auto 0; padding: 0 24px">
+        {% for message in messages %}
+        <div
+          style="padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-size: 14px; {% if message.tags == 'error' %}background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;{% elif message.tags == 'success' %}background:#f0fdf4; color:#166534; border:1px solid #bbf7d0;{% else %}background:#eff6ff; color:#1e40af; border:1px solid #bfdbfe;{% endif %}"
+        >
+          {{ message }}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">Project &amp; Issue Management</span>
+          <h1>Manage Your Projects Smarter</h1>
+          <p class="hero-text">
+            ProjectHub brings projects, tasks and issues into one shared
+            workspace — so teams can plan clearly, track delivery and fix
+            problems faster.
+          </p>
+
+          <div class="hero-actions">
+            <a href="{% url 'register' %}" class="btn btn-primary btn-lg">
+              Get Started
+            </a>
+          </div>
+
+          <ul class="hero-points">
+            <li>End-to-end project tracking</li>
+            <li>Issue management built-in</li>
+            <li>Simple team collaboration</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="mock-window">
+            <div class="mock-titlebar">
+              <span class="mock-dot"></span>
+              <span class="mock-dot"></span>
+              <span class="mock-dot"></span>
+              <p>Project management overview</p>
+            </div>
+
+            <div class="mock-stats">
+              <div class="mock-stat">
+                <span>Projects</span>
+                <strong>12</strong>
+              </div>
+              <div class="mock-stat">
+                <span>Open issues</span>
+                <strong>8</strong>
+              </div>
+              <div class="mock-stat">
+                <span>Completed</span>
+                <strong>34</strong>
+              </div>
+            </div>
+
+            <div class="mock-panel">
+              <div class="mock-panel-head">
+                <strong>Website redesign</strong>
+                <span>72%</span>
+              </div>
+              <div class="mock-track">
+                <div class="mock-fill" style="width: 72%"></div>
+              </div>
+              <p>18 of 25 tasks completed</p>
+            </div>
+
+            <div class="mock-panel">
+              <div class="mock-panel-head">
+                <strong>API integration</strong>
+                <span>45%</span>
+              </div>
+              <div class="mock-track">
+                <div class="mock-fill mock-fill-alt" style="width: 45%"></div>
+              </div>
+              <p>9 of 20 tasks completed</p>
+            </div>
+
+            <div class="mock-list">
+              <div class="mock-row">
+                <span class="mock-indicator amber"></span>
+                <span>Fix login redirect</span>
+                <span class="mock-badge high">High</span>
+              </div>
+              <div class="mock-row">
+                <span class="mock-indicator blue"></span>
+                <span>Update dashboard cards</span>
+                <span class="mock-badge medium">Medium</span>
+              </div>
+              <div class="mock-row">
+                <span class="mock-indicator green"></span>
+                <span>Write release notes</span>
+                <span class="mock-badge low">Low</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="section" id="features">
+        <div class="section-heading">
+          <span class="eyebrow">Everything in one workspace</span>
+          <h2>Built for the way teams actually work</h2>
+          <p>
+            Replace scattered spreadsheets and chat threads with a single source
+            of truth for delivery.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                />
+              </svg>
+            </div>
+            <h3>Project Management</h3>
+            <p>
+              Organize work into projects, assign managers, set timelines and
+              track status from kickoff to completion.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M9 11l3 3L22 4" />
+                <path
+                  d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"
+                />
+              </svg>
+            </div>
+            <h3>Task Management</h3>
+            <p>
+              Create tasks, assign owners, set priorities and due dates, and
+              move work through your delivery pipeline.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 9v4" />
+                <path d="M12 17h.01" />
+                <path
+                  d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"
+                />
+              </svg>
+            </div>
+            <h3>Issue Tracking</h3>
+            <p>
+              Capture bugs and blockers, prioritize them, assign them and keep
+              delivery unblocked.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <h3>Team Collaboration</h3>
+            <p>
+              Keep managers, developers, testers and clients aligned on every
+              task and issue.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 3v18h18" />
+                <path d="M7 15l4-5 3 3 5-7" />
+              </svg>
+            </div>
+            <h3>Progress Monitoring</h3>
+            <p>
+              See project health, workload and open issues at a glance with live
+              dashboards.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section class="section" id="about">
+        <div class="section-heading">
+          <span class="eyebrow">About Us</span>
+          <h2>ProjectHub — the smarter way to deliver projects</h2>
+          <p>
+            Project and issue management for teams that want clear ownership,
+            visible progress and fewer surprises. One place to plan work, track
+            delivery and resolve problems.
+          </p>
+        </div>
+      </section>
+
+      <div class="cta-band">
+        <div class="cta-inner">
+          <h2>Ready to ship with confidence?</h2>
+          <p>Create an account and get your team aligned in minutes.</p>
+          <div class="hero-actions" style="justify-content: center">
+            <a href="{% url 'register' %}" class="btn btn-primary btn-lg"
+              >Get Started</a
+            >
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a href="{% url 'home' %}" class="brand brand-small">
+          <span class="brand-mark">P</span>
+          <span>ProjectHub</span>
+        </a>
+        <div
+          style="display: flex; gap: 18px; flex-wrap: wrap; align-items: center"
+        >
+          <span>Contact: hello@projecthub.com</span>
+          <span>+1 (555) 0199</span>
+        </div>
+        <p>© {% now "Y" %} ProjectHub. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,391 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}Registration | ProjectFlow{% endblock %}
+{% block body_class %}{% endblock %}
+{% block extra_head %}
+    
+    
+    
+    <link rel="stylesheet" href="{% static 'css/register.css' %}?v=12" />
+    <style>
+      /* Layout with persistent Header & Footer */
+      html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        display: flex !important;
+        flex-direction: column !important;
+        min-height: 100vh !important;
+        background:
+          radial-gradient(circle at 15% 20%, rgba(117, 201, 237, 0.22), transparent 45%),
+          radial-gradient(circle at 85% 80%, rgba(117, 201, 237, 0.15), transparent 45%),
+          var(--bg) !important;
+        padding: 0 !important;
+        font-family: Arial, Helvetica, sans-serif;
+        color: var(--heading);
+      }
+
+      /* Global Site Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: var(--surface-glass);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        width: 100%;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      }
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+        height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .brand-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: var(--heading);
+        font-size: 21px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .brand-mark {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+        color: var(--on-primary);
+        font-size: 20px;
+        font-weight: 800;
+        box-shadow: 0 4px 10px rgba(3, 105, 161, 0.25);
+      }
+      .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+      .nav-menu a {
+        text-decoration: none;
+        color: var(--text);
+        font-size: 14px;
+        font-weight: 600;
+        transition: color 0.15s ease;
+      }
+      .nav-menu a:hover {
+        color: var(--primary-hover);
+      }
+      /* Locked nav items shown to anonymous visitors */
+      .nav-locked {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 600;
+        opacity: 0.55;
+        cursor: not-allowed;
+        user-select: none;
+      }
+      .nav-lock-icon {
+        width: 12px;
+        height: 12px;
+        flex: 0 0 auto;
+      }
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .btn-nav-ghost {
+        color: var(--primary-hover);
+        background: var(--primary-soft);
+        border: 1px solid var(--border);
+        padding: 8px 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        transition: all 0.15s ease;
+      }
+      .btn-nav-ghost:hover {
+        background: var(--primary-soft);
+      }
+      .btn-nav-primary {
+        background: var(--primary);
+        color: var(--on-primary);
+        padding: 9px 18px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+        transition: all 0.15s ease;
+      }
+      .btn-nav-primary:hover {
+        background: var(--primary-hover);
+        transform: translateY(-1px);
+      }
+
+      /* Main Content Area */
+      .main-content {
+        flex: 1 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 48px 16px;
+        width: 100%;
+      }
+      .register-container {
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+      }
+
+      /* Global Site Footer */
+      .site-footer {
+        flex-shrink: 0;
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        width: 100%;
+        padding: 28px 0;
+        margin-top: auto;
+      }
+      .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .footer-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .footer-tagline {
+        color: var(--text);
+        font-size: 13px;
+        border-left: 1px solid var(--border);
+        padding-left: 14px;
+        margin: 0;
+      }
+      .footer-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .footer-links a {
+        text-decoration: none;
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 500;
+        transition: color 0.15s ease;
+      }
+      .footer-links a:hover {
+        color: var(--primary);
+      }
+      .footer-bottom {
+        border-top: 1px solid var(--surface-2);
+        padding-top: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      @media (max-width: 768px) {
+        .nav-container {
+          flex-wrap: wrap;
+          height: auto;
+          padding: 10px 16px;
+          gap: 10px;
+        }
+        .nav-menu {
+          order: 3;
+          width: 100%;
+          gap: 16px;
+          overflow-x: auto;
+          padding-bottom: 4px;
+          scrollbar-width: none;
+        }
+        .nav-menu::-webkit-scrollbar {
+          display: none;
+        }
+        .nav-menu a,
+        .nav-locked {
+          white-space: nowrap;
+          font-size: 13px;
+        }
+        .footer-top {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .footer-tagline {
+          border-left: none;
+          padding-left: 0;
+        }
+      }
+    </style>
+{% endblock %}
+
+{% block content %}
+<!-- Top Global Header -->
+    <header class="site-header">
+      <div class="nav-container">
+        {% include 'partials/brand.html' %}
+
+        <nav class="nav-menu">
+          <a href="{% url 'home' %}">Home</a>
+          {% if request.session.user_id %}
+            <a href="{% url 'projects' %}">Projects</a>
+            <a href="{% url 'issues' %}">Sprint Board</a>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+          {% else %}
+            <span class="nav-locked" aria-disabled="true" title="Sign in to access Projects">
+              Projects
+              <svg class="nav-lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+            </span>
+            <span class="nav-locked" aria-disabled="true" title="Sign in to access Sprint Board">
+              Sprint Board
+              <svg class="nav-lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+            </span>
+            <span class="nav-locked" aria-disabled="true" title="Sign in to access Tasks">
+              Tasks
+              <svg class="nav-lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+            </span>
+            <span class="nav-locked" aria-disabled="true" title="Sign in to access Dashboard">
+              Dashboard
+              <svg class="nav-lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+            </span>
+          {% endif %}
+        </nav>
+
+        <div class="header-actions">
+          {% if request.session.user_id %}
+            <a href="{% url 'dashboard' %}" class="btn-nav-ghost">Dashboard</a>
+            <a href="{% url 'logout' %}" class="btn-nav-primary">Sign Out</a>
+          {% else %}
+            <a href="{% url 'login' %}{% if request.GET.next %}?next={{ request.GET.next|urlencode }}{% endif %}" class="btn-nav-ghost">Sign In</a>
+          {% endif %}
+        </div>
+      </div>
+</header>
+
+    <!-- Main Content with Centered Register Card -->
+    <main class="main-content">
+      <div class="register-container">
+        <div class="brand">
+          <div class="logo">P</div>
+          <h1>ProjectFlow</h1>
+          <p>Create your account to get started</p>
+        </div>
+
+        <div class="register-card">
+          <h2>Create Account</h2>
+          <p class="subtitle">Join your team on ProjectFlow</p>
+
+          {% if messages %}
+          {% for message in messages %}
+          <div class="message {{ message.tags }}">{{ message }}</div>
+          {% endfor %}
+          {% endif %}
+
+          <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next|default:'' }}" />
+
+            <label>Full Name</label>
+            <input
+              type="text"
+              name="full_name"
+              placeholder="Enter your full name"
+              value="{{ full_name|default:'' }}"
+              autocomplete="name"
+              required
+            />
+
+            <label>Email Address</label>
+            <input
+              type="email"
+              name="email"
+              placeholder="Enter your email"
+              value="{{ email|default:'' }}"
+              autocomplete="email"
+              required
+            />
+
+            <label>Password</label>
+            <input
+              type="password"
+              name="password"
+              placeholder="Create a password (min. 8 characters)"
+              minlength="8"
+              autocomplete="new-password"
+              required
+            />
+
+            <label>Confirm Password</label>
+            <input
+              type="password"
+              name="confirm_password"
+              placeholder="Confirm your password"
+              minlength="8"
+              autocomplete="new-password"
+              required
+            />
+
+            <button type="submit">Create Account</button>
+          </form>
+
+          <p class="login-link">
+            Already have an account?
+            <a href="{% url 'login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Sign in</a>
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Global Site Footer -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="{% url 'home' %}" class="brand-link" style="font-size: 18px;">
+              <span class="brand-mark" style="width: 30px; height: 30px; font-size: 15px;">P</span>
+              <span>ProjectFlow</span>
+            </a>
+            <p class="footer-tagline">Enterprise Project Management & Issue Tracking System</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© {% now "Y" %} ProjectFlow. All rights reserved.</p>
+          <span>Secure Enterprise Edition</span>
+        </div>
+      </div>
+    </footer>
+{% endblock %}

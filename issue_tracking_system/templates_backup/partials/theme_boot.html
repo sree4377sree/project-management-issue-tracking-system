@@ -1,0 +1,18 @@
+{% load static %}
+{% comment %}
+Theme boot block: sets data-theme BEFORE first paint (no flicker), then loads
+theme.css. Include at the very top of <head>, before any page stylesheet.
+{% endcomment %}
+<script>
+  (function () {
+    var KEY = 'projecthub-theme';
+    var saved = null;
+    try { saved = window.localStorage.getItem(KEY); } catch (e) {}
+    var theme = (saved === 'light' || saved === 'dark')
+      ? saved
+      : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<link rel="stylesheet" href="{% static 'css/theme.css' %}" />
+<script src="{% static 'js/theme.js' %}" defer></script>

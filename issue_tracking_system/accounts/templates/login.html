@@ -1,0 +1,3314 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ProTrack – Project Management & Issue Tracking System</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'style/login.css' %}" />
+  </head>
+  <body>
+    <div id="public">
+      <nav class="public-nav">
+        <div
+          class="container d-flex justify-content-between align-items-center"
+        >
+          <a class="brand" href="#" onclick="showPublic('home')"
+            ><span class="brand-logo"><i class="bi bi-kanban"></i></span
+            >ProTrack</a
+          >
+          <div class="d-flex gap-2">
+            <button
+              class="btn btn-outline-primary"
+              onclick="showPublic('login')"
+            >
+              Login
+            </button>
+            <button class="btn btn-primary" onclick="showPublic('register')">
+              Register
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- SCREEN 1: WELCOME / HOME -->
+      <section id="home" class="pub-screen">
+        <div class="hero">
+          <div class="container">
+            <div class="row align-items-center g-5">
+              <div class="col-lg-6">
+                <span class="badge-s b-info mb-3"
+                  ><i class="bi bi-stars"></i> Simple. Organised.
+                  Productive.</span
+                >
+                <h1>
+                  Welcome to
+                  <span style="color: var(--sky-dark)">ProTrack</span>
+                </h1>
+                <p class="lead mt-3">
+                  Plan projects, assign tasks, report bugs and keep clients
+                  updated — all from one clean dashboard built for teams of
+                  every size.
+                </p>
+                <div class="d-flex gap-3 mt-4">
+                  <button
+                    class="btn btn-primary btn-lg"
+                    onclick="showPublic('login')"
+                  >
+                    <i class="bi bi-box-arrow-in-right"></i> Login
+                  </button>
+                  <button
+                    class="btn btn-navy btn-lg"
+                    onclick="showPublic('register')"
+                  >
+                    <i class="bi bi-person-plus"></i> Register
+                  </button>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="hero-art">
+                  <div class="d-flex justify-content-between mb-2">
+                    <strong>Website Redesign</strong
+                    ><span class="badge-s b-success">Active</span>
+                  </div>
+                  <div class="progress mb-1">
+                    <div class="progress-bar" style="width: 72%"></div>
+                  </div>
+                  <small class="text-muted">72% complete</small>
+                  <hr />
+                  <div
+                    class="d-flex justify-content-between align-items-center mb-2"
+                  >
+                    <span
+                      ><i class="bi bi-check-circle text-success"></i> Design
+                      login page</span
+                    ><span class="badge-s b-success">Done</span>
+                  </div>
+                  <div
+                    class="d-flex justify-content-between align-items-center mb-2"
+                  >
+                    <span
+                      ><i class="bi bi-arrow-repeat text-primary"></i> Build
+                      dashboard API</span
+                    ><span class="badge-s b-info">In Progress</span>
+                  </div>
+                  <div
+                    class="d-flex justify-content-between align-items-center"
+                  >
+                    <span
+                      ><i class="bi bi-bug text-danger"></i> Fix header
+                      overflow</span
+                    ><span class="badge-s b-danger">High</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="container py-5">
+          <h2 class="text-center mb-1">Features Overview</h2>
+          <p class="text-center text-muted mb-4">
+            Everything you need to deliver projects on time
+          </p>
+          <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="bi bi-folder2-open"></i>
+                </div>
+                <h5>Project Management</h5>
+                <p class="text-muted mb-0">
+                  Create projects, set deadlines and track progress with live
+                  percentage bars.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-list-check"></i></div>
+                <h5>Task Assignment</h5>
+                <p class="text-muted mb-0">
+                  Assign tasks to developers with priorities, due dates and
+                  status updates.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <div class="feature-card">
+                <div class="feature-icon"><i class="bi bi-bug"></i></div>
+                <h5>Issue &amp; Bug Tracking</h5>
+                <p class="text-muted mb-0">
+                  Report, assign, fix and verify bugs through a clear workflow.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="bi bi-shield-lock"></i>
+                </div>
+                <h5>Role-Based Access</h5>
+                <p class="text-muted mb-0">
+                  Separate dashboards for Admin, Manager, Developer, Tester and
+                  Client.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: REGISTRATION -->
+      <section id="register" class="pub-screen" style="display: none">
+        <div class="auth-wrap">
+          <div class="auth-card">
+            <div class="text-center mb-4">
+              <span
+                class="brand-logo mx-auto mb-2"
+                style="width: 52px; height: 52px; font-size: 1.6rem"
+                ><i class="bi bi-kanban"></i
+              ></span>
+              <h3 class="mb-0">Create Account</h3>
+              <small class="text-muted">Join ProTrack today</small>
+            </div>
+            <form onsubmit="return registerUser(event);" novalidate>
+              <div class="mb-3">
+                <label class="form-label">Full Name</label
+                ><input
+                  type="text"
+                  id="regName"
+                  class="form-control"
+                  placeholder="John Doe"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Email Address</label
+                ><input
+                  type="email"
+                  id="regEmail"
+                  class="form-control"
+                  placeholder="you@example.com"
+                  required
+                />
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Password</label
+                  ><input
+                    type="password"
+                    id="regPass"
+                    class="form-control"
+                    minlength="6"
+                    required
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Confirm Password</label
+                  ><input
+                    type="password"
+                    id="regPass2"
+                    class="form-control"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label"
+                  >Role
+                  <small class="text-muted"
+                    >(if permitted by administrator)</small
+                  ></label
+                >
+                <select class="form-select" id="regRole">
+                  <option>Developer</option>
+                  <option>Tester</option>
+                  <option>Client</option>
+                  <option>Project Manager</option>
+                </select>
+              </div>
+              <div id="regMsg" class="small mb-3"></div>
+              <button class="btn btn-primary w-100" type="submit">
+                Register
+              </button>
+            </form>
+            <p class="text-center mt-3 mb-0 small">
+              Already have an account?
+              <a href="#" onclick="showPublic('login')">Login</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: LOGIN -->
+      <section id="login" class="pub-screen" style="display: none">
+        <div class="auth-wrap">
+          <div class="auth-card">
+            <div class="text-center mb-4">
+              <span
+                class="brand-logo mx-auto mb-2"
+                style="width: 52px; height: 52px; font-size: 1.6rem"
+                ><i class="bi bi-kanban"></i
+              ></span>
+              <h3 class="mb-0">Welcome Back</h3>
+              <small class="text-muted">Login to your account</small>
+            </div>
+            <form onsubmit="return loginUser(event);" novalidate>
+              <div class="mb-3">
+                <label class="form-label">Email Address</label
+                ><input
+                  type="email"
+                  id="logEmail"
+                  class="form-control"
+                  placeholder="you@example.com"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Password</label
+                ><input
+                  type="password"
+                  id="logPass"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label"
+                  >Login as
+                  <small class="text-muted"
+                    >(demo only – Django will detect role from database)</small
+                  ></label
+                >
+                <select class="form-select" id="logRole">
+                  <option value="admin">Administrator</option>
+                  <option value="pm">Project Manager</option>
+                  <option value="dev">Developer</option>
+                  <option value="tester">Tester</option>
+                  <option value="client">Client</option>
+                </select>
+              </div>
+              <div class="d-flex justify-content-between mb-3 small">
+                <div class="form-check">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="remember"
+                  /><label class="form-check-label" for="remember"
+                    >Remember Me</label
+                  >
+                </div>
+                <a
+                  href="#"
+                  onclick="
+                    alert('A password reset link will be emailed to you.')
+                  "
+                  >Forgot Password?</a
+                >
+              </div>
+              <div id="logMsg" class="small mb-3"></div>
+              <button class="btn btn-primary w-100" type="submit">Login</button>
+            </form>
+            <p class="text-center mt-3 mb-0 small">
+              New here?
+              <a href="#" onclick="showPublic('register')">Create Account</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer">
+        © 2026 ProTrack – Project Management &amp; Issue Tracking System
+      </div>
+    </div>
+
+    <!-- =====================================================================
+     APPLICATION AREA (role-based dashboards)
+     ===================================================================== -->
+    <div id="app" style="display: none">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#"
+          ><span class="brand-logo"><i class="bi bi-kanban"></i></span
+          >ProTrack</a
+        >
+        <div class="role-tag" id="roleTag">Administrator</div>
+        <nav id="sideNav"></nav>
+        <div class="nav-item-link mt-3" onclick="logout()">
+          <i class="bi bi-box-arrow-left"></i> Logout
+        </div>
+      </aside>
+
+      <div class="main">
+        <header class="topbar">
+          <button
+            class="icon-btn menu-toggle"
+            onclick="
+              document.getElementById('sidebar').classList.toggle('open')
+            "
+          >
+            <i class="bi bi-list"></i>
+          </button>
+          <h5 class="mb-0 d-none d-md-block" id="topTitle">Dashboard</h5>
+          <div class="search ms-md-3">
+            <i class="bi bi-search"></i
+            ><input
+              class="form-control"
+              placeholder="Search projects, tasks, issues..."
+            />
+          </div>
+          <div class="ms-auto d-flex align-items-center gap-3">
+            <div class="dropdown">
+              <button class="icon-btn" data-bs-toggle="dropdown">
+                <i class="bi bi-bell"></i><span class="dot"></span>
+              </button>
+              <ul
+                class="dropdown-menu dropdown-menu-end shadow border-0 p-2"
+                style="min-width: 270px"
+              >
+                <li class="small p-2">
+                  <i class="bi bi-person-check text-primary"></i> New task
+                  assigned to you
+                </li>
+                <li class="small p-2">
+                  <i class="bi bi-bug text-danger"></i> Bug #BG-102 reopened
+                </li>
+                <li class="small p-2">
+                  <i class="bi bi-chat-dots text-success"></i> New comment on
+                  Website Redesign
+                </li>
+              </ul>
+            </div>
+            <div class="dropdown">
+              <div
+                class="d-flex align-items-center gap-2"
+                data-bs-toggle="dropdown"
+                style="cursor: pointer"
+              >
+                <div class="avatar" id="userAvatar">AD</div>
+                <div class="d-none d-sm-block lh-sm">
+                  <strong id="userName">Admin User</strong><br /><small
+                    class="text-muted"
+                    id="userRole"
+                    >Administrator</small
+                  >
+                </div>
+              </div>
+              <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                <li>
+                  <a class="dropdown-item" href="#"
+                    ><i class="bi bi-person"></i> My Profile</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="#" onclick="logout()"
+                    ><i class="bi bi-box-arrow-left"></i> Logout</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </header>
+
+        <main class="content">
+          <!-- ================= MODULE 2: ADMIN ================= -->
+          <!-- SCREEN 4: ADMIN DASHBOARD -->
+          <section class="screen" id="admin-dash">
+            <div class="page-head">
+              <div>
+                <h2>Admin Dashboard</h2>
+                <p>Overview of the entire system</p>
+              </div>
+            </div>
+            <div
+              class="row g-3 mb-4 stats"
+              data-stats="Total Users|248|bi-people|;Total Projects|36|bi-folder2-open|cream;Active Projects|21|bi-activity|success;Total Tasks|512|bi-list-check|;Total Issues|94|bi-bug|warning;Pending Issues|17|bi-hourglass-split|danger"
+            ></div>
+            <div class="row g-3">
+              <div class="col-lg-4">
+                <div class="card-box">
+                  <h5>User Statistics</h5>
+                  <div class="donut mb-3" data-label="248"></div>
+                  <div class="legend text-center">
+                    <span
+                      ><i style="background: var(--success)"></i
+                      >Developers</span
+                    ><span><i style="background: var(--sky)"></i>Testers</span
+                    ><span
+                      ><i style="background: var(--warning)"></i>Clients</span
+                    ><span
+                      ><i style="background: var(--danger)"></i>Managers</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-4">
+                <div class="card-box">
+                  <h5>Project Statistics</h5>
+                  <div class="bar-chart">
+                    <div class="bar-col">
+                      <span class="val">21</span>
+                      <div class="bar" style="height: 70%"></div>
+                      Active
+                    </div>
+                    <div class="bar-col">
+                      <span class="val">11</span>
+                      <div class="bar cream" style="height: 40%"></div>
+                      Done
+                    </div>
+                    <div class="bar-col">
+                      <span class="val">4</span>
+                      <div class="bar" style="height: 18%"></div>
+                      On Hold
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-4">
+                <div class="card-box">
+                  <h5>Recent Activities</h5>
+                  <ul class="activity" data-activity></ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCREEN 5: USER MANAGEMENT -->
+          <section class="screen" id="admin-users">
+            <div class="page-head">
+              <div>
+                <h2>User Management</h2>
+                <p>Manage all registered users</p>
+              </div>
+              <button
+                class="btn btn-primary"
+                data-bs-toggle="modal"
+                data-bs-target="#userModal"
+              >
+                <i class="bi bi-plus-lg"></i> Add User
+              </button>
+            </div>
+            <div class="table-wrap">
+              <div class="toolbar">
+                <input
+                  class="form-control"
+                  placeholder="Search users..."
+                  data-filter="usersTable"
+                />
+                <select class="form-select" data-filter="usersTable">
+                  <option value="">All Roles</option>
+                  <option>Administrator</option>
+                  <option>Project Manager</option>
+                  <option>Developer</option>
+                  <option>Tester</option>
+                  <option>Client</option>
+                </select>
+                <select class="form-select" data-filter="usersTable">
+                  <option value="">All Status</option>
+                  <option>Active</option>
+                  <option>Inactive</option>
+                </select>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover" id="usersTable">
+                  <thead>
+                    <tr>
+                      <th>User ID</th>
+                      <th>Full Name</th>
+                      <th>Email</th>
+                      <th>Role</th>
+                      <th>Status</th>
+                      <th>Created</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>U001</td>
+                      <td>Rahul Sharma</td>
+                      <td>rahul@mail.com</td>
+                      <td>Administrator</td>
+                      <td><span class="badge-s b-success">Active</span></td>
+                      <td>12 Jan 2026</td>
+                      <td>
+                        <button
+                          class="act-btn"
+                          data-bs-toggle="modal"
+                          data-bs-target="#userModal"
+                        >
+                          <i class="bi bi-pencil-square"></i></button
+                        ><button
+                          class="act-btn del"
+                          onclick="confirmDelete('user')"
+                        >
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>U002</td>
+                      <td>Priya Reddy</td>
+                      <td>priya@mail.com</td>
+                      <td>Project Manager</td>
+                      <td><span class="badge-s b-success">Active</span></td>
+                      <td>15 Jan 2026</td>
+                      <td>
+                        <button
+                          class="act-btn"
+                          data-bs-toggle="modal"
+                          data-bs-target="#userModal"
+                        >
+                          <i class="bi bi-pencil-square"></i></button
+                        ><button
+                          class="act-btn del"
+                          onclick="confirmDelete('user')"
+                        >
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>U003</td>
+                      <td>Arjun Kumar</td>
+                      <td>arjun@mail.com</td>
+                      <td>Developer</td>
+                      <td><span class="badge-s b-success">Active</span></td>
+                      <td>02 Feb 2026</td>
+                      <td>
+                        <button
+                          class="act-btn"
+                          data-bs-toggle="modal"
+                          data-bs-target="#userModal"
+                        >
+                          <i class="bi bi-pencil-square"></i></button
+                        ><button
+                          class="act-btn del"
+                          onclick="confirmDelete('user')"
+                        >
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>U004</td>
+                      <td>Sneha Rao</td>
+                      <td>sneha@mail.com</td>
+                      <td>Tester</td>
+                      <td><span class="badge-s b-success">Active</span></td>
+                      <td>10 Feb 2026</td>
+                      <td>
+                        <button
+                          class="act-btn"
+                          data-bs-toggle="modal"
+                          data-bs-target="#userModal"
+                        >
+                          <i class="bi bi-pencil-square"></i></button
+                        ><button
+                          class="act-btn del"
+                          onclick="confirmDelete('user')"
+                        >
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>U005</td>
+                      <td>Vikram Singh</td>
+                      <td>vikram@client.com</td>
+                      <td>Client</td>
+                      <td><span class="badge-s b-grey">Inactive</span></td>
+                      <td>21 Mar 2026</td>
+                      <td>
+                        <button
+                          class="act-btn"
+                          data-bs-toggle="modal"
+                          data-bs-target="#userModal"
+                        >
+                          <i class="bi bi-pencil-square"></i></button
+                        ><button
+                          class="act-btn del"
+                          onclick="confirmDelete('user')"
+                        >
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCREEN 6: ROLE MANAGEMENT -->
+          <section class="screen" id="admin-roles">
+            <div class="page-head">
+              <div>
+                <h2>Role Management</h2>
+                <p>Assign roles and manage access permissions</p>
+              </div>
+            </div>
+            <div class="row g-3">
+              <div class="col-lg-4">
+                <div class="card-box">
+                  <h5>Available Roles</h5>
+                  <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between">
+                      <span
+                        ><i class="bi bi-shield-check text-danger"></i>
+                        Administrator</span
+                      ><span class="badge-s b-grey">3</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                      <span
+                        ><i class="bi bi-briefcase text-primary"></i> Project
+                        Manager</span
+                      ><span class="badge-s b-grey">8</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                      <span
+                        ><i class="bi bi-code-slash text-success"></i>
+                        Developer</span
+                      ><span class="badge-s b-grey">120</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                      <span><i class="bi bi-bug text-warning"></i> Tester</span
+                      ><span class="badge-s b-grey">45</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between">
+                      <span><i class="bi bi-person-badge"></i> Client</span
+                      ><span class="badge-s b-grey">72</span>
+                    </li>
+                  </ul>
+                  <hr />
+                  <h6>Assign Role to User</h6>
+                  <select class="form-select mb-2">
+                    <option>Select user</option>
+                    <option>Arjun Kumar</option>
+                    <option>Sneha Rao</option>
+                  </select>
+                  <select class="form-select mb-3">
+                    <option>Select role</option>
+                    <option>Administrator</option>
+                    <option>Project Manager</option>
+                    <option>Developer</option>
+                    <option>Tester</option>
+                    <option>Client</option>
+                  </select>
+                  <button
+                    class="btn btn-primary w-100"
+                    onclick="toast('Role assigned successfully')"
+                  >
+                    Assign Role
+                  </button>
+                </div>
+              </div>
+              <div class="col-lg-8">
+                <div class="card-box">
+                  <h5>Access Permissions</h5>
+                  <div class="table-responsive">
+                    <table class="table perm-table">
+                      <thead>
+                        <tr>
+                          <th>Permission</th>
+                          <th>Admin</th>
+                          <th>Manager</th>
+                          <th>Developer</th>
+                          <th>Tester</th>
+                          <th>Client</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Manage Users</td>
+                          <td>
+                            <input
+                              type="checkbox"
+                              class="form-check-input"
+                              checked
+                            />
+                          </td>
+                          <td>
+                            <input type="checkbox" class="form-check-input" />
+                          </td>
+                          <td>
+                            <input type="checkbox" class="form-check-input" />
+                          </td>
+                          <td>
+                            <input type="checkbox" class="form-check-input" />
+                          </td>
+                          <td>
+                            <input type="checkbox" class="form-check-input" />
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Create Projects</td>
+                          <td>
+                            <input
+                              type="checkbox"
+                              class="form-check-input"
+                              checked
+                            />
+                          </td>
+                          <td>
+                            <input
+                              type="checkbox"
+                              class="form-check-input"
+                              checked
+                            />
+                          </td>
+                          <td>
+                            <input type="checkbox" class="form-check-input" />
+                          </td>
+                          <td>
+                            <input type="checkbox" class="form-check-input" />
+                          </td>
+                          <td>
+                            <input type="checkbox" class="form-check-input" />
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Assign Tasks</td>
+                          <td>
+                            <input
+                              type="checkbox"
+                              class="form-check-input"
+                              checked
+                            />
+                          </td>
+                          <td>
+                            <input
+                              type="checkbox"
+                              class="form-check-input"
+                              checked
+                            />
+                          </td>
+                          <td>
+                            <input type="checkbox" class="form-check-input" />
+                          </td>
+                          <td>
+                            <input type="checkbox" class="form-check-input" />
+                          </td>
+                          <td>
+                            <input type="checkbox" class="form-check-input" />
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Update Task Status</td>
+                          <td>
+                            <input
+                              type="checkbox"
+                              class="form-check-input"
+                              checked
+                            />
+                          </td>
+                          <td>
+                            <input
+                              type="checkbox"
+                              class="form-check-input"
+                              checked
+                            />
+                          </td>
+                          <td>
+                            <input
+                              type="checkbox"
+                              class="form-check-input"
+                              checked
+                            />
+                          </td>
+                          <td>
+                            <input type="checkbox" class="form-check-input" />
+                          </td>
+                          <td>
+                            <input type="checkbox" class="form-check-input" />
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Report Issues / Bugs</td>
+                          <td>
+                            <input
+                              type="checkbox"
+                              class="form-check-input"
+                              checked
+                            />
+                          </td>
+                          <td>
+                            <input
+                              type="checkbox"
+                              class="form-check-input"
+                              checked
+                            />
+                          </td>
+                          <td>
+                            <input
+                              type="checkbox"
+                              class="form-check-input"
+                              checked
+                            />
+                          </td>
+                          <td>
+                            <input
+                              type="checkbox"
+                              class="form-check-input"
+                              checked
+                            />
+                          </td>
+                          <td>
+                            <input type="checkbox" class="form-check-input" />
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Verify Bugs</td>
+                          <td>
+                            <input
+                              type="checkbox"
+                              class="form-check-input"
+                              checked
+                            />
+                          </td>
+                          <td>
+                            <input type="checkbox" class="form-check-input" />
+                          </td>
+                          <td>
+                            <input type="checkbox" class="form-check-input" />
+                          </td>
+                          <td>
+                            <input
+                              type="checkbox"
+                              class="form-check-input"
+                              checked
+                            />
+                          </td>
+                          <td>
+                            <input type="checkbox" class="form-check-input" />
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>View Reports</td>
+                          <td>
+                            <input
+                              type="checkbox"
+                              class="form-check-input"
+                              checked
+                            />
+                          </td>
+                          <td>
+                            <input
+                              type="checkbox"
+                              class="form-check-input"
+                              checked
+                            />
+                          </td>
+                          <td>
+                            <input type="checkbox" class="form-check-input" />
+                          </td>
+                          <td>
+                            <input type="checkbox" class="form-check-input" />
+                          </td>
+                          <td>
+                            <input
+                              type="checkbox"
+                              class="form-check-input"
+                              checked
+                            />
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Give Feedback</td>
+                          <td>
+                            <input
+                              type="checkbox"
+                              class="form-check-input"
+                              checked
+                            />
+                          </td>
+                          <td>
+                            <input type="checkbox" class="form-check-input" />
+                          </td>
+                          <td>
+                            <input type="checkbox" class="form-check-input" />
+                          </td>
+                          <td>
+                            <input type="checkbox" class="form-check-input" />
+                          </td>
+                          <td>
+                            <input
+                              type="checkbox"
+                              class="form-check-input"
+                              checked
+                            />
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <button
+                    class="btn btn-primary mt-2"
+                    onclick="toast('Permissions saved')"
+                  >
+                    <i class="bi bi-save"></i> Save Permissions
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= MODULE 3: PROJECT MANAGER ================= -->
+          <!-- SCREEN 7: PM DASHBOARD -->
+          <section class="screen" id="pm-dash">
+            <div class="page-head">
+              <div>
+                <h2>Project Manager Dashboard</h2>
+                <p>Track your projects at a glance</p>
+              </div>
+            </div>
+            <div
+              class="row g-3 mb-4 stats"
+              data-stats="Total Projects|12|bi-folder2-open|;Active Projects|7|bi-activity|success;Completed Projects|4|bi-check2-circle|cream;Pending Tasks|38|bi-hourglass-split|warning;Overdue Tasks|6|bi-exclamation-triangle|danger;Open Issues|14|bi-bug|danger"
+            ></div>
+            <div class="row g-3">
+              <div class="col-lg-7">
+                <div class="card-box">
+                  <h5>Project Progress Chart</h5>
+                  <div class="bar-chart">
+                    <div class="bar-col">
+                      <span class="val">72%</span>
+                      <div class="bar" style="height: 72%"></div>
+                      Website
+                    </div>
+                    <div class="bar-col">
+                      <span class="val">45%</span>
+                      <div class="bar cream" style="height: 45%"></div>
+                      Mobile App
+                    </div>
+                    <div class="bar-col">
+                      <span class="val">90%</span>
+                      <div class="bar" style="height: 90%"></div>
+                      CRM
+                    </div>
+                    <div class="bar-col">
+                      <span class="val">30%</span>
+                      <div class="bar cream" style="height: 30%"></div>
+                      E-Shop
+                    </div>
+                    <div class="bar-col">
+                      <span class="val">60%</span>
+                      <div class="bar" style="height: 60%"></div>
+                      Portal
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-5">
+                <div class="card-box">
+                  <h5>Recent Activities</h5>
+                  <ul class="activity" data-activity></ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCREEN 8: CREATE PROJECT -->
+          <section class="screen" id="pm-create">
+            <div class="page-head">
+              <div>
+                <h2>Create Project</h2>
+                <p>Add a new project to the system</p>
+              </div>
+            </div>
+            <div class="card-box">
+              <form
+                onsubmit="
+                  return formDone(event, 'Project created successfully');
+                "
+                class="row g-3"
+              >
+                <div class="col-md-6">
+                  <label class="form-label">Project Name</label
+                  ><input
+                    class="form-control"
+                    required
+                    placeholder="e.g. Website Redesign"
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Project Manager</label
+                  ><select class="form-select">
+                    <option>Priya Reddy</option>
+                    <option>Karan Mehta</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Project Description</label
+                  ><textarea class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Start Date</label
+                  ><input type="date" class="form-control" required />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">End Date</label
+                  ><input type="date" class="form-control" required />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Project Status</label
+                  ><select class="form-select">
+                    <option>Planning</option>
+                    <option>Active</option>
+                    <option>On Hold</option>
+                    <option>Completed</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Select Team Members</label>
+                  <div class="row g-2">
+                    <div class="col-sm-6 col-md-3">
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          id="tm1"
+                        /><label class="form-check-label" for="tm1"
+                          >Arjun Kumar (Dev)</label
+                        >
+                      </div>
+                    </div>
+                    <div class="col-sm-6 col-md-3">
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          id="tm2"
+                        /><label class="form-check-label" for="tm2"
+                          >Meena Iyer (Dev)</label
+                        >
+                      </div>
+                    </div>
+                    <div class="col-sm-6 col-md-3">
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          id="tm3"
+                        /><label class="form-check-label" for="tm3"
+                          >Sneha Rao (Tester)</label
+                        >
+                      </div>
+                    </div>
+                    <div class="col-sm-6 col-md-3">
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          id="tm4"
+                        /><label class="form-check-label" for="tm4"
+                          >Vikram Singh (Client)</label
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 text-end">
+                  <button type="reset" class="btn btn-outline-primary me-2">
+                    Clear</button
+                  ><button class="btn btn-primary">Create Project</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- SCREEN 9: MANAGE PROJECTS -->
+          <section class="screen" id="pm-projects">
+            <div class="page-head">
+              <div>
+                <h2>Manage Projects</h2>
+                <p>View, edit and delete projects</p>
+              </div>
+              <button class="btn btn-primary" onclick="go('pm-create')">
+                <i class="bi bi-plus-lg"></i> New Project
+              </button>
+            </div>
+            <div class="table-wrap">
+              <div class="toolbar">
+                <input
+                  class="form-control"
+                  placeholder="Search projects..."
+                  data-filter="projTable"
+                /><select class="form-select" data-filter="projTable">
+                  <option value="">All Status</option>
+                  <option>Active</option>
+                  <option>Completed</option>
+                  <option>On Hold</option>
+                </select>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover" id="projTable">
+                  <thead>
+                    <tr>
+                      <th>Project</th>
+                      <th>Description</th>
+                      <th>Start</th>
+                      <th>Deadline</th>
+                      <th>Manager</th>
+                      <th>Team</th>
+                      <th>Status</th>
+                      <th style="min-width: 130px">Progress</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Website Redesign</strong></td>
+                      <td>Corporate site revamp</td>
+                      <td>01 Jun 2026</td>
+                      <td>30 Nov 2026</td>
+                      <td>Priya Reddy</td>
+                      <td>6</td>
+                      <td><span class="badge-s b-success">Active</span></td>
+                      <td>
+                        <div class="progress">
+                          <div class="progress-bar" style="width: 72%"></div>
+                        </div>
+                        <small>72%</small>
+                      </td>
+                      <td class="text-nowrap">
+                        <button class="act-btn" onclick="go('client-progress')">
+                          <i class="bi bi-eye"></i></button
+                        ><button class="act-btn" onclick="go('pm-create')">
+                          <i class="bi bi-pencil-square"></i></button
+                        ><button
+                          class="act-btn del"
+                          onclick="confirmDelete('project')"
+                        >
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Mobile App</strong></td>
+                      <td>Android &amp; iOS app</td>
+                      <td>15 Jul 2026</td>
+                      <td>20 Jan 2027</td>
+                      <td>Priya Reddy</td>
+                      <td>8</td>
+                      <td><span class="badge-s b-success">Active</span></td>
+                      <td>
+                        <div class="progress">
+                          <div
+                            class="progress-bar bg-warning"
+                            style="width: 45%"
+                          ></div>
+                        </div>
+                        <small>45%</small>
+                      </td>
+                      <td class="text-nowrap">
+                        <button class="act-btn">
+                          <i class="bi bi-eye"></i></button
+                        ><button class="act-btn">
+                          <i class="bi bi-pencil-square"></i></button
+                        ><button
+                          class="act-btn del"
+                          onclick="confirmDelete('project')"
+                        >
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>CRM System</strong></td>
+                      <td>Customer management</td>
+                      <td>10 Jan 2026</td>
+                      <td>15 Oct 2026</td>
+                      <td>Karan Mehta</td>
+                      <td>5</td>
+                      <td><span class="badge-s b-info">Completed</span></td>
+                      <td>
+                        <div class="progress">
+                          <div
+                            class="progress-bar bg-success"
+                            style="width: 100%"
+                          ></div>
+                        </div>
+                        <small>100%</small>
+                      </td>
+                      <td class="text-nowrap">
+                        <button class="act-btn">
+                          <i class="bi bi-eye"></i></button
+                        ><button class="act-btn">
+                          <i class="bi bi-pencil-square"></i></button
+                        ><button
+                          class="act-btn del"
+                          onclick="confirmDelete('project')"
+                        >
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>E-Shop</strong></td>
+                      <td>Online store</td>
+                      <td>01 Sep 2026</td>
+                      <td>28 Feb 2027</td>
+                      <td>Karan Mehta</td>
+                      <td>4</td>
+                      <td><span class="badge-s b-warning">On Hold</span></td>
+                      <td>
+                        <div class="progress">
+                          <div
+                            class="progress-bar bg-danger"
+                            style="width: 30%"
+                          ></div>
+                        </div>
+                        <small>30%</small>
+                      </td>
+                      <td class="text-nowrap">
+                        <button class="act-btn">
+                          <i class="bi bi-eye"></i></button
+                        ><button class="act-btn">
+                          <i class="bi bi-pencil-square"></i></button
+                        ><button
+                          class="act-btn del"
+                          onclick="confirmDelete('project')"
+                        >
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCREEN 10: TEAM MEMBER MANAGEMENT -->
+          <section class="screen" id="pm-team">
+            <div class="page-head">
+              <div>
+                <h2>Team Member Management</h2>
+                <p>Assign and remove project team members</p>
+              </div>
+            </div>
+            <div class="row g-3">
+              <div class="col-lg-4">
+                <div class="card-box">
+                  <h5>Assign Team Member</h5>
+                  <label class="form-label">Select Project</label
+                  ><select class="form-select mb-3">
+                    <option>Website Redesign</option>
+                    <option>Mobile App</option>
+                    <option>E-Shop</option>
+                  </select>
+                  <label class="form-label">Select User</label
+                  ><select class="form-select mb-3">
+                    <option>Meena Iyer – Developer</option>
+                    <option>Rohan Das – Developer</option>
+                    <option>Sneha Rao – Tester</option>
+                  </select>
+                  <button
+                    class="btn btn-primary w-100"
+                    onclick="toast('Team member assigned')"
+                  >
+                    <i class="bi bi-person-plus"></i> Assign Team Member
+                  </button>
+                </div>
+              </div>
+              <div class="col-lg-8">
+                <div class="card-box">
+                  <h5>Assigned Members – Website Redesign</h5>
+                  <div class="table-responsive">
+                    <table class="table table-hover">
+                      <thead>
+                        <tr>
+                          <th>Member</th>
+                          <th>Role</th>
+                          <th>Assigned On</th>
+                          <th>Remove</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>
+                            <span class="member-chip"
+                              ><span class="avatar">AK</span>Arjun Kumar</span
+                            >
+                          </td>
+                          <td>Developer</td>
+                          <td>02 Jun 2026</td>
+                          <td>
+                            <button
+                              class="act-btn del"
+                              onclick="confirmDelete('team member')"
+                            >
+                              <i class="bi bi-person-dash"></i>
+                            </button>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <span class="member-chip"
+                              ><span class="avatar">MI</span>Meena Iyer</span
+                            >
+                          </td>
+                          <td>Developer</td>
+                          <td>03 Jun 2026</td>
+                          <td>
+                            <button
+                              class="act-btn del"
+                              onclick="confirmDelete('team member')"
+                            >
+                              <i class="bi bi-person-dash"></i>
+                            </button>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <span class="member-chip"
+                              ><span class="avatar">SR</span>Sneha Rao</span
+                            >
+                          </td>
+                          <td>Tester</td>
+                          <td>05 Jun 2026</td>
+                          <td>
+                            <button
+                              class="act-btn del"
+                              onclick="confirmDelete('team member')"
+                            >
+                              <i class="bi bi-person-dash"></i>
+                            </button>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <span class="member-chip"
+                              ><span class="avatar">VS</span>Vikram Singh</span
+                            >
+                          </td>
+                          <td>Client</td>
+                          <td>05 Jun 2026</td>
+                          <td>
+                            <button
+                              class="act-btn del"
+                              onclick="confirmDelete('team member')"
+                            >
+                              <i class="bi bi-person-dash"></i>
+                            </button>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCREEN 11: TASK MANAGEMENT (CREATE) -->
+          <section class="screen" id="pm-task-create">
+            <div class="page-head">
+              <div>
+                <h2>Task Management</h2>
+                <p>Create a new task</p>
+              </div>
+            </div>
+            <div class="card-box">
+              <form
+                onsubmit="return formDone(event, 'Task saved successfully');"
+                class="row g-3"
+              >
+                <div class="col-md-6">
+                  <label class="form-label">Task Title</label
+                  ><input class="form-control" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Select Project</label
+                  ><select class="form-select">
+                    <option>Website Redesign</option>
+                    <option>Mobile App</option>
+                    <option>E-Shop</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Task Description</label
+                  ><textarea rows="3" class="form-control" required></textarea>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Assign Developer</label
+                  ><select class="form-select">
+                    <option>Arjun Kumar</option>
+                    <option>Meena Iyer</option>
+                    <option>Rohan Das</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Priority</label
+                  ><select class="form-select">
+                    <option>Low</option>
+                    <option selected>Medium</option>
+                    <option>High</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Start Date</label
+                  ><input type="date" class="form-control" required />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Due Date</label
+                  ><input type="date" class="form-control" required />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Task Status</label
+                  ><select class="form-select">
+                    <option>Pending</option>
+                    <option>In Progress</option>
+                    <option>Completed</option>
+                  </select>
+                </div>
+                <div class="col-12 text-end">
+                  <button class="btn btn-primary">
+                    <i class="bi bi-save"></i> Save Task
+                  </button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- SCREEN 12: VIEW ALL TASKS -->
+          <section class="screen" id="pm-tasks">
+            <div class="page-head">
+              <div>
+                <h2>All Tasks</h2>
+                <p>Every task across your projects</p>
+              </div>
+              <button class="btn btn-primary" onclick="go('pm-task-create')">
+                <i class="bi bi-plus-lg"></i> New Task
+              </button>
+            </div>
+            <div class="table-wrap">
+              <div class="toolbar">
+                <input
+                  class="form-control"
+                  placeholder="Search tasks..."
+                  data-filter="taskTable"
+                />
+                <select class="form-select" data-filter="taskTable">
+                  <option value="">All Priority</option>
+                  <option>High</option>
+                  <option>Medium</option>
+                  <option>Low</option>
+                </select>
+                <select class="form-select" data-filter="taskTable">
+                  <option value="">All Status</option>
+                  <option>Pending</option>
+                  <option>In Progress</option>
+                  <option>Completed</option>
+                </select>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover" id="taskTable">
+                  <thead>
+                    <tr>
+                      <th>Task ID</th>
+                      <th>Title</th>
+                      <th>Project</th>
+                      <th>Developer</th>
+                      <th>Priority</th>
+                      <th>Due Date</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>T-101</td>
+                      <td>Design login page</td>
+                      <td>Website Redesign</td>
+                      <td>Arjun Kumar</td>
+                      <td><span class="badge-s b-danger">High</span></td>
+                      <td>10 Nov 2026</td>
+                      <td><span class="badge-s b-success">Completed</span></td>
+                      <td>
+                        <button class="act-btn" onclick="go('pm-task-create')">
+                          <i class="bi bi-pencil-square"></i></button
+                        ><button
+                          class="act-btn del"
+                          onclick="confirmDelete('task')"
+                        >
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>T-102</td>
+                      <td>Build dashboard API</td>
+                      <td>Website Redesign</td>
+                      <td>Meena Iyer</td>
+                      <td><span class="badge-s b-warning">Medium</span></td>
+                      <td>18 Nov 2026</td>
+                      <td><span class="badge-s b-info">In Progress</span></td>
+                      <td>
+                        <button class="act-btn">
+                          <i class="bi bi-pencil-square"></i></button
+                        ><button
+                          class="act-btn del"
+                          onclick="confirmDelete('task')"
+                        >
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>T-103</td>
+                      <td>Payment gateway</td>
+                      <td>E-Shop</td>
+                      <td>Rohan Das</td>
+                      <td><span class="badge-s b-danger">High</span></td>
+                      <td>25 Oct 2026</td>
+                      <td><span class="badge-s b-grey">Pending</span></td>
+                      <td>
+                        <button class="act-btn">
+                          <i class="bi bi-pencil-square"></i></button
+                        ><button
+                          class="act-btn del"
+                          onclick="confirmDelete('task')"
+                        >
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>T-104</td>
+                      <td>Push notifications</td>
+                      <td>Mobile App</td>
+                      <td>Arjun Kumar</td>
+                      <td><span class="badge-s b-success">Low</span></td>
+                      <td>05 Dec 2026</td>
+                      <td><span class="badge-s b-grey">Pending</span></td>
+                      <td>
+                        <button class="act-btn">
+                          <i class="bi bi-pencil-square"></i></button
+                        ><button
+                          class="act-btn del"
+                          onclick="confirmDelete('task')"
+                        >
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCREEN 13: ISSUE MANAGEMENT -->
+          <section class="screen" id="pm-issues">
+            <div class="page-head">
+              <div>
+                <h2>Issue Management</h2>
+                <p>Assign, prioritise and track reported issues</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <div class="toolbar">
+                <input
+                  class="form-control"
+                  placeholder="Search issues..."
+                  data-filter="issueTable"
+                /><select class="form-select" data-filter="issueTable">
+                  <option value="">All Status</option>
+                  <option>Open</option>
+                  <option>In Progress</option>
+                  <option>Fixed</option>
+                  <option>Verified</option>
+                </select>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover" id="issueTable">
+                  <thead>
+                    <tr>
+                      <th>Title</th>
+                      <th>Description</th>
+                      <th>Project</th>
+                      <th>Reported By</th>
+                      <th>Assigned To</th>
+                      <th>Priority</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Header overflow</strong></td>
+                      <td>Menu breaks on mobile</td>
+                      <td>Website Redesign</td>
+                      <td>Sneha Rao</td>
+                      <td>Arjun Kumar</td>
+                      <td><span class="badge-s b-danger">High</span></td>
+                      <td><span class="badge-s b-info">In Progress</span></td>
+                      <td class="text-nowrap">
+                        <button
+                          class="btn btn-sm btn-outline-primary"
+                          data-bs-toggle="modal"
+                          data-bs-target="#assignModal"
+                        >
+                          Assign
+                        </button>
+                        <button
+                          class="btn btn-sm btn-outline-primary"
+                          data-bs-toggle="modal"
+                          data-bs-target="#assignModal"
+                        >
+                          Priority
+                        </button>
+                        <button
+                          class="act-btn"
+                          onclick="toast('Tracking issue #IS-21')"
+                        >
+                          <i class="bi bi-geo-alt"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Login fails</strong></td>
+                      <td>Wrong error message</td>
+                      <td>Mobile App</td>
+                      <td>Sneha Rao</td>
+                      <td><em class="text-muted">Unassigned</em></td>
+                      <td><span class="badge-s b-warning">Medium</span></td>
+                      <td><span class="badge-s b-danger">Open</span></td>
+                      <td class="text-nowrap">
+                        <button
+                          class="btn btn-sm btn-outline-primary"
+                          data-bs-toggle="modal"
+                          data-bs-target="#assignModal"
+                        >
+                          Assign
+                        </button>
+                        <button
+                          class="btn btn-sm btn-outline-primary"
+                          data-bs-toggle="modal"
+                          data-bs-target="#assignModal"
+                        >
+                          Priority
+                        </button>
+                        <button
+                          class="act-btn"
+                          onclick="toast('Tracking issue #IS-22')"
+                        >
+                          <i class="bi bi-geo-alt"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Slow search</strong></td>
+                      <td>Takes over 5 seconds</td>
+                      <td>CRM System</td>
+                      <td>Meena Iyer</td>
+                      <td>Rohan Das</td>
+                      <td><span class="badge-s b-success">Low</span></td>
+                      <td><span class="badge-s b-success">Fixed</span></td>
+                      <td class="text-nowrap">
+                        <button
+                          class="btn btn-sm btn-outline-primary"
+                          data-bs-toggle="modal"
+                          data-bs-target="#assignModal"
+                        >
+                          Assign
+                        </button>
+                        <button
+                          class="btn btn-sm btn-outline-primary"
+                          data-bs-toggle="modal"
+                          data-bs-target="#assignModal"
+                        >
+                          Priority
+                        </button>
+                        <button
+                          class="act-btn"
+                          onclick="toast('Tracking issue #IS-23')"
+                        >
+                          <i class="bi bi-geo-alt"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCREEN 14: REPORTS -->
+          <section class="screen" id="pm-reports">
+            <div class="page-head">
+              <div>
+                <h2>Reports</h2>
+                <p>Generate and export project reports</p>
+              </div>
+              <div class="dropdown">
+                <button
+                  class="btn btn-navy dropdown-toggle"
+                  data-bs-toggle="dropdown"
+                >
+                  <i class="bi bi-download"></i> Export Report
+                </button>
+                <ul class="dropdown-menu">
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      href="#"
+                      onclick="toast('Exported as PDF')"
+                      >PDF</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      href="#"
+                      onclick="toast('Exported as Excel')"
+                      >Excel</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      href="#"
+                      onclick="toast('Exported as CSV')"
+                      >CSV</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="row g-3 mb-4">
+              <div class="col-md-6 col-xl-4">
+                <div
+                  class="card-box report-card"
+                  onclick="toast('Project Progress Report')"
+                >
+                  <h5>
+                    <i class="bi bi-graph-up-arrow text-primary"></i> Project
+                    Progress Report
+                  </h5>
+                  <p class="text-muted mb-0">Completion % of every project.</p>
+                </div>
+              </div>
+              <div class="col-md-6 col-xl-4">
+                <div
+                  class="card-box report-card"
+                  onclick="toast('Task Completion Report')"
+                >
+                  <h5>
+                    <i class="bi bi-check2-square text-success"></i> Task
+                    Completion Report
+                  </h5>
+                  <p class="text-muted mb-0">Completed tasks by developer.</p>
+                </div>
+              </div>
+              <div class="col-md-6 col-xl-4">
+                <div
+                  class="card-box report-card"
+                  onclick="toast('Pending Tasks Report')"
+                >
+                  <h5>
+                    <i class="bi bi-hourglass-split text-warning"></i> Pending
+                    Tasks Report
+                  </h5>
+                  <p class="text-muted mb-0">All tasks not yet started.</p>
+                </div>
+              </div>
+              <div class="col-md-6 col-xl-4">
+                <div
+                  class="card-box report-card"
+                  onclick="toast('Overdue Tasks Report')"
+                >
+                  <h5>
+                    <i class="bi bi-alarm text-danger"></i> Overdue Tasks Report
+                  </h5>
+                  <p class="text-muted mb-0">Tasks past their due date.</p>
+                </div>
+              </div>
+              <div class="col-md-6 col-xl-4">
+                <div
+                  class="card-box report-card"
+                  onclick="toast('Issue Summary Report')"
+                >
+                  <h5>
+                    <i class="bi bi-bug text-danger"></i> Issue Summary Report
+                  </h5>
+                  <p class="text-muted mb-0">
+                    Open, fixed and verified issues.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="card-box">
+              <h5>Project Progress Report (Preview)</h5>
+              <div class="table-responsive">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Project</th>
+                      <th>Total Tasks</th>
+                      <th>Completed</th>
+                      <th>Pending</th>
+                      <th>Overdue</th>
+                      <th style="min-width: 150px">Progress</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Website Redesign</td>
+                      <td>40</td>
+                      <td>29</td>
+                      <td>9</td>
+                      <td>2</td>
+                      <td>
+                        <div class="progress">
+                          <div class="progress-bar" style="width: 72%"></div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Mobile App</td>
+                      <td>60</td>
+                      <td>27</td>
+                      <td>28</td>
+                      <td>5</td>
+                      <td>
+                        <div class="progress">
+                          <div
+                            class="progress-bar bg-warning"
+                            style="width: 45%"
+                          ></div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>CRM System</td>
+                      <td>35</td>
+                      <td>35</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td>
+                        <div class="progress">
+                          <div
+                            class="progress-bar bg-success"
+                            style="width: 100%"
+                          ></div>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= MODULE 4: DEVELOPER ================= -->
+          <!-- SCREEN 15: DEVELOPER DASHBOARD -->
+          <section class="screen" id="dev-dash">
+            <div class="page-head">
+              <div>
+                <h2>Developer Dashboard</h2>
+                <p>Your work at a glance</p>
+              </div>
+            </div>
+            <div
+              class="row g-3 mb-4 stats"
+              data-stats="My Assigned Projects|4|bi-folder2-open|;My Assigned Tasks|18|bi-list-check|cream;Pending Tasks|6|bi-hourglass-split|warning;In Progress Tasks|7|bi-arrow-repeat|;Completed Tasks|5|bi-check2-circle|success;Assigned Issues|3|bi-bug|danger"
+            ></div>
+            <div class="row g-3">
+              <div class="col-lg-7">
+                <div class="card-box">
+                  <h5>My Projects</h5>
+                  <p class="mb-1 d-flex justify-content-between">
+                    <span>Website Redesign</span><small>72%</small>
+                  </p>
+                  <div class="progress mb-3">
+                    <div class="progress-bar" style="width: 72%"></div>
+                  </div>
+                  <p class="mb-1 d-flex justify-content-between">
+                    <span>Mobile App</span><small>45%</small>
+                  </p>
+                  <div class="progress mb-3">
+                    <div
+                      class="progress-bar bg-warning"
+                      style="width: 45%"
+                    ></div>
+                  </div>
+                  <p class="mb-1 d-flex justify-content-between">
+                    <span>E-Shop</span><small>30%</small>
+                  </p>
+                  <div class="progress">
+                    <div
+                      class="progress-bar bg-danger"
+                      style="width: 30%"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-5">
+                <div class="card-box">
+                  <h5>Recent Activities</h5>
+                  <ul class="activity" data-activity></ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCREEN 16: MY TASKS -->
+          <section class="screen" id="dev-tasks">
+            <div class="page-head">
+              <div>
+                <h2>My Tasks</h2>
+                <p>Tasks assigned to you</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <div class="toolbar">
+                <input
+                  class="form-control"
+                  placeholder="Search my tasks..."
+                  data-filter="myTaskTable"
+                /><select class="form-select" data-filter="myTaskTable">
+                  <option value="">All Status</option>
+                  <option>Pending</option>
+                  <option>In Progress</option>
+                  <option>Completed</option>
+                </select>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover" id="myTaskTable">
+                  <thead>
+                    <tr>
+                      <th>Task</th>
+                      <th>Project</th>
+                      <th>Description</th>
+                      <th>Priority</th>
+                      <th>Start</th>
+                      <th>Due</th>
+                      <th>Status</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Build dashboard API</strong></td>
+                      <td>Website Redesign</td>
+                      <td>REST endpoints for stats</td>
+                      <td><span class="badge-s b-warning">Medium</span></td>
+                      <td>01 Nov 2026</td>
+                      <td>18 Nov 2026</td>
+                      <td><span class="badge-s b-info">In Progress</span></td>
+                      <td>
+                        <button
+                          class="btn btn-sm btn-primary"
+                          onclick="go('dev-task-detail')"
+                        >
+                          View Details
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Push notifications</strong></td>
+                      <td>Mobile App</td>
+                      <td>Firebase integration</td>
+                      <td><span class="badge-s b-success">Low</span></td>
+                      <td>10 Nov 2026</td>
+                      <td>05 Dec 2026</td>
+                      <td><span class="badge-s b-grey">Pending</span></td>
+                      <td>
+                        <button
+                          class="btn btn-sm btn-primary"
+                          onclick="go('dev-task-detail')"
+                        >
+                          View Details
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>Design login page</strong></td>
+                      <td>Website Redesign</td>
+                      <td>Responsive login UI</td>
+                      <td><span class="badge-s b-danger">High</span></td>
+                      <td>15 Oct 2026</td>
+                      <td>10 Nov 2026</td>
+                      <td><span class="badge-s b-success">Completed</span></td>
+                      <td>
+                        <button
+                          class="btn btn-sm btn-primary"
+                          onclick="go('dev-task-detail')"
+                        >
+                          View Details
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCREEN 17: TASK DETAILS -->
+          <section class="screen" id="dev-task-detail">
+            <div class="page-head">
+              <div>
+                <h2>Task Details</h2>
+                <p>T-102 · Build dashboard API</p>
+              </div>
+              <button class="btn btn-outline-primary" onclick="go('dev-tasks')">
+                <i class="bi bi-arrow-left"></i> Back
+              </button>
+            </div>
+            <div class="row g-3">
+              <div class="col-lg-5">
+                <div class="card-box mb-3">
+                  <h5>Task Information</h5>
+                  <ul class="detail-list">
+                    <li><span>Task ID</span><strong>T-102</strong></li>
+                    <li>
+                      <span>Priority</span
+                      ><span class="badge-s b-warning">Medium</span>
+                    </li>
+                    <li>
+                      <span>Assigned Date</span><strong>01 Nov 2026</strong>
+                    </li>
+                    <li><span>Deadline</span><strong>18 Nov 2026</strong></li>
+                    <li>
+                      <span>Status</span
+                      ><span class="badge-s b-info">In Progress</span>
+                    </li>
+                  </ul>
+                </div>
+                <div class="card-box">
+                  <h5>Project Information</h5>
+                  <ul class="detail-list">
+                    <li>
+                      <span>Project</span><strong>Website Redesign</strong>
+                    </li>
+                    <li><span>Manager</span><strong>Priya Reddy</strong></li>
+                    <li><span>Progress</span><strong>72%</strong></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="col-lg-7">
+                <div class="card-box">
+                  <h5>Task Description</h5>
+                  <p class="text-muted">
+                    Create REST API endpoints using Django REST Framework to
+                    supply statistics (users, projects, tasks, issues) to the
+                    dashboard cards and charts.
+                  </p>
+                  <hr />
+                  <form
+                    onsubmit="return formDone(event, 'Work update submitted');"
+                  >
+                    <div class="mb-3">
+                      <label class="form-label">Update Task Status</label
+                      ><select class="form-select">
+                        <option>Pending</option>
+                        <option selected>In Progress</option>
+                        <option>Completed</option>
+                      </select>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">Add Comment</label
+                      ><textarea
+                        rows="2"
+                        class="form-control"
+                        placeholder="Write a comment..."
+                      ></textarea>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">Work Update</label
+                      ><textarea
+                        rows="3"
+                        class="form-control"
+                        placeholder="Describe what you completed..."
+                      ></textarea>
+                    </div>
+                    <button class="btn btn-primary">
+                      <i class="bi bi-send"></i> Submit Work Update
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCREEN 18: REPORT AN ISSUE -->
+          <section class="screen" id="dev-report-issue">
+            <div class="page-head">
+              <div>
+                <h2>Report an Issue</h2>
+                <p>Tell the team about a problem</p>
+              </div>
+            </div>
+            <div class="card-box">
+              <form
+                onsubmit="
+                  return formDone(event, 'Issue submitted successfully');
+                "
+                class="row g-3"
+              >
+                <div class="col-md-8">
+                  <label class="form-label">Issue Title</label
+                  ><input class="form-control" required />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Issue Priority</label
+                  ><select class="form-select">
+                    <option>Low</option>
+                    <option selected>Medium</option>
+                    <option>High</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Issue Description</label
+                  ><textarea rows="4" class="form-control" required></textarea>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Select Project</label
+                  ><select class="form-select">
+                    <option>Website Redesign</option>
+                    <option>Mobile App</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Related Task</label
+                  ><select class="form-select">
+                    <option>T-102 Build dashboard API</option>
+                    <option>T-104 Push notifications</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label"
+                    >Upload Screenshot
+                    <small class="text-muted">(optional)</small></label
+                  >
+                  <div class="upload-box">
+                    <i class="bi bi-cloud-arrow-up fs-2"></i><br /><input
+                      type="file"
+                      class="form-control mt-2"
+                      accept="image/*"
+                    />
+                  </div>
+                </div>
+                <div class="col-12 text-end">
+                  <button class="btn btn-primary">Submit Issue</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- SCREEN 19: MY ISSUES -->
+          <section class="screen" id="dev-issues">
+            <div class="page-head">
+              <div>
+                <h2>My Issues</h2>
+                <p>Issues assigned to or reported by you</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <div class="table-responsive">
+                <table class="table table-hover">
+                  <thead>
+                    <tr>
+                      <th>Title</th>
+                      <th>Priority</th>
+                      <th>Reported</th>
+                      <th>Assigned To</th>
+                      <th>Status</th>
+                      <th>Update Status</th>
+                      <th>Comment</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Header overflow</strong></td>
+                      <td><span class="badge-s b-danger">High</span></td>
+                      <td>28 Oct 2026</td>
+                      <td>Arjun Kumar</td>
+                      <td><span class="badge-s b-info">In Progress</span></td>
+                      <td>
+                        <select class="form-select form-select-sm">
+                          <option>Open</option>
+                          <option selected>In Progress</option>
+                          <option>Fixed</option>
+                        </select>
+                      </td>
+                      <td>
+                        <button
+                          class="btn btn-sm btn-outline-primary"
+                          data-bs-toggle="modal"
+                          data-bs-target="#commentModal"
+                        >
+                          <i class="bi bi-chat-dots"></i> Add
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong>API timeout</strong></td>
+                      <td><span class="badge-s b-warning">Medium</span></td>
+                      <td>30 Oct 2026</td>
+                      <td>Arjun Kumar</td>
+                      <td><span class="badge-s b-danger">Open</span></td>
+                      <td>
+                        <select class="form-select form-select-sm">
+                          <option selected>Open</option>
+                          <option>In Progress</option>
+                          <option>Fixed</option>
+                        </select>
+                      </td>
+                      <td>
+                        <button
+                          class="btn btn-sm btn-outline-primary"
+                          data-bs-toggle="modal"
+                          data-bs-target="#commentModal"
+                        >
+                          <i class="bi bi-chat-dots"></i> Add
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <button
+                class="btn btn-primary mt-2"
+                onclick="toast('Issue status updated')"
+              >
+                Update Status
+              </button>
+            </div>
+          </section>
+
+          <!-- ================= MODULE 5: TESTER ================= -->
+          <!-- SCREEN 20: TESTER DASHBOARD -->
+          <section class="screen" id="test-dash">
+            <div class="page-head">
+              <div>
+                <h2>Tester Dashboard</h2>
+                <p>Bug activity overview</p>
+              </div>
+            </div>
+            <div
+              class="row g-3 mb-4 stats"
+              data-stats="Total Bugs Reported|64|bi-bug|;Open Bugs|18|bi-exclamation-circle|danger;Bugs Assigned|12|bi-person-check|cream;Bugs In Progress|9|bi-arrow-repeat|warning;Fixed Bugs|20|bi-wrench|success;Waiting for Verification|5|bi-patch-question|"
+            ></div>
+            <div class="row g-3">
+              <div class="col-lg-6">
+                <div class="card-box">
+                  <h5>Bug Status Distribution</h5>
+                  <div class="bar-chart">
+                    <div class="bar-col">
+                      <span class="val">18</span>
+                      <div class="bar" style="height: 85%"></div>
+                      Open
+                    </div>
+                    <div class="bar-col">
+                      <span class="val">9</span>
+                      <div class="bar cream" style="height: 45%"></div>
+                      Progress
+                    </div>
+                    <div class="bar-col">
+                      <span class="val">5</span>
+                      <div class="bar" style="height: 25%"></div>
+                      Verify
+                    </div>
+                    <div class="bar-col">
+                      <span class="val">20</span>
+                      <div class="bar cream" style="height: 95%"></div>
+                      Fixed
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="card-box">
+                  <h5>Recent Activities</h5>
+                  <ul class="activity" data-activity></ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCREEN 21: REPORT BUG -->
+          <section class="screen" id="test-report">
+            <div class="page-head">
+              <div>
+                <h2>Report Bug</h2>
+                <p>Provide clear details so developers can fix it fast</p>
+              </div>
+            </div>
+            <div class="card-box">
+              <form
+                onsubmit="return formDone(event, 'Bug submitted successfully');"
+                class="row g-3"
+              >
+                <div class="col-md-8">
+                  <label class="form-label">Bug Title</label
+                  ><input class="form-control" required />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Priority</label
+                  ><select class="form-select">
+                    <option>Low</option>
+                    <option>Medium</option>
+                    <option>High</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Bug Description</label
+                  ><textarea rows="3" class="form-control" required></textarea>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Select Project</label
+                  ><select class="form-select">
+                    <option>Website Redesign</option>
+                    <option>Mobile App</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Related Task</label
+                  ><select class="form-select">
+                    <option>T-102 Build dashboard API</option>
+                    <option>T-101 Design login page</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Steps to Reproduce</label
+                  ><textarea
+                    rows="3"
+                    class="form-control"
+                    placeholder="1. Open page&#10;2. Click button..."
+                    required
+                  ></textarea>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Expected Result</label
+                  ><textarea rows="2" class="form-control" required></textarea>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Actual Result</label
+                  ><textarea rows="2" class="form-control" required></textarea>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Upload Screenshot</label>
+                  <div class="upload-box">
+                    <i class="bi bi-cloud-arrow-up fs-2"></i><br /><input
+                      type="file"
+                      class="form-control mt-2"
+                      accept="image/*"
+                    />
+                  </div>
+                </div>
+                <div class="col-12 text-end">
+                  <button class="btn btn-primary">Submit Bug</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- SCREEN 22: BUG MANAGEMENT -->
+          <section class="screen" id="test-bugs">
+            <div class="page-head">
+              <div>
+                <h2>Bug Management</h2>
+                <p>All reported bugs</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <div class="toolbar">
+                <input
+                  class="form-control"
+                  placeholder="Search bugs..."
+                  data-filter="bugTable"
+                /><select class="form-select" data-filter="bugTable">
+                  <option value="">All Priority</option>
+                  <option>High</option>
+                  <option>Medium</option>
+                  <option>Low</option></select
+                ><select class="form-select" data-filter="bugTable">
+                  <option value="">All Status</option>
+                  <option>Open</option>
+                  <option>In Progress</option>
+                  <option>Fixed</option>
+                  <option>Verified</option>
+                </select>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover" id="bugTable">
+                  <thead>
+                    <tr>
+                      <th>Bug ID</th>
+                      <th>Title</th>
+                      <th>Project</th>
+                      <th>Reported By</th>
+                      <th>Assigned Developer</th>
+                      <th>Priority</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>BG-101</td>
+                      <td>Header overflow on mobile</td>
+                      <td>Website Redesign</td>
+                      <td>Sneha Rao</td>
+                      <td>Arjun Kumar</td>
+                      <td><span class="badge-s b-danger">High</span></td>
+                      <td><span class="badge-s b-info">In Progress</span></td>
+                    </tr>
+                    <tr>
+                      <td>BG-102</td>
+                      <td>Wrong login error message</td>
+                      <td>Mobile App</td>
+                      <td>Sneha Rao</td>
+                      <td>Meena Iyer</td>
+                      <td><span class="badge-s b-warning">Medium</span></td>
+                      <td><span class="badge-s b-success">Fixed</span></td>
+                    </tr>
+                    <tr>
+                      <td>BG-103</td>
+                      <td>Footer link broken</td>
+                      <td>Website Redesign</td>
+                      <td>Sneha Rao</td>
+                      <td>—</td>
+                      <td><span class="badge-s b-success">Low</span></td>
+                      <td><span class="badge-s b-danger">Open</span></td>
+                    </tr>
+                    <tr>
+                      <td>BG-104</td>
+                      <td>Cart total incorrect</td>
+                      <td>E-Shop</td>
+                      <td>Sneha Rao</td>
+                      <td>Rohan Das</td>
+                      <td><span class="badge-s b-danger">High</span></td>
+                      <td><span class="badge-s b-grey">Verified</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCREEN 23: VERIFY FIXED BUGS -->
+          <section class="screen" id="test-verify">
+            <div class="page-head">
+              <div>
+                <h2>Verify Fixed Bugs</h2>
+                <p>Re-test bugs marked as fixed by developers</p>
+              </div>
+            </div>
+            <div class="row g-3">
+              <div class="col-lg-6">
+                <div class="card-box">
+                  <div class="d-flex justify-content-between">
+                    <h5>BG-102 · Wrong login error message</h5>
+                    <span class="badge-s b-success">Fixed</span>
+                  </div>
+                  <ul class="detail-list mb-3">
+                    <li><span>Project</span><strong>Mobile App</strong></li>
+                    <li><span>Developer</span><strong>Meena Iyer</strong></li>
+                    <li>
+                      <span>Priority</span
+                      ><span class="badge-s b-warning">Medium</span>
+                    </li>
+                  </ul>
+                  <h6>Developer's Fix Description</h6>
+                  <p class="text-muted">
+                    Updated the validation logic and replaced the generic
+                    message with "Invalid email or password".
+                  </p>
+                  <label class="form-label">Test Result</label
+                  ><textarea
+                    rows="2"
+                    class="form-control mb-3"
+                    placeholder="Describe your test..."
+                  ></textarea>
+                  <div class="mb-3">
+                    <div class="form-check form-check-inline">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        name="pf1"
+                        id="pass1"
+                        checked
+                      /><label class="form-check-label text-success" for="pass1"
+                        ><i class="bi bi-check-circle"></i> Pass</label
+                      >
+                    </div>
+                    <div class="form-check form-check-inline">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        name="pf1"
+                        id="fail1"
+                      /><label class="form-check-label text-danger" for="fail1"
+                        ><i class="bi bi-x-circle"></i> Fail</label
+                      >
+                    </div>
+                  </div>
+                  <button
+                    class="btn btn-primary"
+                    onclick="toast('Bug marked as Verified')"
+                  >
+                    <i class="bi bi-patch-check"></i> Mark as Verified
+                  </button>
+                  <button
+                    class="btn btn-outline-primary"
+                    onclick="toast('Bug reopened and sent back to developer')"
+                  >
+                    <i class="bi bi-arrow-counterclockwise"></i> Reopen Bug
+                  </button>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="card-box">
+                  <div class="d-flex justify-content-between">
+                    <h5>BG-107 · Search returns no results</h5>
+                    <span class="badge-s b-success">Fixed</span>
+                  </div>
+                  <ul class="detail-list mb-3">
+                    <li><span>Project</span><strong>CRM System</strong></li>
+                    <li><span>Developer</span><strong>Rohan Das</strong></li>
+                    <li>
+                      <span>Priority</span
+                      ><span class="badge-s b-danger">High</span>
+                    </li>
+                  </ul>
+                  <h6>Developer's Fix Description</h6>
+                  <p class="text-muted">
+                    Fixed the SQL query filter and added case-insensitive
+                    matching.
+                  </p>
+                  <label class="form-label">Test Result</label
+                  ><textarea
+                    rows="2"
+                    class="form-control mb-3"
+                    placeholder="Describe your test..."
+                  ></textarea>
+                  <div class="mb-3">
+                    <div class="form-check form-check-inline">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        name="pf2"
+                        id="pass2"
+                      /><label class="form-check-label text-success" for="pass2"
+                        ><i class="bi bi-check-circle"></i> Pass</label
+                      >
+                    </div>
+                    <div class="form-check form-check-inline">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        name="pf2"
+                        id="fail2"
+                        checked
+                      /><label class="form-check-label text-danger" for="fail2"
+                        ><i class="bi bi-x-circle"></i> Fail</label
+                      >
+                    </div>
+                  </div>
+                  <button
+                    class="btn btn-primary"
+                    onclick="toast('Bug marked as Verified')"
+                  >
+                    <i class="bi bi-patch-check"></i> Mark as Verified
+                  </button>
+                  <button
+                    class="btn btn-outline-primary"
+                    onclick="toast('Bug reopened and sent back to developer')"
+                  >
+                    <i class="bi bi-arrow-counterclockwise"></i> Reopen Bug
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= MODULE 6: CLIENT ================= -->
+          <!-- SCREEN 24: CLIENT DASHBOARD -->
+          <section class="screen" id="client-dash">
+            <div class="page-head">
+              <div>
+                <h2>Client Dashboard</h2>
+                <p>Follow the progress of your projects</p>
+              </div>
+            </div>
+            <div
+              class="row g-3 mb-4 stats"
+              data-stats="My Projects|2|bi-folder2-open|;Total Tasks|75|bi-list-check|cream;Completed Tasks|52|bi-check2-circle|success;Pending Tasks|23|bi-hourglass-split|warning"
+            ></div>
+            <div class="row g-3">
+              <div class="col-lg-7">
+                <div class="card-box">
+                  <h5>Project Progress</h5>
+                  <p class="mb-1 d-flex justify-content-between">
+                    <span>Website Redesign</span><small>72%</small>
+                  </p>
+                  <div class="progress mb-3">
+                    <div class="progress-bar" style="width: 72%"></div>
+                  </div>
+                  <p class="mb-1 d-flex justify-content-between">
+                    <span>Mobile App</span><small>45%</small>
+                  </p>
+                  <div class="progress">
+                    <div
+                      class="progress-bar bg-warning"
+                      style="width: 45%"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-5">
+                <div class="card-box">
+                  <h5>Recent Updates</h5>
+                  <ul class="activity" data-activity></ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCREEN 25: PROJECT PROGRESS -->
+          <section class="screen" id="client-progress">
+            <div class="page-head">
+              <div>
+                <h2>Project Progress</h2>
+                <p>Detailed status of your project</p>
+              </div>
+              <select class="form-select" style="max-width: 220px">
+                <option>Website Redesign</option>
+                <option>Mobile App</option>
+              </select>
+            </div>
+            <div class="row g-3">
+              <div class="col-lg-7">
+                <div class="card-box">
+                  <h5>Website Redesign</h5>
+                  <p class="text-muted">
+                    A complete revamp of the corporate website with a modern,
+                    responsive design and improved performance.
+                  </p>
+                  <ul class="detail-list mb-3">
+                    <li><span>Start Date</span><strong>01 Jun 2026</strong></li>
+                    <li>
+                      <span>Expected End Date</span><strong>30 Nov 2026</strong>
+                    </li>
+                    <li>
+                      <span>Project Status</span
+                      ><span class="badge-s b-success">Active</span>
+                    </li>
+                  </ul>
+                  <div class="d-flex justify-content-between">
+                    <strong>Progress</strong><strong>72%</strong>
+                  </div>
+                  <div class="progress mb-3" style="height: 14px">
+                    <div class="progress-bar" style="width: 72%"></div>
+                  </div>
+                  <h6>Team Members</h6>
+                  <span class="member-chip"
+                    ><span class="avatar">PR</span>Priya Reddy</span
+                  ><span class="member-chip"
+                    ><span class="avatar">AK</span>Arjun Kumar</span
+                  ><span class="member-chip"
+                    ><span class="avatar">MI</span>Meena Iyer</span
+                  ><span class="member-chip"
+                    ><span class="avatar">SR</span>Sneha Rao</span
+                  >
+                </div>
+              </div>
+              <div class="col-lg-5">
+                <div class="card-box">
+                  <h5>Tasks Summary</h5>
+                  <div class="row text-center g-2 mb-3">
+                    <div class="col-6">
+                      <div class="p-3 rounded" style="background: #e1f5e6">
+                        <div class="fs-3 fw-bold text-success">29</div>
+                        Completed
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="p-3 rounded" style="background: #fff0dc">
+                        <div class="fs-3 fw-bold" style="color: #c76a00">
+                          11
+                        </div>
+                        Pending
+                      </div>
+                    </div>
+                  </div>
+                  <ul class="detail-list">
+                    <li>
+                      <span>Design login page</span
+                      ><span class="badge-s b-success">Done</span>
+                    </li>
+                    <li>
+                      <span>Build dashboard API</span
+                      ><span class="badge-s b-info">In Progress</span>
+                    </li>
+                    <li>
+                      <span>Payment page</span
+                      ><span class="badge-s b-grey">Pending</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCREEN 26: TASK VIEW -->
+          <section class="screen" id="client-tasks">
+            <div class="page-head">
+              <div>
+                <h2>Task View</h2>
+                <p>Tasks for your assigned projects (read-only)</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <div class="table-responsive">
+                <table class="table table-hover">
+                  <thead>
+                    <tr>
+                      <th>Task Name</th>
+                      <th>Description</th>
+                      <th>Assigned Member</th>
+                      <th>Deadline</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Design login page</strong></td>
+                      <td>Responsive login UI</td>
+                      <td>Arjun Kumar</td>
+                      <td>10 Nov 2026</td>
+                      <td><span class="badge-s b-success">Completed</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Build dashboard API</strong></td>
+                      <td>REST endpoints for stats</td>
+                      <td>Meena Iyer</td>
+                      <td>18 Nov 2026</td>
+                      <td><span class="badge-s b-info">In Progress</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Payment page</strong></td>
+                      <td>Checkout flow</td>
+                      <td>Rohan Das</td>
+                      <td>25 Nov 2026</td>
+                      <td><span class="badge-s b-grey">Pending</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCREEN 27: COMMENTS AND FEEDBACK -->
+          <section class="screen" id="client-feedback">
+            <div class="page-head">
+              <div>
+                <h2>Comments &amp; Feedback</h2>
+                <p>Share your thoughts with the project team</p>
+              </div>
+            </div>
+            <div class="row g-3">
+              <div class="col-lg-5">
+                <div class="card-box">
+                  <h5>Submit Feedback</h5>
+                  <form
+                    onsubmit="return formDone(event, 'Feedback submitted');"
+                  >
+                    <div class="mb-3">
+                      <label class="form-label">Select Project</label
+                      ><select class="form-select">
+                        <option>Website Redesign</option>
+                        <option>Mobile App</option>
+                      </select>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">Select Task</label
+                      ><select class="form-select">
+                        <option>Design login page</option>
+                        <option>Build dashboard API</option>
+                      </select>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">Write Comment</label
+                      ><textarea
+                        rows="4"
+                        class="form-control"
+                        required
+                      ></textarea>
+                    </div>
+                    <button class="btn btn-primary w-100">
+                      Submit Feedback
+                    </button>
+                  </form>
+                </div>
+              </div>
+              <div class="col-lg-7">
+                <div class="card-box">
+                  <h5>Previous Comments &amp; Team Responses</h5>
+                  <div class="comment">
+                    <div class="avatar">VS</div>
+                    <div>
+                      <strong>You</strong>
+                      <small class="text-muted"
+                        >· 28 Oct 2026 · Design login page</small
+                      >
+                      <p class="mb-0">
+                        Please make the login button colour a bit darker.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="comment reply">
+                    <div class="avatar">AK</div>
+                    <div>
+                      <strong>Arjun Kumar</strong>
+                      <span class="badge-s b-info">Team</span>
+                      <small class="text-muted">· 29 Oct 2026</small>
+                      <p class="mb-0">
+                        Done! The updated colour is live on staging.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="comment">
+                    <div class="avatar">VS</div>
+                    <div>
+                      <strong>You</strong>
+                      <small class="text-muted"
+                        >· 30 Oct 2026 · Build dashboard API</small
+                      >
+                      <p class="mb-0">When will the charts be ready?</p>
+                    </div>
+                  </div>
+                  <div class="comment reply">
+                    <div class="avatar">PR</div>
+                    <div>
+                      <strong>Priya Reddy</strong>
+                      <span class="badge-s b-info">Team</span>
+                      <small class="text-muted">· 31 Oct 2026</small>
+                      <p class="mb-0">Charts are planned for next Tuesday.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- =============== MODALS =============== -->
+    <div class="modal fade" id="userModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius: 16px">
+          <div class="modal-header border-0">
+            <h5 class="modal-title">Add / Edit User</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <form
+            onsubmit="
+              bootstrap.Modal.getInstance(
+                document.getElementById('userModal'),
+              ).hide();
+              toast('User saved');
+              return false;
+            "
+          >
+            <div class="modal-body">
+              <div class="mb-3">
+                <label class="form-label">Full Name</label
+                ><input class="form-control" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Email</label
+                ><input type="email" class="form-control" required />
+              </div>
+              <div class="row">
+                <div class="col-6 mb-3">
+                  <label class="form-label">Role</label
+                  ><select class="form-select">
+                    <option>Developer</option>
+                    <option>Tester</option>
+                    <option>Client</option>
+                    <option>Project Manager</option>
+                    <option>Administrator</option>
+                  </select>
+                </div>
+                <div class="col-6 mb-3">
+                  <label class="form-label">Status</label
+                  ><select class="form-select">
+                    <option>Active</option>
+                    <option>Inactive</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer border-0">
+              <button
+                type="button"
+                class="btn btn-outline-primary"
+                data-bs-dismiss="modal"
+              >
+                Cancel</button
+              ><button class="btn btn-primary">Save User</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="assignModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius: 16px">
+          <div class="modal-header border-0">
+            <h5 class="modal-title">Assign Issue / Update Priority</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label">Assign Developer</label
+              ><select class="form-select">
+                <option>Arjun Kumar</option>
+                <option>Meena Iyer</option>
+                <option>Rohan Das</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Priority</label
+              ><select class="form-select">
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer border-0">
+            <button class="btn btn-outline-primary" data-bs-dismiss="modal">
+              Cancel</button
+            ><button
+              class="btn btn-primary"
+              data-bs-dismiss="modal"
+              onclick="toast('Issue updated')"
+            >
+              Save
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="commentModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius: 16px">
+          <div class="modal-header border-0">
+            <h5 class="modal-title">Add Comment</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <textarea
+              rows="4"
+              class="form-control"
+              placeholder="Write your comment..."
+            ></textarea>
+          </div>
+          <div class="modal-footer border-0">
+            <button class="btn btn-outline-primary" data-bs-dismiss="modal">
+              Cancel</button
+            ><button
+              class="btn btn-primary"
+              data-bs-dismiss="modal"
+              onclick="toast('Comment added')"
+            >
+              Post Comment
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="deleteModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content text-center p-3" style="border-radius: 16px">
+          <div class="fs-1 text-danger">
+            <i class="bi bi-exclamation-triangle"></i>
+          </div>
+          <h5>Are you sure?</h5>
+          <p class="text-muted" id="delText">This action cannot be undone.</p>
+          <div class="d-flex justify-content-center gap-2">
+            <button class="btn btn-outline-primary" data-bs-dismiss="modal">
+              Cancel</button
+            ><button
+              class="btn btn-danger"
+              data-bs-dismiss="modal"
+              onclick="toast('Deleted successfully')"
+            >
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 2000">
+      <div
+        id="toastBox"
+        class="toast align-items-center text-white border-0"
+        style="background: var(--navy)"
+        role="alert"
+      >
+        <div class="d-flex">
+          <div class="toast-body" id="toastMsg">Done</div>
+          <button
+            class="btn-close btn-close-white me-2 m-auto"
+            data-bs-dismiss="toast"
+          ></button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      /* ---------- Role-based navigation config ---------- */
+      const ROLES = {
+        admin: {
+          label: "Administrator",
+          name: "Admin User",
+          init: "AD",
+          home: "admin-dash",
+          nav: [
+            ["admin-dash", "bi-speedometer2", "Dashboard"],
+            ["admin-users", "bi-people", "User Management"],
+            ["admin-roles", "bi-shield-lock", "Role Management"],
+          ],
+        },
+        pm: {
+          label: "Project Manager",
+          name: "Priya Reddy",
+          init: "PR",
+          home: "pm-dash",
+          nav: [
+            ["pm-dash", "bi-speedometer2", "Dashboard"],
+            ["pm-create", "bi-folder-plus", "Create Project"],
+            ["pm-projects", "bi-folder2-open", "Manage Projects"],
+            ["pm-team", "bi-people", "Team Members"],
+            ["pm-task-create", "bi-plus-square", "Create Task"],
+            ["pm-tasks", "bi-list-check", "All Tasks"],
+            ["pm-issues", "bi-bug", "Issue Management"],
+            ["pm-reports", "bi-bar-chart-line", "Reports"],
+          ],
+        },
+        dev: {
+          label: "Developer",
+          name: "Arjun Kumar",
+          init: "AK",
+          home: "dev-dash",
+          nav: [
+            ["dev-dash", "bi-speedometer2", "Dashboard"],
+            ["dev-tasks", "bi-list-check", "My Tasks"],
+            ["dev-task-detail", "bi-card-text", "Task Details"],
+            ["dev-report-issue", "bi-flag", "Report an Issue"],
+            ["dev-issues", "bi-bug", "My Issues"],
+          ],
+        },
+        tester: {
+          label: "Tester",
+          name: "Sneha Rao",
+          init: "SR",
+          home: "test-dash",
+          nav: [
+            ["test-dash", "bi-speedometer2", "Dashboard"],
+            ["test-report", "bi-bug-fill", "Report Bug"],
+            ["test-bugs", "bi-list-ul", "Bug Management"],
+            ["test-verify", "bi-patch-check", "Verify Fixed Bugs"],
+          ],
+        },
+        client: {
+          label: "Client",
+          name: "Vikram Singh",
+          init: "VS",
+          home: "client-dash",
+          nav: [
+            ["client-dash", "bi-speedometer2", "Dashboard"],
+            ["client-progress", "bi-graph-up", "Project Progress"],
+            ["client-tasks", "bi-list-check", "Task View"],
+            ["client-feedback", "bi-chat-dots", "Comments & Feedback"],
+          ],
+        },
+      };
+      const ACTIVITIES = [
+        [
+          "bi-check2-circle",
+          'Arjun completed "Design login page"',
+          "2 hours ago",
+        ],
+        ["bi-bug", "Sneha reported bug BG-103", "4 hours ago"],
+        ["bi-person-plus", "Meena added to Website Redesign", "Yesterday"],
+        ["bi-folder-plus", 'New project "E-Shop" created', "2 days ago"],
+        [
+          "bi-chat-dots",
+          "Client commented on Build dashboard API",
+          "3 days ago",
+        ],
+      ];
+      let currentRole = null;
+
+      /* ---------- Public pages ---------- */
+      function showPublic(id) {
+        document
+          .querySelectorAll(".pub-screen")
+          .forEach((s) => (s.style.display = "none"));
+        document.getElementById(id).style.display = "block";
+        window.scrollTo(0, 0);
+      }
+      function registerUser(e) {
+        e.preventDefault();
+        const msg = document.getElementById("regMsg");
+        const email = document.getElementById("regEmail").value.trim();
+        const p1 = document.getElementById("regPass").value,
+          p2 = document.getElementById("regPass2").value;
+        if (!document.getElementById("regName").value.trim())
+          return err(msg, "Full name is required.");
+        if (!/^\S+@\S+\.\S+$/.test(email))
+          return err(msg, "Please enter a valid email address.");
+        if (p1.length < 6)
+          return err(msg, "Password must be at least 6 characters.");
+        if (p1 !== p2) return err(msg, "Passwords do not match.");
+        msg.innerHTML =
+          '<span class="text-success"><i class="bi bi-check-circle"></i> Registered successfully! Redirecting to login…</span>';
+        setTimeout(() => {
+          msg.innerHTML = "";
+          showPublic("login");
+        }, 1200);
+      }
+      function loginUser(e) {
+        e.preventDefault();
+        const msg = document.getElementById("logMsg");
+        if (
+          !/^\S+@\S+\.\S+$/.test(
+            document.getElementById("logEmail").value.trim(),
+          )
+        )
+          return err(msg, "Please enter a valid email address.");
+        if (!document.getElementById("logPass").value)
+          return err(msg, "Password is required.");
+        msg.innerHTML = "";
+        enterApp(document.getElementById("logRole").value); // role-based redirect
+      }
+      function err(el, t) {
+        el.innerHTML =
+          '<span class="text-danger"><i class="bi bi-exclamation-circle"></i> ' +
+          t +
+          "</span>";
+        return false;
+      }
+
+      /* ---------- App ---------- */
+      function enterApp(role) {
+        currentRole = role;
+        const r = ROLES[role];
+        document.getElementById("public").style.display = "none";
+        document.getElementById("app").style.display = "block";
+        document.getElementById("roleTag").textContent = r.label;
+        document.getElementById("userName").textContent = r.name;
+        document.getElementById("userRole").textContent = r.label;
+        document.getElementById("userAvatar").textContent = r.init;
+        document.getElementById("sideNav").innerHTML = r.nav
+          .map(
+            (n) =>
+              `<div class="nav-item-link" data-go="${n[0]}" onclick="go('${n[0]}')"><i class="bi ${n[1]}"></i> ${n[2]}</div>`,
+          )
+          .join("");
+        go(r.home);
+      }
+      function go(id) {
+        // users can only open screens that belong to their role
+        if (!ROLES[currentRole].nav.some((n) => n[0] === id)) {
+          toast("Access denied for your role");
+          return;
+        }
+        document
+          .querySelectorAll(".screen")
+          .forEach((s) => s.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+        document
+          .querySelectorAll(".nav-item-link")
+          .forEach((l) => l.classList.toggle("active", l.dataset.go === id));
+        const item = ROLES[currentRole].nav.find((n) => n[0] === id);
+        document.getElementById("topTitle").textContent = item
+          ? item[2]
+          : "Dashboard";
+        document.getElementById("sidebar").classList.remove("open");
+        window.scrollTo(0, 0);
+      }
+      function logout() {
+        document.getElementById("app").style.display = "none";
+        document.getElementById("public").style.display = "block";
+        showPublic("login");
+        currentRole = null;
+      }
+
+      /* ---------- Helpers ---------- */
+      function toast(m) {
+        document.getElementById("toastMsg").textContent = m;
+        bootstrap.Toast.getOrCreateInstance(
+          document.getElementById("toastBox"),
+          { delay: 2500 },
+        ).show();
+      }
+      function confirmDelete(what) {
+        document.getElementById("delText").textContent =
+          "This " + what + " will be permanently deleted.";
+        new bootstrap.Modal(document.getElementById("deleteModal")).show();
+      }
+      function formDone(e, m) {
+        e.preventDefault();
+        toast(m);
+        e.target.reset();
+        return false;
+      }
+
+      /* Build stat cards:  "Label|Number|icon|colour;..."  */
+      document.querySelectorAll(".stats").forEach((box) => {
+        box.innerHTML = box.dataset.stats
+          .split(";")
+          .map((s) => {
+            const [l, n, i, c] = s.split("|");
+            return `<div class="col-6 col-md-4 col-xl-2"><div class="stat-card ${c}"><div class="ico"><i class="bi ${i}"></i></div><div><div class="num">${n}</div><div class="lbl">${l}</div></div></div></div>`;
+          })
+          .join("");
+      });
+      /* Recent activity lists */
+      document.querySelectorAll("[data-activity]").forEach((ul) => {
+        ul.innerHTML = ACTIVITIES.map(
+          (a) =>
+            `<li><div class="a-ico"><i class="bi ${a[0]}"></i></div><div>${a[1]}<small>${a[2]}</small></div></li>`,
+        ).join("");
+      });
+      /* Table search + filter: all controls with the same data-filter work together */
+      document.querySelectorAll("[data-filter]").forEach((ctrl) => {
+        const run = () => {
+          const id = ctrl.dataset.filter;
+          const vals = [...document.querySelectorAll(`[data-filter="${id}"]`)]
+            .map((c) => c.value.toLowerCase())
+            .filter((v) => v);
+          document.querySelectorAll(`#${id} tbody tr`).forEach((tr) => {
+            const t = tr.textContent.toLowerCase();
+            tr.style.display = vals.every((v) => t.includes(v)) ? "" : "none";
+          });
+        };
+        ctrl.addEventListener("input", run);
+        ctrl.addEventListener("change", run);
+      });
+    </script>
+  </body>
+</html>

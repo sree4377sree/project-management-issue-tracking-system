@@ -1,0 +1,684 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}Dashboard | ProjectFlow - Enterprise Project & Issue Tracking{% endblock %}
+{% block body_class %}{% endblock %}
+{% block extra_head %}
+    
+    
+    
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=12" />
+    <style>
+      /* Layout & Global Enhancements */
+      html, body {
+        min-height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        background: var(--bg);
+        font-family: Arial, Helvetica, sans-serif;
+        color: var(--heading);
+      }
+      .dashboard-container {
+        flex: 1 0 auto;
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 28px 24px 60px;
+        width: 100%;
+      }
+
+      /* Unified Header */
+      .topbar {
+        min-height: 72px;
+        background: var(--navbar);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 28px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        position: sticky;
+        top: 0;
+        z-index: 40;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: var(--heading);
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .brand-icon {
+        width: 38px;
+        height: 38px;
+        background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+        color: var(--on-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        font-size: 20px;
+        font-weight: 800;
+        box-shadow: 0 4px 10px rgba(3, 105, 161, 0.25);
+      }
+      .navigation {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      .navigation a {
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 600;
+        font-size: 14px;
+        padding: 8px 0;
+        position: relative;
+        transition: color 0.15s ease;
+      }
+      .navigation a:hover {
+        color: var(--primary);
+      }
+      .navigation a.active {
+        color: var(--primary);
+        border-bottom: 2px solid var(--primary);
+      }
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .header-search {
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 7px 14px;
+        font-size: 13px;
+        color: var(--heading);
+        outline: none;
+        width: 220px;
+        transition: all 0.15s ease;
+      }
+      .header-search:focus {
+        border-color: var(--primary);
+        background: var(--surface);
+        box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15);
+      }
+      .btn-header-cta {
+        background: var(--primary);
+        color: var(--on-primary);
+        padding: 8px 14px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+        transition: all 0.15s ease;
+      }
+      .btn-header-cta:hover {
+        background: var(--primary-hover);
+        transform: translateY(-1px);
+      }
+      .profile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-left: 14px;
+        border-left: 1px solid var(--border);
+      }
+      .profile-info {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.2;
+      }
+      .profile-name {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--heading);
+      }
+      .profile-role {
+        font-size: 11px;
+        color: var(--text);
+        font-weight: 500;
+      }
+      .avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--primary-soft);
+        color: var(--primary);
+        font-size: 12px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid var(--border);
+      }
+      .btn-logout {
+        color: var(--priority-high);
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 8px;
+        border-radius: 6px;
+        background: var(--err-bg);
+        transition: background 0.15s ease;
+      }
+      .btn-logout:hover {
+        background: var(--err-bg);
+      }
+
+      /* Hero Banner / Quick Links */
+      .dashboard-hero {
+        background: linear-gradient(135deg, var(--surface), var(--surface-2));
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px 28px;
+        margin-bottom: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 18px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+      }
+      .hero-title h1 {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--heading);
+        margin: 0 0 6px 0;
+      }
+      .hero-title p {
+        font-size: 13px;
+        color: var(--text);
+        margin: 0;
+      }
+      .hero-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .hero-btn {
+        padding: 9px 16px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.15s ease;
+      }
+      .hero-btn-primary {
+        background: var(--primary);
+        color: var(--on-primary);
+      }
+      .hero-btn-primary:hover {
+        background: var(--primary-hover);
+      }
+      .hero-btn-secondary {
+        background: var(--surface);
+        color: var(--heading);
+        border: 1px solid var(--border);
+      }
+      .hero-btn-secondary:hover {
+        background: var(--surface-2);
+        border-color: var(--muted);
+      }
+
+      /* Stat Cards */
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px;
+        margin-bottom: 26px;
+      }
+      .stat-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      }
+      .stat-heading {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+      .stat-card h2 {
+        font-size: 32px;
+        font-weight: 800;
+        color: var(--heading);
+        margin: 0 0 6px 0;
+        line-height: 1;
+      }
+      .stat-card p {
+        font-size: 12px;
+        margin: 0;
+      }
+      .green-text { color: var(--priority-low); font-weight: 600; }
+      .orange-text { color: var(--priority-medium); font-weight: 600; }
+      .muted-text { color: var(--text); }
+
+      /* Content Panels */
+      .content-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+        margin-bottom: 26px;
+      }
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      }
+      .panel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+        border-bottom: 1px solid var(--surface-2);
+        padding-bottom: 12px;
+      }
+      .panel-header h2 {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--heading);
+        margin: 0;
+      }
+      .panel-header a {
+        color: var(--primary);
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .panel-header a:hover {
+        text-decoration: underline;
+      }
+
+      /* Progress Bar */
+      .progress-item {
+        margin-bottom: 16px;
+      }
+      .progress-title {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      .progress-track {
+        background: var(--border);
+        height: 8px;
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .progress-fill {
+        background: linear-gradient(90deg, var(--primary), var(--primary));
+        height: 100%;
+        border-radius: 6px;
+      }
+
+      /* Tables */
+      .table-wrapper {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th, td {
+        padding: 12px 14px;
+        text-align: left;
+        border-bottom: 1px solid var(--surface-2);
+        font-size: 13px;
+      }
+      th {
+        color: var(--text);
+        font-size: 12px;
+        text-transform: uppercase;
+        font-weight: 600;
+      }
+      .priority-badge {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .priority-high { background: var(--err-bg); color: var(--err-text); }
+      .priority-medium { background: var(--warn-bg); color: var(--warn-text); }
+      .priority-low { background: var(--primary-soft); color: var(--primary-hover); }
+      .status-pill {
+        display: inline-block;
+        padding: 3px 9px;
+        border-radius: 12px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .status-todo { background: var(--surface-2); color: var(--text); }
+      .status-progress { background: var(--primary-soft); color: var(--primary); }
+      .status-done { background: var(--ok-bg); color: var(--priority-low); }
+
+      /* Global Site Footer */
+      .site-footer {
+        flex-shrink: 0;
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        width: 100%;
+        padding: 24px 0;
+      }
+      .footer-container {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .footer-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .footer-tagline {
+        color: var(--text);
+        font-size: 13px;
+        border-left: 1px solid var(--border);
+        padding-left: 14px;
+        margin: 0;
+      }
+      .footer-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .footer-links a {
+        text-decoration: none;
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 500;
+        transition: color 0.15s ease;
+      }
+      .footer-links a:hover {
+        color: var(--primary);
+      }
+      .footer-bottom {
+        border-top: 1px solid var(--surface-2);
+        padding-top: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      @media (max-width: 900px) {
+        .content-grid {
+          grid-template-columns: 1fr;
+        }
+        .header-search {
+          display: none;
+        }
+      }
+    </style>
+{% endblock %}
+
+{% block content %}
+<!-- Top Global Header -->
+    <header class="topbar">
+      {% include 'partials/brand.html' %}
+
+      <nav class="navigation">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'dashboard' %}" class="active">Dashboard</a>
+        <a href="{% url 'projects' %}">Projects</a>
+        <a href="{% url 'sprint_board' %}">Sprint Board</a>
+        </nav>
+
+      <div class="header-right">
+        <form action="{% url 'search' %}" method="get" style="display: flex; margin: 0;">
+          <input class="header-search" type="search" name="q" placeholder="Search tasks, projects, issues..." value="{{ request.GET.q }}" />
+        </form>
+        <a href="{% url 'issues' %}" class="btn-header-cta">+ Open Board</a>
+        
+        <div class="profile">
+          <div class="avatar">
+            {{ request.session.user_name|default:"U"|slice:":2"|upper }}
+          </div>
+          <div class="profile-info">
+            <span class="profile-name">{{ request.session.user_name|default:"User" }}</span>
+            <span class="profile-role">{{ request.session.user_role|default:"Guest" }}</span>
+          </div>
+          {% if request.session.user_id %}
+          <a href="{% url 'logout' %}" class="btn-logout" title="Sign out of your account">Sign Out</a>
+          {% else %}
+          <a href="{% url 'login' %}" class="btn-logout" style="background:var(--primary-soft); color:var(--primary-hover);" title="Sign in">Sign In</a>
+          {% endif %}
+        </div>
+      </div>
+</header>
+
+    <!-- Main Dashboard Container -->
+    <main class="dashboard-container">
+      <!-- Hero Banner with Quick Actions -->
+      <section class="dashboard-hero">
+        <div class="hero-title">
+          <h1>Project Management & Issue Tracking Overview</h1>
+          <p>Welcome back, <strong>{{ request.session.user_name|default:"Project Manager" }}</strong>. Track progress, sprints, and team deliverables in real-time.</p>
+        </div>
+        <div class="hero-actions">
+          <a href="{% url 'issues' %}" class="hero-btn hero-btn-primary">
+            <span>⚡</span> Sprint 24 Board
+          </a>
+          <a href="{% url 'projects' %}" class="hero-btn hero-btn-secondary">
+            <span>📁</span> Projects List
+          </a>
+          <a href="{% url 'tasks' %}" class="hero-btn hero-btn-secondary">
+            <span>✓</span> Developer Tasks
+          </a>
+        </div>
+      </section>
+
+      <!-- Statistics Grid -->
+      <section class="stats-grid">
+        <div class="stat-card" style="cursor: pointer;" onclick="window.location='{% url 'team' %}'">
+          <div class="stat-heading">
+            <span>▣</span>
+            <span>Active Projects</span>
+          </div>
+          <h2>{{ active_projects_count|default:0 }}</h2>
+          <p class="green-text">Active projects in workspace</p>
+        </div>
+
+        <div class="stat-card" style="cursor: pointer;" onclick="window.location='{% url 'issues' %}'">
+          <div class="stat-heading">
+            <span>▤</span>
+            <span>Open Issues</span>
+          </div>
+          <h2>{{ open_issues|default:0 }}</h2>
+          <p class="orange-text">Open/In Progress items</p>
+        </div>
+
+        <div class="stat-card" style="cursor: pointer;" onclick="window.location='{% url 'tasks' %}'">
+          <div class="stat-heading">
+            <span>✓</span>
+            <span>Completed Tasks</span>
+          </div>
+          <h2>{{ completed_tasks_count|default:0 }}</h2>
+          <p class="green-text">Successfully verified & closed</p>
+        </div>
+
+        <div class="stat-card" style="cursor: pointer;" onclick="window.location='{% url 'team' %}'">
+          <div class="stat-heading">
+            <span>👥</span>
+            <span>Team Members</span>
+          </div>
+          <h2>{{ team_members_count|default:0 }}</h2>
+          <p class="muted-text">Collaborating across teams</p>
+        </div>
+      </section>
+
+      <!-- Content Grid: Project Progress & Issue Tracking Overview -->
+      <section class="content-grid">
+        <!-- Project Progress Panel -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Project Progress Overview</h2>
+            <a href="{% url 'projects' %}">Manage Projects →</a>
+          </div>
+
+          {% for item in project_progress %}
+          <div class="progress-item">
+            <div class="progress-title">
+              <strong>{{ item.project.project_name }}</strong>
+              <strong>{{ item.pct }}%</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: {{ item.pct }}%;"></div>
+            </div>
+            <p style="font-size: 12px; color: var(--text); margin-top: 6px;">
+              {{ item.done }} of {{ item.total }} completed · {{ item.open_issues|default:0 }} open issues
+            </p>
+          </div>
+          {% empty %}
+          <p style="color: var(--text); font-size: 13px;">No projects found.</p>
+          {% endfor %}
+        </div>
+
+        <!-- Issue Tracking & Sprint Highlights Panel -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Sprint Board Highlights</h2>
+            <a href="{% url 'issues' %}">View Full Board →</a>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            {% for issue in recent_issues %}
+            <div style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+              <div style="min-width: 0;">
+                <span style="font-size: 11px; font-weight: 700; color: var(--primary);">ISS-{{ issue.issue_id }}</span>
+                <p style="font-size: 13px; font-weight: 600; margin: 2px 0 0; color: var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ issue.issue_title }}</p>
+              </div>
+              <span class="status-pill {% if issue.status == 'Resolved' or issue.status == 'Closed' %}status-done{% elif issue.status == 'In Progress' %}status-progress{% else %}status-todo{% endif %}">{{ issue.status }}</span>
+            </div>
+            {% empty %}
+            <p style="color: var(--text); font-size: 13px;">No issues found.</p>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <!-- Task and Issue Activity Table -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Recent Activity & Deliverables</h2>
+          <a href="{% url 'tasks' %}">View All Tasks →</a>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Item Title</th>
+                <th>Assignee</th>
+                <th>Priority</th>
+                <th>Sprint / Module</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for task in recent_tasks %}
+              <tr>
+                <td><strong>{{ task.task_title }}</strong></td>
+                <td>{{ task.assigned_to.full_name|default:"Marcus Chen" }}</td>
+                <td>
+                  <span class="priority-badge {% if task.priority == 'High' or task.priority == 'Critical' %}priority-high{% elif task.priority == 'Medium' %}priority-medium{% else %}priority-low{% endif %}">
+                    {{ task.priority }}
+                  </span>
+                </td>
+                <td>Sprint 24</td>
+                <td>
+                  <span class="status-pill {% if task.status == 'Done' or task.status == 'Completed' %}status-done{% elif task.status == 'In Progress' %}status-progress{% else %}status-todo{% endif %}">
+                    {{ task.status }}
+                  </span>
+                </td>
+                <td><a href="{% url 'tasks' %}" style="color: var(--primary); text-decoration: none; font-weight: 600;">View →</a></td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td><strong>OAuth2 refresh token rotation in auth backend</strong></td>
+                <td>Marcus Chen</td>
+                <td><span class="priority-badge priority-high">High</span></td>
+                <td>Sprint 24</td>
+                <td><span class="status-pill status-progress">In Progress</span></td>
+                <td><a href="{% url 'issues' %}" style="color: var(--primary); text-decoration: none; font-weight: 600;">Inspect →</a></td>
+              </tr>
+              <tr>
+                <td><strong>Stabilize Cypress regression suites on project settings</strong></td>
+                <td>Aria Stark</td>
+                <td><span class="priority-badge priority-medium">Medium</span></td>
+                <td>Sprint 24</td>
+                <td><span class="status-pill status-todo">To Do</span></td>
+                <td><a href="{% url 'issues' %}" style="color: var(--primary); text-decoration: none; font-weight: 600;">Inspect →</a></td>
+              </tr>
+              <tr>
+                <td><strong>Rebalance AWS ElastiCache cluster slot assignments</strong></td>
+                <td>Marcus Chen</td>
+                <td><span class="priority-badge priority-low">Low</span></td>
+                <td>Sprint 24</td>
+                <td><span class="status-pill status-done">Done</span></td>
+                <td><a href="{% url 'issues' %}" style="color: var(--primary); text-decoration: none; font-weight: 600;">Inspect →</a></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Global Site Footer -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="{% url 'home' %}" class="brand" style="font-size: 18px;">
+              <span class="brand-icon" style="width: 30px; height: 30px; font-size: 15px;">P</span>
+              <span>ProjectFlow</span>
+            </a>
+            <p class="footer-tagline">Enterprise Project Management & Issue Tracking System</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© {% now "Y" %} ProjectFlow. All rights reserved.</p>
+          <span>Enterprise Edition v2.4</span>
+        </div>
+      </div>
+    </footer>
+{% endblock %}

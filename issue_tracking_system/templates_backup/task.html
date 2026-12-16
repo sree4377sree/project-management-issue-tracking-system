@@ -1,0 +1,611 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Board | ProjectFlow</title>
+    <link rel="stylesheet" href="{% static 'css/task.css' %}" />
+    <style>
+      html,
+      body {
+        min-height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        background: #f4f7fb;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #10214a;
+      }
+
+      /* Shared top header (matches the Projects and Dashboard screens) */
+      .topbar {
+        min-height: 90px;
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 4%;
+        gap: 25px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        position: sticky;
+        top: 0;
+        z-index: 40;
+      }
+      .topbar .brand {
+        color: #10214a;
+        font-size: 32px;
+      }
+      .topbar .brand-icon {
+        border-radius: 12px;
+        padding: 9px 15px;
+      }
+      .navigation {
+        display: flex;
+        gap: 25px;
+        flex-wrap: wrap;
+      }
+      .navigation a {
+        text-decoration: none;
+        color: #252b42;
+        font-weight: bold;
+        padding: 12px 0;
+        font-size: 14px;
+      }
+      .navigation a:hover,
+      .navigation a.active {
+        color: #0864bf;
+      }
+      .navigation a.active {
+        border-bottom: 3px solid #0864bf;
+      }
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+      .header-right input {
+        width: 220px;
+        padding: 10px 14px;
+        border: 1px solid #cbd2df;
+        border-radius: 25px;
+        font-size: 13px;
+        outline: none;
+      }
+      .header-right input:focus {
+        border-color: #0284c7;
+        box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+      }
+      .profile {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-weight: bold;
+        font-size: 13px;
+        white-space: nowrap;
+      }
+
+      .board-container {
+        flex: 1 0 auto;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 28px 24px 60px;
+        width: 100%;
+      }
+      .view-label {
+        margin-bottom: 10px;
+        color: #64748b;
+        font-size: 12px;
+        font-weight: bold;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .board-heading {
+        align-items: flex-end;
+        margin-bottom: 22px;
+      }
+      .board-heading h1 {
+        font-size: 34px;
+        letter-spacing: -0.02em;
+      }
+      .board-heading p {
+        color: #64748b;
+        font-size: 14px;
+      }
+      .btn-new-task {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 18px;
+        border-radius: 8px;
+        background: #0284c7;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background 0.15s ease;
+      }
+      .btn-new-task:hover {
+        background: #0369a1;
+      }
+
+      .messages {
+        margin: 0 0 20px;
+      }
+      .alert {
+        padding: 12px 18px;
+        border: 1px solid #bbf7d0;
+        border-radius: 10px;
+        background: #f0fdf4;
+        color: #15803d;
+        font-size: 14px;
+      }
+      .alert.error {
+        border-color: #fecaca;
+        background: #fef2f2;
+        color: #b91c1c;
+      }
+
+      .task-filters {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 26px;
+        padding: 16px;
+        background: #ffffff;
+        border-radius: 14px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+      .task-filters input,
+      .task-filters select {
+        padding: 10px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 9px;
+        background: #ffffff;
+        color: #0f172a;
+        font: inherit;
+        font-size: 14px;
+        outline: none;
+      }
+      .task-filters input {
+        flex: 1 1 220px;
+        min-width: 160px;
+      }
+      .task-filters input:focus,
+      .task-filters select:focus {
+        border-color: #0284c7;
+        box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+      }
+      .task-filters button {
+        padding: 10px 20px;
+        border: 0;
+        border-radius: 9px;
+        background: #0284c7;
+        color: #ffffff;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .task-filters button:hover {
+        background: #0369a1;
+      }
+      .task-filters .clear-filters {
+        color: #dc2626;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .task-filters .clear-filters:hover {
+        text-decoration: underline;
+      }
+      .task-filters .sprint-count {
+        margin-left: auto;
+        color: #64748b;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .priority-label.critical {
+        background: #7c3aed;
+      }
+
+      .task-footer {
+        align-items: flex-end;
+      }
+      .task-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .task-actions .action-link {
+        padding: 6px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 7px;
+        background: #ffffff;
+        color: #0284c7;
+        font: inherit;
+        font-size: 12px;
+        font-weight: bold;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          background 0.15s ease,
+          border-color 0.15s ease;
+      }
+      .task-actions .action-link:hover {
+        background: #f0f9ff;
+        border-color: #0284c7;
+        text-decoration: none;
+      }
+      .task-actions .action-link.delete {
+        color: #dc2626;
+        border-color: #fecaca;
+      }
+      .task-actions .action-link.delete:hover {
+        background: #fef2f2;
+        border-color: #fca5a5;
+      }
+      .task-actions .delete-form {
+        display: inline;
+        margin: 0;
+      }
+      .empty-card {
+        border: 1px dashed #dbe3ee;
+      }
+
+      /* Global Site Footer */
+      .site-footer {
+        flex-shrink: 0;
+        background: #ffffff;
+        border-top: 1px solid #e2e8f0;
+        width: 100%;
+        padding: 24px 0;
+      }
+      .footer-container {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .footer-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .footer-tagline {
+        color: #64748b;
+        font-size: 13px;
+        border-left: 1px solid #cbd5e1;
+        padding-left: 14px;
+        margin: 0;
+      }
+      .footer-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .footer-links a {
+        text-decoration: none;
+        color: #64748b;
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .footer-links a:hover {
+        color: #0284c7;
+      }
+      .footer-bottom {
+        border-top: 1px solid #f1f5f9;
+        padding-top: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #94a3b8;
+        font-size: 12px;
+      }
+
+      @media (max-width: 1100px) {
+        .topbar {
+          flex-wrap: wrap;
+        }
+        .board-heading {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .kanban-board {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 760px) {
+        .navigation {
+          order: 3;
+          width: 100%;
+          gap: 16px;
+        }
+        .header-right {
+          width: 100%;
+        }
+        .header-right form {
+          flex: 1;
+        }
+        .header-right input {
+          width: 100%;
+        }
+        .kanban-board {
+          grid-template-columns: 1fr;
+        }
+        .task-filters .sprint-count {
+          margin-left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top Global Header -->
+    <header class="topbar">
+      {% include 'partials/brand.html' %}
+
+      <nav class="navigation">
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'projects' %}">Projects</a>
+        <a href="{% url 'issues' %}">Sprint Board</a>
+        <a href="{% url 'tasks' %}" class="active">Tasks</a>
+      </nav>
+
+      <div class="header-right">
+        <form action="{% url 'search' %}" method="get" style="display: flex; margin: 0;">
+          <input type="search" name="q" placeholder="Search tasks..." />
+        </form>
+        {% if request.session.user_id %}
+          <a href="{% url 'dashboard' %}" class="profile" style="text-decoration: none; color: inherit;">
+            <span>👤</span>
+            <span>{{ request.session.user_name }}</span>
+          </a>
+          <a href="{% url 'logout' %}" style="text-decoration: none; color: #ef4444; font-weight: 600; font-size: 13px;">Logout</a>
+        {% else %}
+          <a href="{% url 'login' %}" class="profile" style="text-decoration: none; color: inherit;">
+            <span>👤</span>
+            <span>Login</span>
+          </a>
+        {% endif %}
+      </div>
+    </header>
+
+    <main class="board-container">
+      <p class="view-label">Developer Task View</p>
+
+      <section class="board-heading">
+        <div>
+          <h1>Task Board</h1>
+          <p>Manage, track, and update all assigned engineering tasks.</p>
+        </div>
+        <a href="{% url 'create_task' %}" class="btn-new-task">+ New Task</a>
+      </section>
+
+      {% if messages %}
+        <div class="messages">
+          {% for message in messages %}
+            <div class="alert {{ message.tags }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <form class="task-filters" method="get" action="{% url 'tasks' %}">
+        <input
+          type="search"
+          name="q"
+          value="{{ query }}"
+          placeholder="Search Tasks..."
+          aria-label="Search Tasks"
+        />
+
+        <select name="project" aria-label="Select Project" onchange="this.form.submit()">
+          <option value="">Select Project</option>
+          {% for project in projects %}
+            <option value="{{ project.project_id }}" {% if selected_project == project.project_id|stringformat:"s" %}selected{% endif %}>
+              {{ project.project_name }}
+            </option>
+          {% endfor %}
+        </select>
+
+        <select name="assignee" aria-label="Filter by Assigned Developer" onchange="this.form.submit()">
+          <option value="">Assigned Developer</option>
+          <option value="unassigned" {% if selected_assignee == 'unassigned' %}selected{% endif %}>Unassigned</option>
+          {% for user in developer_users|default:users %}
+            <option value="{{ user.user_id }}" {% if selected_assignee == user.user_id|stringformat:"s" %}selected{% endif %}>
+              {{ user.full_name }}
+            </option>
+          {% endfor %}
+        </select>
+
+        <select name="priority" aria-label="Filter by Priority" onchange="this.form.submit()">
+          <option value="">Priority</option>
+          {% for value, label in priorities %}
+            <option value="{{ value }}" {% if selected_priority == value %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+
+        <button type="submit">Apply</button>
+        {% if filters_active %}
+          <a href="{% url 'tasks' %}" class="clear-filters">Clear</a>
+        {% endif %}
+        <span class="sprint-count">
+          {{ active_count }} active task{{ active_count|pluralize }}
+        </span>
+      </form>
+
+      <section class="kanban-board">
+        <!-- Pending Tasks Column -->
+        <div class="kanban-column">
+          <div class="column-heading">
+            <div>
+              <span class="column-dot todo-dot"></span>
+              <span>To Do</span>
+            </div>
+            <span class="task-count">{{ pending_tasks|length }}</span>
+          </div>
+
+          <div class="task-list">
+            {% for task in pending_tasks %}
+            <article class="task-card">
+              <span class="priority-label {{ task.priority|lower }}">
+                ⚑ {{ task.priority|upper }}
+              </span>
+
+              <h3>{{ task.task_title }}</h3>
+
+              <div class="task-meta" style="margin-top: 8px;">
+                <span>Task #{{ task.task_id }}</span>
+                <span>Due: {% if task.due_date %}{{ task.due_date|date:"M d" }}{% else %}Not set{% endif %}</span>
+              </div>
+
+              <div style="font-size: 12px; color: #64748b; margin-top: 8px;">
+                {% if task.assigned_to %}{{ task.assigned_to.full_name }}{% else %}Unassigned{% endif %}
+              </div>
+
+              <div style="font-size: 12px; color: #64748b; margin-top: 4px;">
+                {{ task.status }}
+              </div>
+
+              <div class="task-footer">
+                <div class="task-actions">
+                  <a href="{% url 'task_detail' task.task_id %}" class="action-link">View Task</a>
+                  <a href="{% url 'edit_task' task.task_id %}" class="action-link">Edit Task</a>
+                </div>
+              </div>
+            </article>
+            {% empty %}
+            <p class="empty-card">No tasks in To Do.</p>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- In Progress Tasks Column -->
+        <div class="kanban-column">
+          <div class="column-heading">
+            <div>
+              <span class="column-dot progress-dot"></span>
+              <span>In Progress</span>
+            </div>
+            <span class="task-count">{{ in_progress_tasks|length }}</span>
+          </div>
+
+          <div class="task-list">
+            {% for task in in_progress_tasks %}
+            <article class="task-card">
+              <span class="priority-label {{ task.priority|lower }}">
+                ⚑ {{ task.priority|upper }}
+              </span>
+
+              <h3>{{ task.task_title }}</h3>
+
+              <div class="task-meta" style="margin-top: 8px;">
+                <span>Task #{{ task.task_id }}</span>
+                <span>Due: {% if task.due_date %}{{ task.due_date|date:"M d" }}{% else %}Not set{% endif %}</span>
+              </div>
+
+              <div style="font-size: 12px; color: #64748b; margin-top: 8px;">
+                {% if task.assigned_to %}{{ task.assigned_to.full_name }}{% else %}Unassigned{% endif %}
+              </div>
+
+              <div style="font-size: 12px; color: #64748b; margin-top: 4px;">
+                {{ task.status }}
+              </div>
+
+              <div class="task-footer">
+                <div class="task-actions">
+                  <a href="{% url 'task_detail' task.task_id %}" class="action-link">View Task</a>
+                  <a href="{% url 'edit_task' task.task_id %}" class="action-link">Edit Task</a>
+                </div>
+              </div>
+            </article>
+            {% empty %}
+            <p class="empty-card">No tasks in progress.</p>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Completed Tasks Column -->
+        <div class="kanban-column">
+          <div class="column-heading">
+            <div>
+              <span class="column-dot done-dot"></span>
+              <span>Completed</span>
+            </div>
+            <span class="task-count">{{ completed_tasks|length }}</span>
+          </div>
+
+          <div class="task-list">
+            {% for task in completed_tasks %}
+            <article class="task-card">
+              <span class="priority-label {{ task.priority|lower }}">
+                ✓ {{ task.priority|upper }}
+              </span>
+
+              <h3>{{ task.task_title }}</h3>
+
+              <div class="task-meta" style="margin-top: 8px;">
+                <span>Task #{{ task.task_id }}</span>
+                <span>Due: {% if task.due_date %}{{ task.due_date|date:"M d" }}{% else %}Not set{% endif %}</span>
+              </div>
+
+              <div style="font-size: 12px; color: #64748b; margin-top: 8px;">
+                {% if task.assigned_to %}{{ task.assigned_to.full_name }}{% else %}Unassigned{% endif %}
+              </div>
+
+              <div style="font-size: 12px; color: #64748b; margin-top: 4px;">
+                {{ task.status }}
+              </div>
+
+              <div class="task-footer">
+                <div class="task-actions">
+                  <a href="{% url 'task_detail' task.task_id %}" class="action-link">View Task</a>
+                  <a href="{% url 'edit_task' task.task_id %}" class="action-link">Edit Task</a>
+                </div>
+              </div>
+            </article>
+            {% empty %}
+            <p class="empty-card">No completed tasks.</p>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Global Site Footer -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="{% url 'home' %}" class="brand" style="font-size: 18px; text-decoration: none; color: inherit;">
+              <span class="brand-icon" style="width: 30px; height: 30px; font-size: 15px;">P</span>
+              <span>ProjectHub</span>
+            </a>
+            <p class="footer-tagline">Enterprise Project Management & Issue Tracking System</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© {% now "Y" %} ProjectHub. All rights reserved.</p>
+          <span>Enterprise Edition v2.4</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

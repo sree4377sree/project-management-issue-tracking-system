@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+
+{% block title %}ProjectFlow - Role Permissions{% endblock %}
+{% block body_class %}bg-[var(--bg)] text-[var(--heading)] font-[family-name:Inter] antialiased min-h-screen{% endblock %}
+{% block extra_head %}
+    
+    
+    
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+{% endblock %}
+
+{% block content %}
+<aside class="fixed top-0 left-0 h-screen w-60 z-30 bg-[var(--sidebar)] border-r border-[var(--border)] shadow-sm flex flex-col justify-between p-4">
+        <div class="flex flex-col gap-4">
+            <div class="px-2 py-1">
+                {% include 'partials/brand.html' %}
+            </div>
+            <nav class="flex flex-col gap-1 text-sm">
+                <a class="flex items-center gap-2 px-3 py-2 rounded-lg text-[var(--text)] hover:bg-[var(--surface-2)]" href="{% url 'dashboard' %}"><span class="material-symbols-outlined text-lg">dashboard</span><span>Dashboard</span></a>
+                <a class="flex items-center gap-2 px-3 py-2 rounded-lg text-[var(--text)] hover:bg-[var(--surface-2)]" href="{% url 'projects' %}"><span class="material-symbols-outlined text-lg">folder_open</span><span>Projects</span></a>
+                <a class="flex items-center gap-2 px-3 py-2 rounded-lg text-[var(--text)] hover:bg-[var(--surface-2)]" href="{% url 'issues' %}"><span class="material-symbols-outlined text-lg">bug_report</span><span>Issues</span></a>
+                <a class="flex items-center gap-2 px-3 py-2 rounded-lg text-[var(--text)] hover:bg-[var(--surface-2)]" href="{% url 'sprint_board' %}"><span class="material-symbols-outlined text-lg">event</span><span>Sprint Board</span></a>
+                <a class="flex items-center gap-2 px-3 py-2 rounded-lg text-[var(--text)] hover:bg-[var(--surface-2)]" href="{% url 'admin_users' %}"><span class="material-symbols-outlined text-lg">groups</span><span>Team Members</span></a>
+                <a class="flex items-center gap-2 px-3 py-2 rounded-lg text-[var(--text)] hover:bg-[var(--surface-2)]" href="{% url 'comments' %}"><span class="material-symbols-outlined text-lg">forum</span><span>Comments</span></a>
+                <a class="flex items-center gap-2 px-3 py-2 rounded-lg text-[var(--text)] hover:bg-[var(--surface-2)]" href="{% url 'reports' %}"><span class="material-symbols-outlined text-lg">assessment</span><span>Reports</span></a>
+                <a class="flex items-center gap-2 px-3 py-2 rounded-lg bg-[var(--primary-soft)] text-[var(--primary)] font-semibold" href="{% url 'role_permissions' %}"><span class="material-symbols-outlined text-lg">shield_person</span><span>Roles &amp; Permissions</span></a>
+            </nav>
+        </div>
+    </aside>
+
+    <main class="ml-60 pt-6 pb-12 px-6 min-h-screen">
+        <div class="max-w-[1500px] mx-auto space-y-5">
+            {% include 'partials/admin_subbar.html' with subbar_title='Roles & Permissions' %}
+            <div class="flex items-center gap-2 text-sm text-[var(--text)]">
+                <a href="{% url 'admin_dashboard' %}" class="hover:text-[var(--primary)]">Admin Dashboard</a>
+                <span class="material-symbols-outlined text-base">chevron_right</span>
+                <span class="font-semibold text-[var(--heading)]">Roles &amp; Permissions</span>
+            </div>
+
+            {% if messages %}
+            <div class="space-y-2">
+                {% for message in messages %}
+                <div class="flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm {% if message.tags == 'error' %}bg-[var(--err-bg)] border-[var(--err-bg)] text-[var(--err-text)]{% else %}bg-[var(--ok-bg)] border-[var(--ok-border)] text-[var(--ok-text)]{% endif %}">
+                    <span class="material-symbols-outlined text-base">{% if message.tags == 'error' %}error{% else %}check_circle{% endif %}</span>
+                    <span>{{ message }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <section class="bg-[var(--surface)] rounded-xl border border-[var(--border)] shadow-sm overflow-hidden">
+                <div class="p-5 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h1 class="font-['Plus_Jakarta_Sans'] text-xl font-bold flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[var(--primary)]">shield_person</span> Role Governance &amp; Privilege Matrix
+                        </h1>
+                        <p class="text-[13px] text-[var(--text)] mt-1">Tick a capability to grant it to that role, then save. Changes apply immediately across the system.</p>
+                    </div>
+                    <a href="{% url 'admin_dashboard' %}" class="self-start sm:self-auto flex items-center gap-1.5 bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] hover:text-[var(--heading)] font-semibold text-sm px-3.5 py-1.5 rounded-lg transition-colors">
+                        <span class="material-symbols-outlined text-base">arrow_back</span><span>Back to Dashboard</span>
+                    </a>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead class="bg-[var(--surface-2)] border-b border-[var(--border)] text-[var(--text)] sticky top-0">
+                                <tr>
+                                    <th class="py-3 px-4 font-semibold min-w-[240px]">Capability</th>
+                                    {% for row in role_rows %}
+                                    <th class="py-3 px-3 font-semibold text-center min-w-[120px]">
+                                        <div class="flex flex-col items-center gap-1">
+                                            <span>{{ row.label }}</span>
+                                            <span class="text-[10px] font-normal text-[var(--text)]">{{ row.count }} member{{ row.count|pluralize }}</span>
+                                            <label class="flex items-center gap-1 text-[10px] font-normal text-[var(--primary)] cursor-pointer" title="Select all for {{ row.label }}">
+                                                <input type="checkbox" class="col-toggle rounded border-[var(--border)] text-[var(--primary)]" data-index="{{ row.index }}"/>
+                                                All
+                                            </label>
+                                        </div>
+                                    </th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-[var(--border)]">
+                                {% for key, label in permission_catalog %}
+                                <tr class="hover:bg-[var(--surface-2)] transition-colors">
+                                    <td class="py-2.5 px-4 font-medium text-[var(--heading)]">{{ label }}</td>
+                                    {% for row in role_rows %}
+                                    <td class="py-2.5 px-3 text-center">
+                                        <input type="checkbox" name="role__{{ row.index }}" value="{{ key }}"
+                                               class="role-{{ row.index }} rounded border-[var(--border)] text-[var(--primary)] focus:ring-[var(--primary-soft)]"
+                                               {% if key in row.enabled %}checked{% endif %}/>
+                                    </td>
+                                    {% endfor %}
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="p-4 border-t border-[var(--border)] bg-[var(--surface-2)] flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <button type="submit" name="action" value="reset" class="flex items-center gap-1.5 bg-[var(--surface)] border border-[var(--border)] text-[var(--warn-text)] hover:bg-[var(--warn-bg)] font-semibold text-sm px-3.5 py-2 rounded-lg transition-colors"
+                                onclick="return confirm('Reset every role back to the system default permissions?');">
+                            <span class="material-symbols-outlined text-base">restart_alt</span><span>Reset to Defaults</span>
+                        </button>
+                        <button type="submit" class="flex items-center gap-1.5 bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white font-semibold text-sm px-4 py-2 rounded-lg transition-colors">
+                            <span class="material-symbols-outlined text-base">save</span><span>Save Permissions</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            document.querySelectorAll('.col-toggle').forEach(function (toggle) {
+                toggle.addEventListener('change', function () {
+                    var index = toggle.dataset.index;
+                    document.querySelectorAll('.role-' + index).forEach(function (cb) {
+                        cb.checked = toggle.checked;
+                    });
+                });
+            });
+        })();
+    </script>
+{% endblock %}

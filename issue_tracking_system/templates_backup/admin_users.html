@@ -1,0 +1,208 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>ProjectFlow - User Management</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%2387ceeb' width='100' height='100' rx='16'/><text x='50' y='64' font-size='54' text-anchor='middle' font-family='Inter,sans-serif' fill='%230c6780' font-weight='bold'>P</text></svg>/">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        sidebarBg: "#ffffff",
+                        sidebarBorder: "#bfc8cd",
+                        sidebarIcon: "#0c6780",
+                        sidebarText: "#1b1c17",
+                        headerBg: "#ffffff",
+                        headerBorder: "#bfc8cd",
+                        cardBg: "#ffffff",
+                        cardBorder: "#e2e8f0",
+                        roleAdmin: "#fee2e2",
+                        roleAdminText: "#dc2626",
+                        rolePm: "#e0f2fe",
+                        rolePmText: "#0284c7",
+                        roleDev: "#fef3c7",
+                        roleDevText: "#b45309",
+                        roleTester: "#f3e8ff",
+                        roleTesterText: "#7e22ce",
+                        roleClient: "#f1f5f9",
+                        roleClientText: "#475569",
+                        sidebarHover: "#f5f4ec",
+                        activeSidebar: "#87ceeb",
+                        successGreen: "#16a34a",
+                        mutedGreen: "#6b7280",
+                        tableHeaderBg: "#f5f4ec",
+                        tableBorder: "#bfc8cd",
+                        tableRowHover: "#f5f4ec"/40,
+                        textMuted: "#64748b",
+                        textDark: "#1f2937",
+                        textLight: "#f9fafb"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#f4f7fb] text-[#1b1c17] font-[family-name:Inter] antialiased min-h-screen">
+
+    <!-- ==================== LEFT SIDEBAR ==================== -->
+    <aside class="fixed top-0 left-0 h-screen w-60 z-30 bg-[#ffffff] border-r border-[#bfc8cd] shadow-sm flex flex-col justify-between p-[1rem]">
+        <div class="flex flex-col gap-4">
+            <!-- Workspace Brand Anchor -->
+            <div class="px-2 py-1">
+                {% include 'partials/brand.html' %}
+            </div>
+
+            <!-- Main Navigation Menu -->
+            <nav class="flex flex-col gap-1 text-sm">
+                <a class="flex items-center gap-2 px-3 py-2 rounded-lg text-[#3f484c] hover:bg-[#f5f4ec] transition-colors" href="{% url 'dashboard' %}">
+                    <span class="material-symbols-outlined text-lg">dashboard</span><span>Dashboard</span>
+                </a>
+                <a class="flex items-center gap-2 px-3 py-2 rounded-lg text-[#3f484c] hover:bg-[#f5f4ec] transition-colors" href="{% url 'projects' %}">
+                    <span class="material-symbols-outlined text-lg">folder_open</span><span>Projects</span>
+                </a>
+                <a class="flex items-center gap-2 px-3 py-2 rounded-lg text-[#3f484c] hover:bg-[#f5f4ec] transition-colors" href="{% url 'issues' %}">
+                    <span class="material-symbols-outlined text-lg">bug_report</span><span>Issues</span>
+                </a>
+                <a class="flex items-center gap-2 px-3 py-2 rounded-lg text-[#3f484c] hover:bg-[#f5f4ec] transition-colors" href="{% url 'sprint_board' %}">
+                    <span class="material-symbols-outlined text-lg">event</span><span>Sprint Board</span>
+                </a>
+                <a class="flex items-center gap-2 px-3 py-2 rounded-lg text-[#3f484c] hover:bg-[#f5f4ec] transition-colors" href="{% url 'admin_users' %}">
+                    <span class="material-symbols-outlined text-lg">groups</span><span>Team Members</span>
+                </a>
+                <a class="flex items-center gap-2 px-3 py-2 rounded-lg text-[#3f484c] hover:bg-[#f5f4ec] transition-colors" href="{% url 'comments' %}">
+                    <span class="material-symbols-outlined text-lg">forum</span><span>Comments</span>
+                </a>
+                <a class="flex items-center gap-2 px-3 py-2 rounded-lg text-[#3f484c] hover:bg-[#f5f4ec] transition-colors" href="{% url 'reports' %}">
+                    <span class="material-symbols-outlined text-lg">assessment</span><span>Reports</span>
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="ml-60 pt-14 pb-12 px-6 min-h-screen bg-[#f4f7fb]">
+        <div class="max-w-[1600px] mx-auto pt-6 space-y-6">
+            <!-- ===== USER MANAGEMENT DATA GRID ===== -->
+            <section class="bg-white rounded-xl border border-[#bfc8cd]/80 shadow-sm overflow-hidden">
+                <div class="p-4 border-b border-[#bfc8cd]/80 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="relative min-w-[220px]">
+                            <span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-[#6f787d] text-base">search</span>
+                            <input id="user-filter" class="w-full bg-white border border-[#bfc8cd] rounded-lg pl-8 pr-3 py-1.5 text-sm text-[#1b1c17] placeholder-[#6f787d] focus:outline-none focus:border-[#87ceeb]" placeholder="Filter users by name or email..." type="text"/>
+                        </div>
+                        <div class="flex items-center bg-white border border-[#bfc8cd] rounded-lg px-2.5 py-1.5 gap-1.5">
+                            <span class="material-symbols-outlined text-[#6f787d] text-base">filter_list</span><span class="text-[11px] text-[#6f787d] uppercase">Role:</span>
+                            <select id="role-filter" class="bg-transparent text-sm text-[#1b1c17] focus:outline-none border-none p-0 pr-4">
+                                <option value="">All Roles</option>
+                                {% for r, c in role_counts.items %}<option value="{{ r }}">{{ r }}</option>{% endfor %}
+                            </select>
+                        </div>
+                        <div class="flex items-center bg-white border border-[#bfc8cd] rounded-lg px-2.5 py-1.5 gap-1.5">
+                            <span class="material-symbols-outlined text-[#6f787d] text-base">toggle_on</span><span class="text-[11px] text-[#6f787d] uppercase">Status:</span>
+                            <select id="status-filter" class="bg-transparent text-sm text-[#1b1c17] focus:outline-none border-none p-0 pr-4">
+                                <option value="">All Statuses</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <a href="{% url 'admin_users' %}" class="flex items-center gap-1.5 bg-white border border-[#bfc8cd] text-[#4f6169] hover:text-[#1b1c17] p-1.5 rounded-lg transition-colors" title="Refresh directory"><span class="material-symbols-outlined text-base">refresh</span></a>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm" id="users-table">
+                        <thead class="bg-[#f5f4ec]/70 border-b border-[#bfc8cd] text-[#3f484c]">
+                            <tr>
+                                <th class="py-3 px-4 font-semibold w-10"><input type="checkbox" class="rounded border-[#bfc8cd] text-[#0c6780]" id="select-all-users"/></th>
+                                <th class="py-3 px-4 font-semibold">User</th>
+                                <th class="py-3 px-4 font-semibold">User ID</th>
+                                <th class="py-3 px-4 font-semibold">Assigned Role</th>
+                                <th class="py-3 px-4 font-semibold">Account Status</th>
+                                <th class="py-3 px-4 font-semibold">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-[#bfc8cd]/60" id="users-table-body">
+                            {% for u in users %}
+                            <tr class="hover:bg-[#f5f4ec]/40 transition-colors" data-role="{{ u.role }}" data-status="{% if u.is_active %}active{% else %}inactive{% endif %}">
+                                <td class="py-3.5 px-4"><input type="checkbox" class="rounded border-[#bfc8cd] text-[#0c6780] user-checkbox"/></td>
+                                <td class="py-3.5 px-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-9 h-9 rounded-full bg-[#d2e6ef] text-[#0c6780] flex items-center justify-center text-xs font-bold border border-[#bfc8cd]/80">{{ u.full_name|slice:"2"|upper }}</div>
+                                        <div class="flex flex-col"><span class="font-semibold text-[#1b1c17]">{{ u.full_name }}</span><span class="text-[#4f6169]">{{ u.email }}</span></div>
+                                    </div>
+                                </td>
+                                <td class="py-3.5 px-4">{{ u.user_id }}</td>
+                                <td class="py-3.5 px-4">
+                                    <span class="role-pill {% if u.role == 'Admin' %}role-admin{% elif u.role == 'Project Manager' or u.role == 'Manager' %}role-pm{% elif u.role == 'Developer' %}role-dev{% elif u.role == 'Tester' %}role-tester{% else %}role-client{% endif %}">{{ u.role }}</span>
+                                </td>
+                                <td class="py-3.5 px-4">
+                                    {% if u.is_active %}
+                                        <span class="text-[16px] text-[#1e7e34] font-semibold">Active</span>
+                                    {% else %}
+                                        <span class="text-[11px] text-[#6b7280] font-semibold">Inactive</span>
+                                    {% endif %}
+                                </td>
+                                <td class="py-3.5 px-4 text-right">
+                                    <a href="{% url 'admin_user_detail' u.user_id %}" class="text-[#0d9488] text-sm hover:underline">View</a>
+                                    <a href="{% url 'admin_user_edit' u.user_id %}" class="text-[#0d9488] text-sm hover:underline">Edit</a>
+                                    <a href="{% url 'admin_user_delete' u.user_id %}" class="text-[#ef4444] text-sm hover:underline">Delete</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            var search = document.getElementById('user-filter');
+            var role = document.getElementById('role-filter');
+            var status = document.getElementById('status-filter');
+            var rows = Array.prototype.slice.call(document.querySelectorAll('#users-table-body tr'));
+
+            function apply() {
+                var q = (search && search.value || '').toLowerCase().trim();
+                var r = role && role.value || '';
+                var st = status && status.value || '';
+                rows.forEach(function (tr) {
+                    var text = tr.textContent.toLowerCase();
+                    var show = (!q || text.indexOf(q) !== -1) &&
+                               (!r || tr.dataset.role === r) &&
+                               (!st || tr.dataset.status === st);
+                    tr.style.display = show ? '' : 'none';
+                });
+            }
+
+            [search, role, status].forEach(function (el) {
+                if (el) { el.addEventListener('input', apply); el.addEventListener('change', apply); }
+            });
+
+            var clear = document.getElementById('clear-filters');
+            if (clear) clear.addEventListener('click', function () {
+                if (search) search.value = '';
+                if (role) role.value = '';
+                if (status) status.value = '';
+                apply();
+            });
+
+            var all = document.getElementById('select-all-users');
+            if (all) all.addEventListener('change', function () {
+                document.querySelectorAll('.user-checkbox').forEach(function (cb) { cb.checked = all.checked; });
+            });
+        })();
+    </script>
+</body>
+</html>

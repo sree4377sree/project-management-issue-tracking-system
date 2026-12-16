@@ -1,0 +1,125 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>ProjectFlow - Delete User</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%2387ceeb' width='100' height='100' rx='16'/><text x='50' y='64' font-size='54' text-anchor='middle' font-family='Inter,sans-serif' fill='%230c6780' font-weight='bold'>P</text></svg>/">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+</head>
+<body class="bg-[#f4f7fb] text-[#1b1c17] font-[family-name:Inter] antialiased min-h-screen">
+
+    <aside class="fixed top-0 left-0 h-screen w-60 z-30 bg-white border-r border-[#bfc8cd] shadow-sm flex flex-col justify-between p-4">
+        <div class="flex flex-col gap-4">
+            <div class="px-2 py-1">
+                {% include 'partials/brand.html' %}
+            </div>
+            <nav class="flex flex-col gap-1 text-sm">
+                <a class="flex items-center gap-2 px-3 py-2 rounded-lg text-[#3f484c] hover:bg-[#f5f4ec]" href="{% url 'dashboard' %}"><span class="material-symbols-outlined text-lg">dashboard</span><span>Dashboard</span></a>
+                <a class="flex items-center gap-2 px-3 py-2 rounded-lg text-[#3f484c] hover:bg-[#f5f4ec]" href="{% url 'projects' %}"><span class="material-symbols-outlined text-lg">folder_open</span><span>Projects</span></a>
+                <a class="flex items-center gap-2 px-3 py-2 rounded-lg text-[#3f484c] hover:bg-[#f5f4ec]" href="{% url 'issues' %}"><span class="material-symbols-outlined text-lg">bug_report</span><span>Issues</span></a>
+                <a class="flex items-center gap-2 px-3 py-2 rounded-lg text-[#3f484c] hover:bg-[#f5f4ec]" href="{% url 'sprint_board' %}"><span class="material-symbols-outlined text-lg">event</span><span>Sprint Board</span></a>
+                <a class="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#d2e6ef] text-[#0c6780] font-semibold" href="{% url 'admin_users' %}"><span class="material-symbols-outlined text-lg">groups</span><span>Team Members</span></a>
+            </nav>
+        </div>
+    </aside>
+
+    <main class="ml-60 pt-6 pb-12 px-6 min-h-screen">
+        <div class="max-w-xl mx-auto space-y-5">
+            <div class="flex items-center gap-2 text-sm text-[#4f6169]">
+                <a href="{% url 'admin_users' %}" class="hover:text-[#0c6780]">Team Members</a>
+                <span class="material-symbols-outlined text-base">chevron_right</span>
+                <a href="{% url 'admin_user_detail' u.user_id %}" class="hover:text-[#0c6780]">{{ u.full_name }}</a>
+                <span class="material-symbols-outlined text-base">chevron_right</span>
+                <span class="font-semibold text-[#1b1c17]">Delete</span>
+            </div>
+
+            {% if messages %}
+            <div class="space-y-2">
+                {% for message in messages %}
+                <div class="flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm {% if message.tags == 'error' %}bg-[#fef2f2] border-[#fecaca] text-[#b91c1c]{% else %}bg-[#f0fdf4] border-[#bbf7d0] text-[#166534]{% endif %}">
+                    <span class="material-symbols-outlined text-base">{% if message.tags == 'error' %}error{% else %}check_circle{% endif %}</span>
+                    <span>{{ message }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% if is_self %}
+            <section class="bg-white rounded-xl border border-[#fcd34d] shadow-sm overflow-hidden">
+                <div class="p-6 text-center">
+                    <div class="w-14 h-14 mx-auto rounded-full bg-[#fef3c7] text-[#b45309] flex items-center justify-center">
+                        <span class="material-symbols-outlined text-3xl">lock</span>
+                    </div>
+                    <h1 class="font-['Plus_Jakarta_Sans'] text-xl font-bold mt-4">You can't delete yourself</h1>
+                    <p class="text-sm text-[#4f6169] mt-2">Administrators cannot delete or deactivate their own account from this page.</p>
+                </div>
+                <div class="p-4 border-t border-[#fcd34d] bg-[#fffbeb] flex items-center justify-end">
+                    <a href="{% url 'admin_users' %}" class="px-4 py-2 rounded-lg border border-[#bfc8cd] bg-white text-sm font-semibold text-[#4f6169] hover:bg-[#f5f4ec]">Back to Team Members</a>
+                </div>
+            </section>
+
+            {% elif blockers_total %}
+            <section class="bg-white rounded-xl border border-[#fcd34d] shadow-sm overflow-hidden">
+                <div class="p-6 pb-2 text-center">
+                    <div class="w-14 h-14 mx-auto rounded-full bg-[#fef3c7] text-[#b45309] flex items-center justify-center">
+                        <span class="material-symbols-outlined text-3xl">warning</span>
+                    </div>
+                    <h1 class="font-['Plus_Jakarta_Sans'] text-xl font-bold mt-4">This user can't be deleted</h1>
+                    <p class="text-sm text-[#4f6169] mt-2">
+                        <span class="font-semibold text-[#1b1c17]">{{ u.full_name }}</span> ({{ u.email }}, ID #{{ u.user_id }}) created or reported records that would be lost or broken by deleting the account.
+                        Deactivate the account instead &mdash; they keep their history but lose all access.
+                    </p>
+                </div>
+
+                <div class="px-6 pb-4">
+                    <p class="text-[11px] uppercase font-semibold tracking-wide text-[#b45309] mb-2">
+                        Blocking records ({{ blockers_total }}{% if blockers_total > 20 %} total, showing first 20{% endif %})
+                    </p>
+                    <ul class="text-sm space-y-1 max-h-56 overflow-auto rounded-lg border border-[#fde68a] bg-[#fffbeb] p-3">
+                        {% for b in blockers %}
+                        <li>
+                            <a href="{% url b.url_name b.pk %}" class="text-[#92400e] hover:text-[#b45309] hover:underline underline-offset-2">{{ b.label }}</a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <form method="post" class="p-4 border-t border-[#fde68a] bg-[#fffbeb] flex items-center justify-end gap-2">
+                    {% csrf_token %}
+                    <a href="{% url 'admin_users' %}" class="px-4 py-2 rounded-lg border border-[#bfc8cd] bg-white text-sm font-semibold text-[#4f6169] hover:bg-[#f5f4ec]">Cancel</a>
+                    <button type="submit" name="action" value="deactivate" class="px-4 py-2 rounded-lg bg-[#d97706] hover:bg-[#b45309] text-white text-sm font-semibold flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-base">person_off</span> Deactivate User
+                    </button>
+                </form>
+            </section>
+
+            {% else %}
+            <section class="bg-white rounded-xl border border-[#fecaca] shadow-sm overflow-hidden">
+                <div class="p-6 text-center">
+                    <div class="w-14 h-14 mx-auto rounded-full bg-[#fee2e2] text-[#dc2626] flex items-center justify-center">
+                        <span class="material-symbols-outlined text-3xl">warning</span>
+                    </div>
+                    <h1 class="font-['Plus_Jakarta_Sans'] text-xl font-bold mt-4">Delete this user?</h1>
+                    <p class="text-sm text-[#4f6169] mt-2">
+                        You are about to permanently delete
+                        <span class="font-semibold text-[#1b1c17]">{{ u.full_name }}</span>
+                        ({{ u.email }}, ID #{{ u.user_id }}). This action cannot be undone.
+                    </p>
+                </div>
+                <form method="post" class="p-4 border-t border-[#fecaca] bg-[#fef2f2] flex items-center justify-end gap-2">
+                    {% csrf_token %}
+                    <a href="{% url 'admin_users' %}" class="px-4 py-2 rounded-lg border border-[#bfc8cd] bg-white text-sm font-semibold text-[#4f6169] hover:bg-[#f5f4ec]">Cancel</a>
+                    <button type="submit" name="action" value="delete" class="px-4 py-2 rounded-lg bg-[#dc2626] hover:bg-[#b91c1c] text-white text-sm font-semibold flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-base">delete</span> Delete User
+                    </button>
+                </form>
+            </section>
+            {% endif %}
+        </div>
+    </main>
+</body>
+</html>

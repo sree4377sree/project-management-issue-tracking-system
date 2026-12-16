@@ -1,0 +1,359 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ issue.issue_title }} | ProjectFlow</title>
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}" />
+    <style>
+      html,
+      body {
+        min-height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        background: #f4f7fb;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #10214a;
+      }
+      .dashboard-container {
+        flex: 1 0 auto;
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 28px 24px 60px;
+        width: 100%;
+      }
+      .detail-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .detail-heading h1 {
+        margin: 0 0 10px;
+        font-size: 28px;
+        letter-spacing: -0.02em;
+      }
+      .detail-heading p {
+        margin: 0;
+        color: #64748b;
+        font-size: 14px;
+      }
+      .detail-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .btn-edit,
+      .btn-back,
+      .btn-delete {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 18px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .btn-edit {
+        border: 1px solid #0284c7;
+        background: #0284c7;
+        color: #ffffff;
+      }
+      .btn-edit:hover {
+        background: #0369a1;
+        border-color: #0369a1;
+      }
+      .btn-back {
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #475569;
+      }
+      .btn-back:hover {
+        background: #f8fafc;
+      }
+      .btn-delete {
+        border: 1px solid #fecaca;
+        background: #fef2f2;
+        color: #b91c1c;
+      }
+      .btn-delete:hover {
+        background: #fee2e2;
+      }
+      .status-pill {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+      }
+      .status-open {
+        background: #e0f2fe;
+        color: #0369a1;
+      }
+      .status-progress {
+        background: #fef3c7;
+        color: #b45309;
+      }
+      .status-resolved {
+        background: #dcfce7;
+        color: #15803d;
+      }
+      .status-closed {
+        background: #e2e8f0;
+        color: #475569;
+      }
+      .priority-chip {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        background: #e2ebfb;
+        color: #174d94;
+      }
+      .detail-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 20px;
+        margin-top: 25px;
+      }
+      .card {
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 24px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+      .card h2 {
+        margin: 0 0 16px;
+        font-size: 17px;
+      }
+      .detail-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 12px;
+      }
+      .detail-list li {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #f1f5f9;
+        font-size: 14px;
+      }
+      .detail-list li:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+      .detail-list .label {
+        color: #64748b;
+        font-weight: 600;
+      }
+      .detail-list .value {
+        text-align: right;
+        color: #1e293b;
+      }
+      .detail-list .value a {
+        color: #0284c7;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .detail-list .value a:hover {
+        text-decoration: underline;
+      }
+      .description-text {
+        margin: 0;
+        color: #475569;
+        font-size: 14px;
+        line-height: 1.7;
+        white-space: pre-line;
+      }
+      /* Global Site Footer */
+      .site-footer {
+        flex-shrink: 0;
+        background: #ffffff;
+        border-top: 1px solid #e2e8f0;
+        width: 100%;
+        padding: 24px 0;
+      }
+      .footer-container {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .footer-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .footer-tagline {
+        color: #64748b;
+        font-size: 13px;
+        border-left: 1px solid #cbd5e1;
+        padding-left: 14px;
+        margin: 0;
+      }
+      .footer-bottom {
+        border-top: 1px solid #f1f5f9;
+        padding-top: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #94a3b8;
+        font-size: 12px;
+      }
+      @media (max-width: 900px) {
+        .detail-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      {% include 'partials/brand.html' %}
+
+      <nav class="navigation">
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'projects' %}">Projects</a>
+        <a href="{% url 'issues' %}" class="active">Sprint Board</a>
+        <a href="{% url 'tasks' %}">Tasks</a>
+      </nav>
+
+      <div class="header-right">
+        <form action="{% url 'search' %}" method="get" style="display: flex; margin: 0;">
+          <input type="search" name="q" placeholder="Search issues..." />
+        </form>
+        <a href="{% url 'login' %}" class="profile" style="text-decoration: none; color: inherit;">
+          <span>👤</span>
+          <span>{{ request.session.user_role|default:"Project Manager" }}</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="dashboard-container">
+      <div class="detail-heading">
+        <div>
+          <h1>{{ issue.issue_title }}</h1>
+          <p>
+            <span class="status-pill {% if issue.status == 'Resolved' %}status-resolved{% elif issue.status == 'Closed' %}status-closed{% elif issue.status == 'In Progress' %}status-progress{% else %}status-open{% endif %}">
+              {{ issue.status }}
+            </span>
+            &nbsp;·&nbsp;
+            <span class="priority-chip">{{ issue.priority }} priority</span>
+            &nbsp;·&nbsp; Issue #{{ issue.issue_id }}
+          </p>
+        </div>
+        <div class="detail-actions">
+          <a href="{% url 'edit_issue' issue.issue_id %}" class="btn-edit">Update Issue</a>
+          <form
+            method="post"
+            action="{% url 'delete_issue' issue.issue_id %}"
+            onsubmit="return confirm('Delete issue &quot;{{ issue.issue_title|escapejs }}&quot;?');"
+            style="margin: 0;"
+          >
+            {% csrf_token %}
+            <button type="submit" class="btn-delete">Delete</button>
+          </form>
+          <a href="{% url 'sprint_board' %}" class="btn-back">Back to Board</a>
+        </div>
+      </div>
+
+      <div class="detail-grid">
+        <section class="card">
+          <h2>Description</h2>
+          <p class="description-text">
+            {{ issue.description|default:"No description has been added for this issue yet." }}
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>Issue details</h2>
+          <ul class="detail-list">
+            <li>
+              <span class="label">Project</span>
+              <span class="value">
+                <a href="{% url 'project_detail' issue.project.project_id %}">{{ issue.project.project_name }}</a>
+              </span>
+            </li>
+            <li>
+              <span class="label">Related task</span>
+              <span class="value">
+                {% if issue.task %}
+                  <a href="{% url 'task_detail' issue.task.task_id %}">{{ issue.task.task_title }}</a>
+                {% else %}Not linked{% endif %}
+              </span>
+            </li>
+            <li>
+              <span class="label">Assignee</span>
+              <span class="value">
+                {% if issue.assigned_to %}{{ issue.assigned_to.full_name }}{% else %}Unassigned{% endif %}
+              </span>
+            </li>
+            <li>
+              <span class="label">Reported by</span>
+              <span class="value">{{ issue.reported_by.full_name }}</span>
+            </li>
+            <li>
+              <span class="label">Priority</span>
+              <span class="value">{{ issue.priority }}</span>
+            </li>
+            <li>
+              <span class="label">Status</span>
+              <span class="value">{{ issue.status }}</span>
+            </li>
+            <li>
+              <span class="label">Created</span>
+              <span class="value">{{ issue.created_at|date:"M d, Y" }}</span>
+            </li>
+            <li>
+              <span class="label">Resolved</span>
+              <span class="value">
+                {% if issue.resolved_at %}{{ issue.resolved_at|date:"M d, Y H:i" }}{% else %}Not resolved{% endif %}
+              </span>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="{% url 'home' %}" class="brand" style="font-size: 18px; text-decoration: none; color: inherit;">
+              <span class="brand-icon" style="width: 30px; height: 30px; font-size: 15px;">P</span>
+              <span>ProjectFlow</span>
+            </a>
+            <p class="footer-tagline">Enterprise Project Management & Issue Tracking System</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© {% now "Y" %} ProjectFlow. All rights reserved.</p>
+          <span>Enterprise Edition v2.4</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

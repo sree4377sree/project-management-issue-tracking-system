@@ -1,0 +1,78 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>ProjectFlow - User Details</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%2387ceeb' width='100' height='100' rx='16'/><text x='50' y='64' font-size='54' text-anchor='middle' font-family='Inter,sans-serif' fill='%230c6780' font-weight='bold'>P</text></svg>/">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+</head>
+<body class="bg-[#f4f7fb] text-[#1b1c17] font-[family-name:Inter] antialiased min-h-screen">
+
+    <aside class="fixed top-0 left-0 h-screen w-60 z-30 bg-white border-r border-[#bfc8cd] shadow-sm flex flex-col justify-between p-4">
+        <div class="flex flex-col gap-4">
+            <div class="px-2 py-1">
+                {% include 'partials/brand.html' %}
+            </div>
+            <nav class="flex flex-col gap-1 text-sm">
+                <a class="flex items-center gap-2 px-3 py-2 rounded-lg text-[#3f484c] hover:bg-[#f5f4ec]" href="{% url 'dashboard' %}"><span class="material-symbols-outlined text-lg">dashboard</span><span>Dashboard</span></a>
+                <a class="flex items-center gap-2 px-3 py-2 rounded-lg text-[#3f484c] hover:bg-[#f5f4ec]" href="{% url 'projects' %}"><span class="material-symbols-outlined text-lg">folder_open</span><span>Projects</span></a>
+                <a class="flex items-center gap-2 px-3 py-2 rounded-lg text-[#3f484c] hover:bg-[#f5f4ec]" href="{% url 'issues' %}"><span class="material-symbols-outlined text-lg">bug_report</span><span>Issues</span></a>
+                <a class="flex items-center gap-2 px-3 py-2 rounded-lg text-[#3f484c] hover:bg-[#f5f4ec]" href="{% url 'sprint_board' %}"><span class="material-symbols-outlined text-lg">event</span><span>Sprint Board</span></a>
+                <a class="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#d2e6ef] text-[#0c6780] font-semibold" href="{% url 'admin_users' %}"><span class="material-symbols-outlined text-lg">groups</span><span>Team Members</span></a>
+            </nav>
+        </div>
+    </aside>
+
+    <main class="ml-60 pt-6 pb-12 px-6 min-h-screen">
+        <div class="max-w-3xl mx-auto space-y-5">
+            <div class="flex items-center gap-2 text-sm text-[#4f6169]">
+                <a href="{% url 'admin_users' %}" class="hover:text-[#0c6780]">Team Members</a>
+                <span class="material-symbols-outlined text-base">chevron_right</span>
+                <span class="font-semibold text-[#1b1c17]">User #{{ u.user_id }}</span>
+            </div>
+
+            <section class="bg-white rounded-xl border border-[#bfc8cd]/80 shadow-sm overflow-hidden">
+                <div class="p-6 border-b border-[#bfc8cd]/80 flex items-center gap-4 bg-[#f5f4ec]/40">
+                    <div class="w-16 h-16 rounded-full bg-[#d2e6ef] text-[#0c6780] flex items-center justify-center text-xl font-bold border border-[#bfc8cd]">{{ u.full_name|slice:"2"|upper }}</div>
+                    <div class="flex-1">
+                        <h1 class="font-['Plus_Jakarta_Sans'] text-2xl font-bold">{{ u.full_name }}</h1>
+                        <p class="text-[#4f6169] text-sm">{{ u.email }}</p>
+                    </div>
+                    {% if u.is_active %}
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#b7e4c7]/50 text-[#1e7e34]">Active</span>
+                    {% else %}
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#e5e7eb] text-[#6b7280]">Inactive</span>
+                    {% endif %}
+                </div>
+                <div class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm">
+                    <div>
+                        <p class="text-[11px] uppercase tracking-wider text-[#6f787d] font-semibold">User ID</p>
+                        <p class="mt-1 font-semibold">{{ u.user_id }}</p>
+                    </div>
+                    <div>
+                        <p class="text-[11px] uppercase tracking-wider text-[#6f787d] font-semibold">Assigned Role</p>
+                        <p class="mt-1"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-[#d2e6ef] text-[#0c6780]">{{ u.role }}</span></p>
+                    </div>
+                    <div>
+                        <p class="text-[11px] uppercase tracking-wider text-[#6f787d] font-semibold">Account Status</p>
+                        <p class="mt-1 font-semibold">{% if u.is_active %}Active{% else %}Inactive{% endif %}</p>
+                    </div>
+                    <div>
+                        <p class="text-[11px] uppercase tracking-wider text-[#6f787d] font-semibold">Created</p>
+                        <p class="mt-1 font-semibold">{{ u.created_at|date:"M d, Y H:i" }}</p>
+                    </div>
+                </div>
+                <div class="p-4 border-t border-[#bfc8cd]/80 bg-[#f5f4ec]/30 flex items-center justify-end gap-2">
+                    <a href="{% url 'admin_users' %}" class="px-4 py-2 rounded-lg border border-[#bfc8cd] text-sm font-semibold text-[#4f6169] hover:bg-white">Back</a>
+                    <a href="{% url 'admin_user_edit' u.user_id %}" class="px-4 py-2 rounded-lg bg-[#0c6780] hover:bg-[#0a5468] text-white text-sm font-semibold">Edit User</a>
+                    <a href="{% url 'admin_user_delete' u.user_id %}" class="px-4 py-2 rounded-lg bg-[#fee2e2] hover:bg-[#fecaca] text-[#dc2626] text-sm font-semibold">Delete</a>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

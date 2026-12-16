@@ -1,0 +1,300 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | ProjectFlow</title>
+    <link rel="stylesheet" href="{% static 'css/login.css' %}" />
+    <style>
+      /* Layout with persistent Header & Footer */
+      html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        display: flex !important;
+        flex-direction: column !important;
+        min-height: 100vh !important;
+        background:
+          radial-gradient(circle at 15% 20%, rgba(117, 201, 237, 0.22), transparent 45%),
+          radial-gradient(circle at 85% 80%, rgba(117, 201, 237, 0.15), transparent 45%),
+          #f7fafd !important;
+        padding: 0 !important;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #10214a;
+      }
+
+      /* Global Site Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid #e2e8f0;
+        width: 100%;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      }
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+        height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .brand-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: #10214a;
+        font-size: 21px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .brand-mark {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #0284c7, #0369a1);
+        color: #ffffff;
+        font-size: 20px;
+        font-weight: 800;
+        box-shadow: 0 4px 10px rgba(3, 105, 161, 0.25);
+      }
+      .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+      .nav-menu a {
+        text-decoration: none;
+        color: #475569;
+        font-size: 14px;
+        font-weight: 600;
+        transition: color 0.15s ease;
+      }
+      .nav-menu a:hover {
+        color: #0369a1;
+      }
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .btn-nav-primary {
+        background: #0284c7;
+        color: #ffffff;
+        padding: 9px 18px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+        transition: all 0.15s ease;
+      }
+      .btn-nav-primary:hover {
+        background: #0369a1;
+        transform: translateY(-1px);
+      }
+
+      /* Main Content Area */
+      .main-content {
+        flex: 1 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 48px 16px;
+        width: 100%;
+      }
+      .login-container {
+        width: 100%;
+        max-width: 440px;
+        margin: 0 auto;
+      }
+
+      /* Global Site Footer */
+      .site-footer {
+        flex-shrink: 0;
+        background: #ffffff;
+        border-top: 1px solid #e2e8f0;
+        width: 100%;
+        padding: 28px 0;
+        margin-top: auto;
+      }
+      .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .footer-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .footer-tagline {
+        color: #64748b;
+        font-size: 13px;
+        border-left: 1px solid #cbd5e1;
+        padding-left: 14px;
+        margin: 0;
+      }
+      .footer-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .footer-links a {
+        text-decoration: none;
+        color: #64748b;
+        font-size: 13px;
+        font-weight: 500;
+        transition: color 0.15s ease;
+      }
+      .footer-links a:hover {
+        color: #0284c7;
+      }
+      .footer-bottom {
+        border-top: 1px solid #f1f5f9;
+        padding-top: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #94a3b8;
+        font-size: 12px;
+      }
+
+      @media (max-width: 768px) {
+        .nav-menu {
+          display: none;
+        }
+        .footer-top {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .footer-tagline {
+          border-left: none;
+          padding-left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top Global Header -->
+    <header class="site-header">
+      <div class="nav-container">
+        {% include 'partials/brand.html' %}
+
+        <nav class="nav-menu">
+          <a href="{% url 'home' %}">Home</a>
+          <a href="{% url 'projects' %}">Projects</a>
+          <a href="{% url 'issues' %}">Sprint Board</a>
+          <a href="{% url 'tasks' %}">Tasks</a>
+          <a href="{% url 'dashboard' %}">Dashboard</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="{% url 'register' %}" class="btn-nav-primary">+ Create Account</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content with Centered Card -->
+    <main class="main-content">
+      <div class="login-container">
+        <div class="login-brand">
+          <div class="logo">P</div>
+          <h1>ProjectFlow</h1>
+          <p>Sign in to manage your projects, tasks and issues</p>
+        </div>
+
+        <div class="login-card">
+          <h2>Welcome Back</h2>
+          <p class="subtitle">Sign in to your account</p>
+
+          {% if messages %}
+          {% for message in messages %}
+          <div class="message {{ message.tags }}">{{ message }}</div>
+          {% endfor %}
+          {% endif %}
+
+          {% if error %}
+          <div class="message">{{ error }}</div>
+          {% endif %}
+
+          <form method="POST">
+            {% csrf_token %}
+
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Enter your email"
+              value="{{ email|default:'' }}"
+              autocomplete="email"
+              required
+              autofocus
+            />
+
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            />
+
+            <button type="submit">Sign In</button>
+          </form>
+
+          <p class="register-link">
+            Don't have an account?
+            <a href="{% url 'register' %}">Create an account</a>
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Global Site Footer -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="{% url 'home' %}" class="brand-link" style="font-size: 18px;">
+              <span class="brand-mark" style="width: 30px; height: 30px; font-size: 15px;">P</span>
+              <span>ProjectFlow</span>
+            </a>
+            <p class="footer-tagline">Enterprise Project Management & Issue Tracking System</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© {% now "Y" %} ProjectFlow. All rights reserved.</p>
+          <span>Secure Enterprise Edition</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profile & Settings | ProjectFlow</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>body{font-family:Inter,sans-serif}</style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <header class="bg-white border-b px-6 py-4 flex items-center justify-between">
+    {% include 'partials/brand.html' %}
+    <nav class="flex gap-4 text-sm">
+      <a href="{% url 'dashboard' %}" class="hover:text-blue-600">Dashboard</a>
+      <a href="{% url 'projects' %}" class="hover:text-blue-600">Projects</a>
+      <a href="{% url 'tasks' %}" class="hover:text-blue-600">Tasks</a>
+      <a href="{% url 'issues' %}" class="hover:text-blue-600">Issues</a>
+      <a href="{% url 'team' %}" class="hover:text-blue-600">Team</a>
+      <a href="{% url 'profile' %}" class="text-blue-600 font-semibold">Profile</a>
+    </nav>
+  </header>
+  <main class="max-w-3xl mx-auto p-6">
+    <h1 class="text-2xl font-bold mb-6">Profile &amp; Settings</h1>
+    <div class="bg-white rounded-lg shadow p-6 space-y-4">
+      <div>
+        <label class="block text-sm font-medium mb-1">Full Name</label>
+        <input type="text" class="w-full border rounded px-3 py-2" placeholder="Your name" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Email</label>
+        <input type="email" class="w-full border rounded px-3 py-2" placeholder="you@example.com" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Role</label>
+        <select class="w-full border rounded px-3 py-2">
+          <option>Developer</option>
+          <option>Tester</option>
+          <option>Project Manager</option>
+          <option>Client</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">New Password</label>
+        <input type="password" class="w-full border rounded px-3 py-2" placeholder="Leave blank to keep current" />
+      </div>
+      <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Save Changes</button>
+    </div>
+  </main>
+</body>
+</html>

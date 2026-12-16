@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}Notifications | ProjectFlow{% endblock %}
+{% block body_class %}{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=12" />
+<style>
+  body { font-family: Arial, sans-serif; background: var(--bg); color: var(--heading); margin:0; }
+  .container { max-width: 1080px; margin: 0 auto; padding: 28px 24px 60px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-top: 12px; display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+  .badge { background: var(--info-bg); color: var(--info-text); padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .meta { font-size: 12px; color: var(--text); }
+  .topbar { min-height: 72px; background: var(--navbar); display:flex; align-items:center; justify-content:space-between; padding: 0 28px; border-bottom: 1px solid var(--border); position: sticky; top:0; z-index:40; }
+  .brand { display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--heading); font-size:22px; font-weight:700; }
+  .brand-icon { width:38px; height:38px; background: linear-gradient(135deg,var(--primary),var(--primary-hover)); color:var(--on-primary); display:flex; align-items:center; justify-content:center; border-radius:10px; font-size:20px; font-weight:800; }
+  .navigation { display:flex; gap:22px; }
+  .navigation a { text-decoration:none; color:var(--text); font-weight:600; font-size:14px; padding:8px 0; }
+  .navigation a.active { color:var(--primary); border-bottom:2px solid var(--primary); }
+</style>
+{% endblock %}
+
+{% block content %}
+<header class="topbar">
+  {% include 'partials/brand.html' %}
+  <nav class="navigation"><a href="{% url 'dashboard' %}">Dashboard</a><a href="{% url 'projects' %}">Projects</a><a href="{% url 'issues' %}">Sprint Board</a><a href="{% url 'comments' %}">Comments</a><a href="{% url 'reports' %}">Reports</a><a href="{% url 'notifications' %}" class="active">Notifications</a></nav>
+  <div class="header-right" style="display:flex; align-items:center; gap:12px;"><span style="font-size:13px;">{{ request.session.user_role|default:'User' }}</span><a href="{% url 'logout' %}" style="color:var(--priority-high); font-weight:600; font-size:13px; text-decoration:none;">Logout</a></div>
+</header>
+<main class="container">
+  <h1>Notifications</h1><p style="color:var(--text);">Important project activities from tasks, issues and comments.</p>
+  <div style="display:flex; gap:10px; margin-top:18px;"><button class="badge" style="background:var(--err-bg); color:var(--err-text); border:none; cursor:pointer;">Mark All as Read</button><button class="badge" style="background:var(--border); color:var(--heading); border:none; cursor:pointer;">Clear Notifications</button></div>
+  {% for n in notifications %}
+  <div class="card">
+    <div>
+      <div style="display:flex; gap:8px; align-items:center;"><strong>{{ n.title }}</strong><span class="badge">{{ n.badge }}</span></div>
+      <p style="margin:6px 0 0; font-size:14px;">{{ n.message }}</p>
+      <p class="meta">{{ n.type }} · {{ n.when|timesince }} ago</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:6px;"><a href="{{ n.url }}" style="color:var(--primary); font-weight:600; text-decoration:none; font-size:13px;">View Details</a><button style="background:none; border:none; color:var(--text); font-size:12px; cursor:pointer;">Mark as Read</button></div>
+  </div>
+  {% empty %}<p style="color:var(--text);">No notifications yet.</p>{% endfor %}
+</main>
+{% endblock %}

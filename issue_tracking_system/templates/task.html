@@ -1,0 +1,544 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}Task Board | ProjectFlow{% endblock %}
+{% block body_class %}{% endblock %}
+{% block extra_head %}
+    
+    
+    
+    <link rel="stylesheet" href="{% static 'css/task.css' %}?v=12" />
+    <style>
+      html,
+      body {
+        min-height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        background: var(--bg);
+        font-family: Arial, Helvetica, sans-serif;
+        color: var(--heading);
+      }
+
+      /* Shared top header (matches the Projects and Dashboard screens) */
+      .topbar {
+        min-height: 90px;
+        background: var(--navbar);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 4%;
+        gap: 25px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        position: sticky;
+        top: 0;
+        z-index: 40;
+      }
+      .topbar .brand {
+        color: var(--heading);
+        font-size: 32px;
+      }
+      .topbar .brand-icon {
+        border-radius: 12px;
+        padding: 9px 15px;
+      }
+      .navigation {
+        display: flex;
+        gap: 25px;
+        flex-wrap: wrap;
+      }
+      .navigation a {
+        text-decoration: none;
+        color: var(--heading);
+        font-weight: bold;
+        padding: 12px 0;
+        font-size: 14px;
+      }
+      .navigation a:hover,
+      .navigation a.active {
+        color: var(--primary);
+      }
+      .navigation a.active {
+        border-bottom: 3px solid var(--primary);
+      }
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+      .header-right input {
+        width: 220px;
+        padding: 10px 14px;
+        border: 1px solid var(--border);
+        border-radius: 25px;
+        font-size: 13px;
+        outline: none;
+      }
+      .header-right input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+      }
+      .profile {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-weight: bold;
+        font-size: 13px;
+        white-space: nowrap;
+      }
+
+      .board-container {
+        flex: 1 0 auto;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 28px 24px 60px;
+        width: 100%;
+      }
+      .view-label {
+        margin-bottom: 10px;
+        color: var(--text);
+        font-size: 12px;
+        font-weight: bold;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .board-heading {
+        align-items: flex-end;
+        margin-bottom: 22px;
+      }
+      .board-heading h1 {
+        font-size: 34px;
+        letter-spacing: -0.02em;
+      }
+      .board-heading p {
+        color: var(--text);
+        font-size: 14px;
+      }
+      .btn-new-task {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 18px;
+        border-radius: 8px;
+        background: var(--primary);
+        color: var(--on-primary);
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background 0.15s ease;
+      }
+      .btn-new-task:hover {
+        background: var(--primary-hover);
+      }
+
+      .messages {
+        margin: 0 0 20px;
+      }
+      .alert {
+        padding: 12px 18px;
+        border: 1px solid var(--ok-border);
+        border-radius: 10px;
+        background: var(--ok-bg);
+        color: var(--ok-text);
+        font-size: 14px;
+      }
+      .alert.error {
+        border-color: var(--err-bg);
+        background: var(--err-bg);
+        color: var(--err-text);
+      }
+
+      .task-filters {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 26px;
+        padding: 16px;
+        background: var(--surface);
+        border-radius: 14px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+      .task-filters input,
+      .task-filters select {
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        background: var(--surface);
+        color: var(--heading);
+        font: inherit;
+        font-size: 14px;
+        outline: none;
+      }
+      .task-filters input {
+        flex: 1 1 220px;
+        min-width: 160px;
+      }
+      .task-filters input:focus,
+      .task-filters select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+      }
+      .task-filters button {
+        padding: 10px 20px;
+        border: 0;
+        border-radius: 9px;
+        background: var(--primary);
+        color: var(--on-primary);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .task-filters button:hover {
+        background: var(--primary-hover);
+      }
+      .task-filters .clear-filters {
+        color: var(--err-text);
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .task-filters .clear-filters:hover {
+        text-decoration: underline;
+      }
+      .task-filters .sprint-count {
+        margin-left: auto;
+        color: var(--text);
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .priority-label.critical {
+        background: var(--status-testing);
+      }
+
+      .task-footer {
+        align-items: flex-end;
+      }
+      .task-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .task-actions .action-link {
+        padding: 6px 12px;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        background: var(--surface);
+        color: var(--primary);
+        font: inherit;
+        font-size: 12px;
+        font-weight: bold;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          background 0.15s ease,
+          border-color 0.15s ease;
+      }
+      .task-actions .action-link:hover {
+        background: var(--primary-soft);
+        border-color: var(--primary);
+        text-decoration: none;
+      }
+      .task-actions .action-link.delete {
+        color: var(--err-text);
+        border-color: var(--err-bg);
+      }
+      .task-actions .action-link.delete:hover {
+        background: var(--err-bg);
+        border-color: var(--err-border);
+      }
+      .task-actions .delete-form {
+        display: inline;
+        margin: 0;
+      }
+      .empty-card {
+        border: 1px dashed var(--border);
+      }
+
+      /* Global Site Footer */
+      .site-footer {
+        flex-shrink: 0;
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        width: 100%;
+        padding: 24px 0;
+      }
+      .footer-container {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .footer-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .footer-tagline {
+        color: var(--text);
+        font-size: 13px;
+        border-left: 1px solid var(--border);
+        padding-left: 14px;
+        margin: 0;
+      }
+      .footer-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .footer-links a {
+        text-decoration: none;
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .footer-links a:hover {
+        color: var(--primary);
+      }
+      .footer-bottom {
+        border-top: 1px solid var(--surface-2);
+        padding-top: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      @media (max-width: 1100px) {
+        .topbar {
+          flex-wrap: wrap;
+        }
+        .board-heading {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .kanban-board {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 760px) {
+        .navigation {
+          order: 3;
+          width: 100%;
+          gap: 16px;
+        }
+        .header-right {
+          width: 100%;
+        }
+        .header-right form {
+          flex: 1;
+        }
+        .header-right input {
+          width: 100%;
+        }
+        .kanban-board {
+          grid-template-columns: 1fr;
+        }
+        .task-filters .sprint-count {
+          margin-left: 0;
+        }
+      }
+    
+      /* List view styles */
+      .task-list-view { display: flex; flex-direction: column; gap: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+      .list-header { display: grid; grid-template-columns: 2.5fr 1.5fr 1.2fr 0.8fr 0.9fr 0.9fr 1.2fr; gap: 8px; padding: 12px 16px; background: var(--surface-2); border-bottom: 1px solid var(--border); font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+      .list-row { display: grid; grid-template-columns: 2.5fr 1.5fr 1.2fr 0.8fr 0.9fr 0.9fr 1.2fr; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--border); align-items: center; transition: background .15s; }
+      .list-row:hover { background: var(--surface-2); }
+      .list-row:last-child { border-bottom: none; }
+      .list-title { min-width: 0; }
+      .task-link { color: var(--heading); font-weight: 600; font-size: 13px; text-decoration: none; }
+      .task-link:hover { color: var(--primary); }
+      .list-desc { font-size: 11px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .list-cell { font-size: 12px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .list-actions { display: flex; gap: 6px; align-items: center; }
+      .action-link { font-size: 12px; color: var(--primary); text-decoration: none; background: none; border: none; cursor: pointer; padding: 0; font-weight: 600; }
+      .action-link:hover { text-decoration: underline; }
+      .action-link.danger { color: var(--err-text); }
+      .list-empty { padding: 40px; text-align: center; color: var(--muted); font-size: 13px; }
+      .list-empty a { color: var(--primary); font-weight: 600; }
+      .priority-pill { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--text); }
+      .status-pill { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); }
+      .status-pill.completed, .status-pill.done { background: rgba(22,163,74,.15); color: var(--status-done); }
+      .status-pill.inprogress { background: rgba(56,169,232,.15); color: var(--primary); }
+      @media (max-width: 900px) {
+        .list-header, .list-row { grid-template-columns: 1fr; }
+        .list-header { display: none; }
+        .list-row { gap: 4px; }
+      }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Top Global Header -->
+    <header class="topbar">
+      {% include 'partials/brand.html' %}
+
+      <nav class="navigation">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'projects' %}">Projects</a>
+        <a href="{% url 'issues' %}">Sprint Board</a>
+        </nav>
+
+      <div class="header-right">
+        <form action="{% url 'search' %}" method="get" style="display: flex; margin: 0;">
+          <input type="search" name="q" placeholder="Search tasks..." />
+        </form>
+        {% if request.session.user_id %}
+          <a href="{% url 'dashboard' %}" class="profile" style="text-decoration: none; color: inherit;">
+            <span>👤</span>
+            <span>{{ request.session.user_name }}</span>
+          </a>
+          <a href="{% url 'logout' %}" style="text-decoration: none; color: var(--priority-high); font-weight: 600; font-size: 13px;">Logout</a>
+        {% else %}
+          <a href="{% url 'login' %}" class="profile" style="text-decoration: none; color: inherit;">
+            <span>👤</span>
+            <span>Login</span>
+          </a>
+        {% endif %}
+      </div>
+</header>
+
+    <main class="board-container">
+      <p class="view-label">Developer Task View</p>
+
+      <section class="board-heading">
+        <div>
+          <h1>Task Board</h1>
+          <p>Manage, track, and update all assigned engineering tasks.</p>
+        </div>
+        <a href="{% url 'create_task' %}" class="btn-new-task">+ New Task</a>
+      </section>
+
+      {% if messages %}
+        <div class="messages">
+          {% for message in messages %}
+            <div class="alert {{ message.tags }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <form class="task-filters" method="get" action="{% url 'tasks' %}">
+        <input
+          type="search"
+          name="q"
+          value="{{ query }}"
+          placeholder="Search Tasks..."
+          aria-label="Search Tasks"
+        />
+
+        <select name="project" aria-label="Select Project" onchange="this.form.submit()">
+          <option value="">Select Project</option>
+          {% for project in projects %}
+            <option value="{{ project.project_id }}" {% if selected_project == project.project_id|stringformat:"s" %}selected{% endif %}>
+              {{ project.project_name }}
+            </option>
+          {% endfor %}
+        </select>
+
+        <select name="assignee" aria-label="Filter by Assigned Developer" onchange="this.form.submit()">
+          <option value="">Assigned Developer</option>
+          <option value="unassigned" {% if selected_assignee == 'unassigned' %}selected{% endif %}>Unassigned</option>
+          {% for user in developer_users|default:users %}
+            <option value="{{ user.user_id }}" {% if selected_assignee == user.user_id|stringformat:"s" %}selected{% endif %}>
+              {{ user.full_name }}
+            </option>
+          {% endfor %}
+        </select>
+
+        <select name="priority" aria-label="Filter by Priority" onchange="this.form.submit()">
+          <option value="">Priority</option>
+          {% for value, label in priorities %}
+            <option value="{{ value }}" {% if selected_priority == value %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+
+        <button type="submit">Apply</button>
+        {% if filters_active %}
+          <a href="{% url 'tasks' %}" class="clear-filters">Clear</a>
+        {% endif %}
+        <span class="sprint-count">
+          {{ active_count }} active task{{ active_count|pluralize }}
+        </span>
+      </form>
+
+      <section class="task-list-view">
+        <div class="list-header">
+          <span>Task</span>
+          <span>Project</span>
+          <span>Assignee</span>
+          <span>Priority</span>
+          <span>Status</span>
+          <span>Due Date</span>
+          <span>Actions</span>
+        </div>
+
+        {% for task in tasks %}
+        <div class="list-row">
+          <div class="list-title">
+            <a href="{% url 'task_detail' task.task_id %}" class="task-link">{{ task.task_title }}</a>
+            {% if task.description %}<div class="list-desc">{{ task.description|truncatechars:60 }}</div>{% endif %}
+          </div>
+          <div class="list-cell">{{ task.project.project_name }}</div>
+          <div class="list-cell">{{ task.assigned_to.full_name|default:"Unassigned" }}</div>
+          <div class="list-cell">
+            <span class="priority-pill {{ task.priority|lower }}">{{ task.priority }}</span>
+          </div>
+          <div class="list-cell">
+            <span class="status-pill {{ task.status|lower|cut:" " }}">{{ task.status }}</span>
+          </div>
+          <div class="list-cell">{{ task.due_date|default:"—" }}</div>
+          <div class="list-actions">
+            <a href="{% url 'task_detail' task.task_id %}" class="action-link">View</a>
+            <a href="{% url 'edit_task' task.task_id %}" class="action-link">Edit</a>
+            <form method="post" action="{% url 'delete_task' task.task_id %}" style="display:inline;margin:0;" onsubmit="return confirm('Delete task?');">
+              {% csrf_token %}
+              <button type="submit" class="action-link danger">Delete</button>
+            </form>
+          </div>
+        </div>
+        {% empty %}
+        <div class="list-empty">No tasks found. <a href="{% url 'create_task' %}">Create one</a>.</div>
+        {% endfor %}
+      </section>
+    </main>
+
+    <!-- Global Site Footer -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="{% url 'home' %}" class="brand" style="font-size: 18px; text-decoration: none; color: inherit;">
+              <span class="brand-icon" style="width: 30px; height: 30px; font-size: 15px;">P</span>
+              <span>ProjectHub</span>
+            </a>
+            <p class="footer-tagline">Enterprise Project Management & Issue Tracking System</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© {% now "Y" %} ProjectHub. All rights reserved.</p>
+          <span>Enterprise Edition v2.4</span>
+        </div>
+      </div>
+    </footer>
+{% endblock %}

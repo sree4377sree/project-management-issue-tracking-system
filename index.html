@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PulseFlow - Enterprise Sprint Board</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration verbatim -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#87d1ec",
+            "primary-container": "#2178c3",
+            "on-secondary-fixed-variant": "#004e60",
+            "on-surface-variant": "#414751",
+            "inverse-on-surface": "#eef0ff",
+            "on-secondary": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-primary-container": "#fdfcff",
+            "on-secondary-container": "#00667e",
+            "outline": "#717782",
+            "surface-container-high": "#e2e7ff",
+            "tertiary-fixed": "#ebe2c8",
+            "secondary-container": "#98e2fd",
+            "surface-container-low": "#f2f3ff",
+            "outline-variant": "#c0c7d3",
+            "surface-dim": "#d2d9f4",
+            "primary": "#005ea1",
+            "on-error": "#ffffff",
+            "on-tertiary-container": "#fffbff",
+            "secondary-fixed": "#b7eaff",
+            "background": "#faf8ff",
+            "primary-fixed": "#d2e4ff",
+            "tertiary-container": "#7b745e",
+            "tertiary": "#615c47",
+            "on-tertiary-fixed": "#1f1c0b",
+            "surface-container-highest": "#dae2fd",
+            "inverse-surface": "#283044",
+            "on-tertiary-fixed-variant": "#4c4733",
+            "on-background": "#131b2e",
+            "secondary": "#02677f",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#001d37",
+            "surface-variant": "#dae2fd",
+            "inverse-primary": "#9fcaff",
+            "surface-container": "#eaedff",
+            "surface-container-lowest": "#ffffff",
+            "on-primary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "surface-bright": "#faf8ff",
+            "surface": "#faf8ff",
+            "surface-tint": "#0061a5",
+            "tertiary-fixed-dim": "#cec6ad",
+            "on-secondary-fixed": "#001f28",
+            "on-surface": "#131b2e",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#00497e",
+            "primary-fixed-dim": "#9fcaff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin-sm": "1rem",
+            "margin-lg": "2rem",
+            "space-md": "0.75rem",
+            "space-lg": "1.25rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "gutter-sm": "0.5rem",
+            "gutter-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "label-md": ["JetBrains Mono"],
+            "headline-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-xl-mobile": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-xl": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "label-sm": ["JetBrains Mono"],
+            "badge-text": ["Inter"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "headline-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "headline-xl-mobile": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-xl": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+            "badge-text": ["11px", { "lineHeight": "14px", "fontWeight": "600" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 18px;
+      line-height: 1;
+      display: inline-block;
+      text-transform: none;
+      letter-spacing: normal;
+      word-wrap: normal;
+      white-space: nowrap;
+      direction: ltr;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased overflow-hidden select-none">
+<!-- ========================================================================= -->
+<!-- 1. TOP GLOBAL NAVIGATION (From Shared Component JSON: TopNavBar)         -->
+<!-- ========================================================================= -->
+<header class="flex justify-between items-center px-4 w-full h-12 border-b border-outline-variant dark:border-outline fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest dark:bg-inverse-surface">
+<!-- Left Section: Monogram + Product Name + Links -->
+<div class="flex items-center space-x-6">
+<div class="flex items-center space-x-2">
+<!-- Geometric Monogram Brand Icon -->
+<div class="w-7 h-7 rounded-lg bg-primary flex items-center justify-center text-on-primary font-headline-md text-headline-md font-bold shadow-sm">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+</div>
+<span class="text-headline-md font-headline-md font-semibold text-on-surface dark:text-inverse-on-surface tracking-tight">TaskPulse Enterprise</span>
+</div>
+<!-- JSON Navigation Links: Projects, Filters, Dashboards, Teams -->
+<nav class="hidden md:flex items-center space-x-1 h-12">
+<a class="text-primary dark:text-inverse-primary border-b-2 border-primary font-semibold px-3 h-full flex items-center text-body-md font-body-md" href="#projects">Projects</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low px-3 h-full flex items-center text-body-md font-body-md transition-colors duration-150" href="#filters">Filters</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low px-3 h-full flex items-center text-body-md font-body-md transition-colors duration-150" href="#dashboards">Dashboards</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low px-3 h-full flex items-center text-body-md font-body-md transition-colors duration-150" href="#teams">Teams</a>
+</nav>
+</div>
+<!-- Center/Left Search Box (JSON: search_bar: 'on_left') -->
+<div class="flex-1 max-w-md mx-4 hidden lg:block">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-2.5 text-outline text-[18px]">search</span>
+<input id="quick-search" class="w-full bg-surface-container-low border border-outline-variant rounded-lg pl-8 pr-12 py-1 text-body-sm font-body-sm text-on-surface placeholder-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Search issues, code, boards... (Press /)" type="text"/>
+<div class="absolute right-2 px-1.5 py-0.5 border border-outline-variant rounded bg-surface-container-lowest text-label-sm font-label-sm text-outline">/</div>
+</div>
+</div>
+<!-- Right Controls: Role Badge, Create Issue, Icon Actions, Profile Image -->
+<div class="flex items-center space-x-3">
+<!-- Role Badge Selector Dropdown -->
+<div class="hidden sm:flex items-center space-x-1.5 bg-surface-container-low border border-outline-variant px-2.5 py-1 rounded-lg">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-label-sm font-label-sm text-on-surface font-medium">Project Manager</span>
+<span class="material-symbols-outlined text-[16px] text-outline">expand_more</span>
+</div>
+<!-- JSON trailing_primary_action: "Create Issue" -->
+<button id="create-issue-btn" class="bg-primary text-on-primary hover:bg-primary-container px-3.5 py-1 rounded-lg text-body-sm font-body-sm font-semibold flex items-center space-x-1 shadow-sm transition-all duration-150 active:scale-95">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Create Issue</span>
+</button>
+<!-- JSON trailing_icon_actions: notifications, help, apps -->
+<div class="flex items-center space-x-1 text-on-surface-variant">
+<button class="relative p-1.5 rounded-lg hover:bg-surface-container-low transition-colors duration-150" title="Notifications">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full ring-2 ring-surface-container-lowest"></span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container-low transition-colors duration-150" title="Help">
+<span class="material-symbols-outlined text-[20px]">help</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container-low transition-colors duration-150" title="Apps">
+<span class="material-symbols-outlined text-[20px]">apps</span>
+</button>
+</div>
+<!-- JSON profile_image_alt: "User profile photo with Administrator badge" -->
+<div class="relative cursor-pointer pl-1">
+<img class="w-7 h-7 rounded-full object-cover border border-outline-variant" data-alt="A professional enterprise software engineering director profile portrait in clean studio lighting with subtle high-contrast rim light, soft neutral background, wearing tailored dark charcoal attire and confident approachable expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9w1BIqZQRj-X2opDGZ_-y6Ox36h0PqVOKBofQWGpUemkVnhdJvVO3gp-M8Cg9biKMgqBn1r_WL7X3CuGOgfs1OesjTrawxUiEpm9bSK1mt36f_VMGF8FlflK063Qk_8MwuJt-eBt7r1_7PKrVSAqACcUbYUPaiMtOsbW4SR19t2wLfP-poJQLWlhAdY6SPW2AVhcGNU7-2oQw7RTTZo34qKHiKXKx2YvnMO02xhPP"/>
+<span class="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-secondary-fixed ring-1 ring-surface-container-lowest"></span>
+</div>
+</div>
+</header>
+<!-- ========================================================================= -->
+<!-- 2. PERSISTENT SIDEBAR (From Shared Component JSON: SideNavBar)            -->
+<!-- ========================================================================= -->
+<aside class="fixed left-0 top-12 bottom-0 w-60 flex flex-col justify-between p-3 border-r border-outline-variant dark:border-outline z-40 bg-surface-container-low dark:bg-inverse-surface">
+<!-- Top Area: Project Header + CTA + Tabs -->
+<div class="flex flex-col space-y-3">
+<!-- Project Identifier Header -->
+<div class="flex items-center space-x-2.5 px-2 py-1.5 border border-outline-variant rounded-lg bg-surface-container-lowest">
+<div class="w-7 h-7 rounded bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold text-headline-md">
+<span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="text-headline-md font-headline-md text-on-surface dark:text-inverse-on-surface font-semibold truncate leading-tight">Phoenix Platform</span>
+<span class="text-label-sm font-label-sm text-outline truncate">Software Project</span>
+</div>
+</div>
+<!-- JSON cta: "Create Sprint" -->
+<button class="w-full flex items-center justify-center space-x-1.5 bg-surface-container-lowest hover:bg-surface-container-high border border-outline-variant text-primary py-1.5 px-2 rounded-lg text-body-sm font-body-sm font-medium transition-colors duration-150">
+<span class="material-symbols-outlined text-[16px]">add_circle</span>
+<span>Create Sprint</span>
+</button>
+<!-- Main Navigation Tabs: 7 items from JSON -->
+<!-- "Sprint Board" is marked active using style_active_navigation -->
+<nav class="flex flex-col space-y-1">
+<!-- 1. Summary -->
+<a class="flex items-center space-x-3 px-3 py-1.5 text-on-surface-variant dark:text-surface-variant rounded-lg hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150" href="#summary">
+<span class="material-symbols-outlined text-[18px]">dashboard</span>
+<span class="text-label-md font-label-md">Summary</span>
+</a>
+<!-- 2. Sprint Board (ACTIVE) -->
+<a class="flex items-center space-x-3 px-3 py-1.5 bg-surface-container-high dark:bg-surface-container-highest text-primary dark:text-inverse-primary font-semibold rounded-lg" href="#board">
+<span class="material-symbols-outlined text-[18px]">view_kanban</span>
+<span class="text-label-md font-label-md">Sprint Board</span>
+</a>
+<!-- 3. Backlog -->
+<a class="flex items-center space-x-3 px-3 py-1.5 text-on-surface-variant dark:text-surface-variant rounded-lg hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150" href="#backlog">
+<span class="material-symbols-outlined text-[18px]">list_alt</span>
+<span class="text-label-md font-label-md">Backlog</span>
+</a>
+<!-- 4. Issue List -->
+<a class="flex items-center space-x-3 px-3 py-1.5 text-on-surface-variant dark:text-surface-variant rounded-lg hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150" href="#issues">
+<span class="material-symbols-outlined text-[18px]">table_rows</span>
+<span class="text-label-md font-label-md">Issue List</span>
+</a>
+<!-- 5. Reports -->
+<a class="flex items-center space-x-3 px-3 py-1.5 text-on-surface-variant dark:text-surface-variant rounded-lg hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150" href="#reports">
+<span class="material-symbols-outlined text-[18px]">bar_chart</span>
+<span class="text-label-md font-label-md">Reports</span>
+</a>
+<!-- 6. Releases -->
+<a class="flex items-center space-x-3 px-3 py-1.5 text-on-surface-variant dark:text-surface-variant rounded-lg hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150" href="#releases">
+<span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+<span class="text-label-md font-label-md">Releases</span>
+</a>
+<!-- 7. Project Settings -->
+<a class="flex items-center space-x-3 px-3 py-1.5 text-on-surface-variant dark:text-surface-variant rounded-lg hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface transition-colors duration-150" href="#settings">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+<span class="text-label-md font-label-md">Project Settings</span>
+</a>
+</nav>
+</div>
+<!-- Footer Tabs from JSON: Documentation, Archive -->
+<div class="border-t border-outline-variant pt-2 flex flex-col space-y-1">
+<a class="flex items-center space-x-3 px-3 py-1.5 text-on-surface-variant dark:text-surface-variant rounded-lg hover:bg-surface-container text-label-md font-label-md transition-colors duration-150" href="#doc">
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+<span>Documentation</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-1.5 text-on-surface-variant dark:text-surface-variant rounded-lg hover:bg-surface-container text-label-md font-label-md transition-colors duration-150" href="#archive">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+<span>Archive</span>
+</a>
+</div>
+</aside>
+<!-- ========================================================================= -->
+<!-- 3. MAIN WORKSPACE / SPRINT BOARD CANVAS                                   -->
+<!-- ========================================================================= -->
+<main class="ml-60 pt-12 h-screen flex flex-col bg-surface overflow-hidden">
+<!-- Top Context & Sprint Control Bar -->
+<section class="border-b border-outline-variant bg-surface-container-lowest px-6 py-3 flex-shrink-0">
+<!-- Breadcrumbs & Sprint Actions -->
+<div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+<div class="flex flex-col">
+<div class="flex items-center space-x-2 text-body-sm font-body-sm text-outline">
+<span>Projects</span>
+<span class="text-outline-variant">/</span>
+<span class="text-primary hover:underline cursor-pointer">Phoenix Core</span>
+<span class="text-outline-variant">/</span>
+<span>Sprints</span>
+<span class="text-outline-variant">/</span>
+<span class="text-on-surface font-medium">Sprint 24</span>
+</div>
+<div class="flex items-center space-x-3 mt-1">
+<h1 class="text-headline-xl font-headline-xl text-on-surface font-semibold tracking-tight">Phoenix Sprint 24</h1>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-badge-text font-badge-text bg-secondary-container text-on-secondary-container">
+              Active
+            </span>
+<span class="text-body-sm font-body-sm text-on-surface-variant font-medium">Oct 14 - Oct 28</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-badge-text font-badge-text bg-tertiary-fixed text-on-tertiary-fixed font-semibold">
+<span class="material-symbols-outlined text-[13px] mr-1">schedule</span> 5 days remaining
+            </span>
+</div>
+</div>
+<!-- Sprint Action Buttons -->
+<div class="flex items-center space-x-2">
+<button class="bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low text-on-surface px-3 py-1.5 rounded-lg text-body-sm font-body-sm font-medium flex items-center space-x-1.5 shadow-sm transition-all duration-150">
+<span class="material-symbols-outlined text-[16px]">share</span>
+<span>Share</span>
+</button>
+<button class="bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low text-on-surface px-3 py-1.5 rounded-lg text-body-sm font-body-sm font-medium flex items-center space-x-1.5 shadow-sm transition-all duration-150">
+<span class="material-symbols-outlined text-[16px]">insights</span>
+<span>Board Insights</span>
+</button>
+<button class="bg-primary text-on-primary hover:bg-primary-container px-3.5 py-1.5 rounded-lg text-body-sm font-body-sm font-semibold flex items-center space-x-1.5 shadow-sm transition-all duration-150">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Complete Sprint</span>
+</button>
+<button class="p-1.5 rounded-lg border border-outline-variant hover:bg-surface-container-low text-on-surface-variant" title="Sprint Options">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</div>
+</div>
+<!-- Quick Filter Bar -->
+<div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-outline-variant/60">
+<div class="flex flex-wrap items-center gap-2">
+<!-- Filter Search -->
+<div class="relative w-44">
+<span class="material-symbols-outlined absolute left-2 text-outline text-[16px]">filter_list</span>
+<input id="filter-search" class="w-full bg-surface-container-low border border-outline-variant rounded-lg pl-7 pr-2 py-1 text-body-sm font-body-sm text-on-surface placeholder-on-surface-variant focus:outline-none focus:border-primary text-xs" placeholder="Filter board..." type="text"/>
+</div>
+<!-- Quick Filter Chips -->
+<button class="filter-chip bg-surface-container-high text-primary border border-primary/20 px-2.5 py-1 rounded-lg text-label-sm font-label-sm font-semibold hover:bg-surface-container-highest transition-colors" data-filter="my-issues">
+            Only my issues
+          </button>
+<button class="filter-chip bg-surface-container-low text-on-surface-variant hover:text-on-surface border border-outline-variant px-2.5 py-1 rounded-lg text-label-sm font-label-sm transition-colors" data-filter="recent">
+            Recently updated
+          </button>
+<button class="filter-chip bg-surface-container-low text-on-surface-variant hover:text-on-surface border border-outline-variant px-2.5 py-1 rounded-lg text-label-sm font-label-sm transition-colors" data-filter="bugs">
+            Bugs only
+          </button>
+<button class="filter-chip bg-surface-container-low text-on-surface-variant hover:text-on-surface border border-outline-variant px-2.5 py-1 rounded-lg text-label-sm font-label-sm transition-colors" data-filter="backend">
+            Backend
+          </button>
+<button class="filter-chip bg-surface-container-low text-on-surface-variant hover:text-on-surface border border-outline-variant px-2.5 py-1 rounded-lg text-label-sm font-label-sm transition-colors" data-filter="frontend">
+            Frontend
+          </button>
+<!-- Assignee Avatar Stack Filter -->
+<div class="flex items-center pl-2 border-l border-outline-variant space-x-1">
+<span class="text-label-sm font-label-sm text-outline mr-1">Assignees:</span>
+<img class="w-6 h-6 rounded-full border border-outline cursor-pointer hover:scale-110 transition-transform" data-alt="Corporate headshot of an agile engineering lead with neutral expression and crisp professional lighting against a clean high-tech office background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkU77X3dQ-CpZgU1mF5qYKWurBKMKWZvnmXnM7HJKSiQoxk6D35sq-aqznmNuKD58WRrkqyMl0u0XyUUUp8tYmTK7orW_tBFtk5NE9fP3tYguXsRjpHzvtmaycrps-MW32ErsMq4yB7Zq3UhNnkwF46Gifk4pkESx2TROR8gMgOf9W6GCaX7U9afIgLJ2PZSZ23WEjDFGcBDkmO2bqG6a8beSb9Q8F3eGC-zyXxsWe" title="Elena Vance"/>
+<img class="w-6 h-6 rounded-full border border-outline cursor-pointer hover:scale-110 transition-transform" data-alt="Headshot of a senior cloud architect wearing dark navy sweater, soft lighting, professional and calm tech environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIAnt4OcCWnI0H5f20toXgut24HFYp-0j1FflPJBb-PDcGmbDGhbu4mLsIx0282e-18-NCJPSz6EdGt6kyq8X_8U4pifAa9wFWwzHZmheVLP7ODxReJypdahSU4RJury2nbeTy80JDVh9-aPKNLlo0Uqx66-ESutgr_UYZKCymrrUzh4jaVRNGW-XuySZD9e8TLH6X6yLVp-Tn9DXJ9EG9P5_-uavXoSI0yS1DoF5Z" title="Marcus Chen"/>
+<img class="w-6 h-6 rounded-full border border-outline cursor-pointer hover:scale-110 transition-transform" data-alt="Portrait of a QA automation specialist in a modern bright workspace with soft depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXMuvo_otjtrZ2JCtbYnc-1139T3z0gTnaECJ5auDVEwlq_2kgBiRR7213PO12XXU5cLCJO0A6VKknOO9QMpn3031XmUjvjQOFFPAr1iy_5cFxPr-in9dMcIQTv4j022b0dJj8d5oBlbbhyV4vJcvHj55CDTP3g-GfVRFMogsad3jw_CgZf9km4LxqsTe370Ef3RPgSAUUsdANSsXwTyqXEaiyS838BdThY0tOUE8V" title="Aria Stark"/>
+<div class="w-6 h-6 rounded-full border border-dashed border-outline flex items-center justify-center text-[10px] text-outline font-label-sm cursor-pointer hover:bg-surface-container" title="Unassigned">
+              ?
+            </div>
+</div>
+</div>
+<!-- Epic & Grouping Selectors -->
+<div class="flex items-center space-x-2">
+<div class="flex items-center bg-surface-container-low border border-outline-variant px-2 py-1 rounded-lg text-body-sm font-body-sm text-on-surface">
+<span class="text-label-sm font-label-sm text-outline mr-1.5">Epic:</span>
+<span class="font-medium text-xs">All Epics</span>
+<span class="material-symbols-outlined text-[16px] text-outline ml-1">expand_more</span>
+</div>
+<div class="flex items-center bg-surface-container-low border border-outline-variant px-2 py-1 rounded-lg text-body-sm font-body-sm text-on-surface">
+<span class="text-label-sm font-label-sm text-outline mr-1.5">Group by:</span>
+<span class="font-medium text-xs">None</span>
+<span class="material-symbols-outlined text-[16px] text-outline ml-1">expand_more</span>
+</div>
+<button id="clear-filters-btn" class="text-primary hover:underline text-label-sm font-label-sm px-1.5">Clear filters</button>
+</div>
+</div>
+</section>
+<!-- Kanban Canvas + Slide-Out Detail Drawer Layout -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Horizontal Scrollable Kanban Grid (5 Distinct Workflow Columns) -->
+<div class="flex-1 flex overflow-x-auto p-4 space-x-3.5 items-start h-full" id="kanban-board">
+<!-- ============================================== -->
+<!-- COLUMN 1: TO DO (Count: 4, WIP Limit: 8)       -->
+<!-- ============================================== -->
+<div class="w-72 flex-shrink-0 flex flex-col max-h-full bg-surface-container-low/60 rounded-xl border border-outline-variant column" data-status="TODO">
+<!-- Column Header -->
+<div class="p-2.5 flex items-center justify-between border-b border-outline-variant/70">
+<div class="flex items-center space-x-2">
+<span class="text-body-sm font-body-sm font-bold text-on-surface uppercase tracking-wider">TO DO</span>
+<span class="px-2 py-0.5 rounded-full text-badge-text font-badge-text bg-surface-container-highest text-on-surface font-semibold col-count">4</span>
+<span class="text-label-sm font-label-sm text-outline">Max: 8</span>
+</div>
+<div class="flex items-center space-x-1">
+<button class="p-1 rounded hover:bg-surface-container text-outline hover:text-on-surface" title="Quick Add">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+<button class="p-1 rounded hover:bg-surface-container text-outline hover:text-on-surface" title="Column Options">
+<span class="material-symbols-outlined text-[16px]">more_horiz</span>
+</button>
+</div>
+</div>
+<!-- Card Container -->
+<div class="p-2 overflow-y-auto space-y-2.5 flex-1 cards-container">
+<!-- Card 1.1: Refactor MySQL connection pool -->
+<div class="bg-surface-container-lowest border border-outline-variant hover:border-outline p-3 rounded-lg shadow-sm hover:shadow transition-all cursor-pointer group" data-key="PHX-312" data-type="Task" data-priority="High" data-points="5" data-assignee="Marcus Chen" data-title="Refactor MySQL connection pool timeout handling" data-tags="Database,Backend">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-primary text-[16px]" title="Task">check_box</span>
+<span class="text-label-sm font-label-sm text-primary font-semibold">PHX-312</span>
+</div>
+<!-- Priority: High -->
+<span class="material-symbols-outlined text-error text-[16px]" title="High Priority">keyboard_double_arrow_up</span>
+</div>
+<h3 class="text-body-md font-body-md text-on-surface font-medium leading-snug line-clamp-2 mb-2 group-hover:text-primary transition-colors">
+                Refactor MySQL connection pool timeout handling
+              </h3>
+<div class="flex items-center gap-1.5 mb-2.5 flex-wrap">
+<span class="px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-surface-container text-on-surface-variant">Database</span>
+<span class="px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-surface-container text-on-surface-variant">Backend</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/40">
+<div class="flex items-center space-x-2">
+<span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed font-semibold">5 pts</span>
+<div class="flex items-center text-outline text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[13px] mr-0.5">checklist</span>
+<span>1/4</span>
+</div>
+</div>
+<img class="w-5 h-5 rounded-full border border-outline-variant" data-alt="Portrait of an experienced database reliability engineer in tech apparel with calm thoughtful gaze in a softly lit office." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAekTr2ksCF4TCWuBBSfWhZy6nRsspQEVcEx_vC5X7Fl2HPyaRpg8gf1UOLiUfuHw6QJ_b3mzdV1uiFzbEbLZSxq5BnFVyd7Rmcth2SDViWheob8AKZTFw47WNsus14vaYwNUu24Ft8bRZ1B93mTG-th2gMPYEJCb4JhqNpnA7Wj2B7SLrphJskO4DMIPZ4b1AX4OtVTG4vZXCLXdRXx87RCLAJ2JUeecx5N8a1ou8o" title="Marcus Chen"/>
+</div>
+</div>
+<!-- Card 1.2: Update Celery worker concurrency -->
+<div class="bg-surface-container-lowest border border-outline-variant hover:border-outline p-3 rounded-lg shadow-sm hover:shadow transition-all cursor-pointer group" data-key="PHX-295" data-type="Task" data-priority="Medium" data-points="3" data-assignee="Elena Vance" data-title="Update Celery worker concurrency for report generation" data-tags="Performance">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-primary text-[16px]" title="Task">check_box</span>
+<span class="text-label-sm font-label-sm text-primary font-semibold">PHX-295</span>
+</div>
+<!-- Priority: Medium -->
+<span class="material-symbols-outlined text-tertiary text-[16px]" title="Medium Priority">drag_handle</span>
+</div>
+<h3 class="text-body-md font-body-md text-on-surface font-medium leading-snug line-clamp-2 mb-2 group-hover:text-primary transition-colors">
+                Update Celery worker concurrency for report generation
+              </h3>
+<div class="flex items-center gap-1.5 mb-2.5 flex-wrap">
+<span class="px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-surface-container text-on-surface-variant">Performance</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/40">
+<span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed font-semibold">3 pts</span>
+<img class="w-5 h-5 rounded-full border border-outline-variant" data-alt="Studio portrait of a systems software engineer with short hair and modern glasses looking directly at the camera with sharp crisp clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRpZYtDL3W991sZmm8RhoyN4zDDGOQEXcLekVMPbN-tOOOEOzlzsCTuI956Fzjeirezly-FBTd6Iq25py7fis2JSq8mXpfSXT0Dpny4b17Z6miRVEKENYdwkH7leCmBwQMJLloMVWrJGUQik5smViXITIgA7Gl036nfod7CSWbjuH_CHYLHiQnZ2GVsUAF0ROhSNQ16e8YtHQSqNkFjKkl8TZN2YfPQ0X4BIdYPbua" title="Elena Vance"/>
+</div>
+</div>
+<!-- Card 1.3: Audit CORS whitelist for subdomain staging -->
+<div class="bg-surface-container-lowest border border-outline-variant hover:border-outline p-3 rounded-lg shadow-sm hover:shadow transition-all cursor-pointer group" data-key="PHX-318" data-type="Story" data-priority="Low" data-points="2" data-assignee="Unassigned" data-title="Audit CORS whitelist for subdomain staging deployment" data-tags="Security">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-secondary text-[16px]" title="Story">bookmark</span>
+<span class="text-label-sm font-label-sm text-primary font-semibold">PHX-318</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[16px]" title="Low Priority">arrow_downward</span>
+</div>
+<h3 class="text-body-md font-body-md text-on-surface font-medium leading-snug line-clamp-2 mb-2 group-hover:text-primary transition-colors">
+                Audit CORS whitelist for subdomain staging deployment
+              </h3>
+<div class="flex items-center gap-1.5 mb-2.5 flex-wrap">
+<span class="px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-surface-container text-on-surface-variant">Security</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/40">
+<span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed font-semibold">2 pts</span>
+<div class="w-5 h-5 rounded-full border border-dashed border-outline text-[10px] flex items-center justify-center text-outline">?</div>
+</div>
+</div>
+<!-- Card 1.4: Design token synchronization in Figma -->
+<div class="bg-surface-container-lowest border border-outline-variant hover:border-outline p-3 rounded-lg shadow-sm hover:shadow transition-all cursor-pointer group" data-key="PHX-321" data-type="Story" data-priority="Medium" data-points="3" data-assignee="Aria Stark" data-title="Design token synchronization pipeline for tokens studio" data-tags="UI/UX">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-secondary text-[16px]" title="Story">bookmark</span>
+<span class="text-label-sm font-label-sm text-primary font-semibold">PHX-321</span>
+</div>
+<span class="material-symbols-outlined text-tertiary text-[16px]" title="Medium Priority">drag_handle</span>
+</div>
+<h3 class="text-body-md font-body-md text-on-surface font-medium leading-snug line-clamp-2 mb-2 group-hover:text-primary transition-colors">
+                Design token synchronization pipeline for tokens studio
+              </h3>
+<div class="flex items-center gap-1.5 mb-2.5 flex-wrap">
+<span class="px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-surface-container text-on-surface-variant">UI/UX</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/40">
+<span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed font-semibold">3 pts</span>
+<img class="w-5 h-5 rounded-full border border-outline-variant" data-alt="Headshot of a senior digital product designer in a clean minimal workspace with warm ambient overhead lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWHjSAj5ecAWpmA42BJuELvQM-fEGW_zyRi9FLNLJNQhr59DtzQXmkklzeNfWLXNNLlpmNvXMBUHebZJ1tqK4lPLt9IYvXULbl2b6mBkoKbpKadv4jZ3xYab0oMAzGRqOCefdUZ-skcf7GIztfJAc8cPp0EWTYbv5zkV7AkCHlfDzkjDC7ZkyMRotqvSc3lBTRo90jb7ncd8fGXW_wNDCXz0CJzqavaiuSi-9FsNIF" title="Aria Stark"/>
+</div>
+</div>
+</div>
+</div>
+<!-- ============================================== -->
+<!-- COLUMN 2: IN PROGRESS (Count: 3, WIP Limit: 4) -->
+<!-- ============================================== -->
+<div class="w-72 flex-shrink-0 flex flex-col max-h-full bg-surface-container-low/60 rounded-xl border border-outline-variant column" data-status="IN_PROGRESS">
+<!-- Column Header -->
+<div class="p-2.5 flex items-center justify-between border-b border-outline-variant/70">
+<div class="flex items-center space-x-2">
+<span class="text-body-sm font-body-sm font-bold text-primary uppercase tracking-wider">IN PROGRESS</span>
+<span class="px-2 py-0.5 rounded-full text-badge-text font-badge-text bg-secondary-container text-on-secondary-container font-semibold col-count">3</span>
+<span class="text-label-sm font-label-sm text-outline">Max: 4</span>
+</div>
+<div class="flex items-center space-x-1">
+<button class="p-1 rounded hover:bg-surface-container text-outline hover:text-on-surface" title="Quick Add">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+<button class="p-1 rounded hover:bg-surface-container text-outline hover:text-on-surface" title="Column Options">
+<span class="material-symbols-outlined text-[16px]">more_horiz</span>
+</button>
+</div>
+</div>
+<div class="p-2 overflow-y-auto space-y-2.5 flex-1 cards-container">
+<!-- Card 2.1: PHX-304 (CURRENTLY ACTIVE / SELECTED WITH CREAM HIGHLIGHT) -->
+<div class="bg-tertiary-fixed/30 border-2 border-primary p-3 rounded-lg shadow-md cursor-pointer relative group is-active-card" data-key="PHX-304" data-type="Story" data-priority="Highest" data-points="8" data-assignee="Marcus Chen" data-title="Implement OAuth2 refresh token rotation in Django auth backend" data-tags="Auth,Backend" data-epic="Zero Trust Auth" data-version="v2.4.0">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-secondary text-[16px]" title="Story">bookmark</span>
+<span class="text-label-sm font-label-sm text-primary font-bold">PHX-304</span>
+<span class="text-[10px] font-bold px-1 rounded bg-secondary-fixed text-on-secondary-fixed">ACTIVE</span>
+</div>
+<span class="material-symbols-outlined text-error text-[16px]" title="Highest Priority">keyboard_double_arrow_up</span>
+</div>
+<h3 class="text-body-md font-body-md text-on-surface font-semibold leading-snug line-clamp-2 mb-2">
+                Implement OAuth2 refresh token rotation in Django auth backend
+              </h3>
+<div class="flex items-center gap-1.5 mb-2.5 flex-wrap">
+<span class="px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-surface-container-highest text-primary font-semibold">Auth</span>
+<span class="px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-surface-container text-on-surface-variant">Backend</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/60">
+<div class="flex items-center space-x-2">
+<span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed font-bold">8 pts</span>
+<div class="flex items-center text-primary text-label-sm font-label-sm font-medium">
+<span class="material-symbols-outlined text-[13px] mr-0.5">checklist</span>
+<span>3/4 subtasks</span>
+</div>
+</div>
+<img class="w-5 h-5 rounded-full border-2 border-primary" data-alt="Portrait of an experienced database reliability engineer in tech apparel with calm thoughtful gaze in a softly lit office." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1_UnPVkPWEkZCGuw1cMo5Wuno2iDXekyUyHJI79zmYg4FKfzOInhSUSJLmjycUSy0OS_dnxBcHW7pzttfZdDxxilhV66kBjvuT-OaaIfvfqIS9lPU3vsr-9ZRZnFaDh-NmehNvAwC_nGZPKiXPyhXJPO01UnlQ7_VujXuBfHMgVEO-9H2khaSkyLRmyTLO-1YEMaCPGAhLFg7aBJY4OOUMkyhKQNR0LHd2ox_XabA" title="Marcus Chen"/>
+</div>
+</div>
+<!-- Card 2.2: Fix memory leak in WebSocket notification dispatcher -->
+<div class="bg-surface-container-lowest border border-outline-variant hover:border-outline p-3 rounded-lg shadow-sm hover:shadow transition-all cursor-pointer group" data-key="PHX-289" data-type="Bug" data-priority="High" data-points="5" data-assignee="Elena Vance" data-title="Fix memory leak in WebSocket notification dispatcher" data-tags="Realtime,Backend">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-error text-[16px]" title="Bug">radio_button_checked</span>
+<span class="text-label-sm font-label-sm text-primary font-semibold">PHX-289</span>
+</div>
+<span class="material-symbols-outlined text-error text-[16px]" title="High Priority">keyboard_arrow_up</span>
+</div>
+<h3 class="text-body-md font-body-md text-on-surface font-medium leading-snug line-clamp-2 mb-2 group-hover:text-primary transition-colors">
+                Fix memory leak in WebSocket notification dispatcher
+              </h3>
+<div class="flex items-center gap-1.5 mb-2.5 flex-wrap">
+<span class="px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-surface-container text-on-surface-variant">Realtime</span>
+<span class="px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-surface-container text-on-surface-variant">Backend</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/40">
+<div class="flex items-center space-x-2">
+<span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed font-semibold">5 pts</span>
+<div class="flex items-center text-outline text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[13px] mr-0.5">checklist</span>
+<span>2/2</span>
+</div>
+</div>
+<img class="w-5 h-5 rounded-full border border-outline-variant" data-alt="Corporate headshot of an agile engineering lead with neutral expression and crisp professional lighting against a clean high-tech office background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaroEgbO-Fdunb3bp6O0BUZ09uGfvpClHwD_ByfTc8-08STi3DPNK5rESrN65DD3Wd04h4UST4RAnFCpd5f1EfVmk5g7MVNcIt84ctmqWCKNUOOSjFY-I7M4tVkdrdDTRukWUaP7XSaDa44MMcGx-otO_JrSxU05thXy96hBY_rRqjCaFUg2sMPAvUhtxOPwTdNS8HAZoWiNwoDmwkKVEhS9gWPEC-LvcDZgLv9A7C" title="Elena Vance"/>
+</div>
+</div>
+<!-- Card 2.3: Design responsive data grid for client billing invoices -->
+<div class="bg-surface-container-lowest border border-outline-variant hover:border-outline p-3 rounded-lg shadow-sm hover:shadow transition-all cursor-pointer group" data-key="PHX-308" data-type="Story" data-priority="Medium" data-points="5" data-assignee="Aria Stark" data-title="Design responsive data grid for client billing invoices" data-tags="UI/UX,Billing">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-secondary text-[16px]" title="Story">bookmark</span>
+<span class="text-label-sm font-label-sm text-primary font-semibold">PHX-308</span>
+</div>
+<span class="material-symbols-outlined text-tertiary text-[16px]" title="Medium Priority">drag_handle</span>
+</div>
+<h3 class="text-body-md font-body-md text-on-surface font-medium leading-snug line-clamp-2 mb-2 group-hover:text-primary transition-colors">
+                Design responsive data grid for client billing invoices
+              </h3>
+<div class="flex items-center gap-1.5 mb-2.5 flex-wrap">
+<span class="px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-surface-container text-on-surface-variant">UI/UX</span>
+<span class="px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-surface-container text-on-surface-variant">Billing</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/40">
+<span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed font-semibold">5 pts</span>
+<img class="w-5 h-5 rounded-full border border-outline-variant" data-alt="Headshot of a senior digital product designer in a clean minimal workspace with warm ambient overhead lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD33A1xMCwJepElXvjxtCzjmnYKWNKarZIDd5HzhbrmQ_LtaN99A_r7VGbsl7y4SbXHp6SVP-gVKqp7XJO6hOamX_fTFARpPAbTyp_sjpSrqMYY30gMnaEyouH442IGvD8xCb-Oq5WogWQRkuvON5GrwEXWa-sjsWCnv9WV_4IAGMcbGdqGBlYhPHHP5GZ0vS_yVxhEx88oxaFc_NGaS95_3E8fAOphpAuFozG6C0RE" title="Aria Stark"/>
+</div>
+</div>
+</div>
+</div>
+<!-- ============================================== -->
+<!-- COLUMN 3: IN REVIEW (Count: 2, WIP Limit: 3)   -->
+<!-- ============================================== -->
+<div class="w-72 flex-shrink-0 flex flex-col max-h-full bg-surface-container-low/60 rounded-xl border border-outline-variant column" data-status="IN_REVIEW">
+<!-- Column Header -->
+<div class="p-2.5 flex items-center justify-between border-b border-outline-variant/70">
+<div class="flex items-center space-x-2">
+<span class="text-body-sm font-body-sm font-bold text-on-surface uppercase tracking-wider">IN REVIEW</span>
+<span class="px-2 py-0.5 rounded-full text-badge-text font-badge-text bg-surface-container-highest text-on-surface font-semibold col-count">2</span>
+<span class="text-label-sm font-label-sm text-outline">Max: 3</span>
+</div>
+<div class="flex items-center space-x-1">
+<button class="p-1 rounded hover:bg-surface-container text-outline hover:text-on-surface" title="Quick Add">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+<button class="p-1 rounded hover:bg-surface-container text-outline hover:text-on-surface" title="Column Options">
+<span class="material-symbols-outlined text-[16px]">more_horiz</span>
+</button>
+</div>
+</div>
+<div class="p-2 overflow-y-auto space-y-2.5 flex-1 cards-container">
+<!-- Card 3.1: PR #844 Sentry tracing -->
+<div class="bg-surface-container-lowest border border-outline-variant hover:border-outline p-3 rounded-lg shadow-sm hover:shadow transition-all cursor-pointer group" data-key="PHX-277" data-type="Task" data-priority="Medium" data-points="3" data-assignee="Elena Vance" data-title="Configure OpenTelemetry headers for distributed traces" data-tags="DevOps">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-primary text-[16px]" title="Task">check_box</span>
+<span class="text-label-sm font-label-sm text-primary font-semibold">PHX-277</span>
+</div>
+<span class="material-symbols-outlined text-tertiary text-[16px]" title="Medium Priority">drag_handle</span>
+</div>
+<h3 class="text-body-md font-body-md text-on-surface font-medium leading-snug line-clamp-2 mb-2 group-hover:text-primary transition-colors">
+                Configure OpenTelemetry headers for distributed traces
+              </h3>
+<div class="flex items-center gap-1.5 mb-2.5 flex-wrap">
+<span class="px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-surface-container text-on-surface-variant">DevOps</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/40">
+<div class="flex items-center space-x-2">
+<span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed font-semibold">3 pts</span>
+<span class="text-label-sm font-label-sm text-primary font-semibold">PR #844</span>
+</div>
+<img class="w-5 h-5 rounded-full border border-outline-variant" data-alt="Studio portrait of a systems software engineer with short hair and modern glasses looking directly at the camera with sharp crisp clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp5HCfP9r2xI1OPtrQp2MEYObqz3y_LtCKIQWymbv1HN3p9t-bBbCs2h5ac5gP6pVpL3Ek4lYdxv3zMHYPjNamoUi9hzPLnpzDVgkBKsPs4EhEPcIq_myLruuvx35nc4-X6yS3t5AM75egYkUdZx8UCAtWnJjh7eCO6hPHVGsSEi55GutF32tfdO6nSVv8qqE1PP_R4CUybNFbC4M5-PNVAh5iWGYoAQqrCumScj50" title="Elena Vance"/>
+</div>
+</div>
+<!-- Card 3.2: Export to CSV formatting bug -->
+<div class="bg-surface-container-lowest border border-outline-variant hover:border-outline p-3 rounded-lg shadow-sm hover:shadow transition-all cursor-pointer group" data-key="PHX-299" data-type="Bug" data-priority="Low" data-points="2" data-assignee="Marcus Chen" data-title="Escape UTF-8 characters properly in ledger CSV exports" data-tags="Reporting">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-error text-[16px]" title="Bug">radio_button_checked</span>
+<span class="text-label-sm font-label-sm text-primary font-semibold">PHX-299</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[16px]" title="Low Priority">arrow_downward</span>
+</div>
+<h3 class="text-body-md font-body-md text-on-surface font-medium leading-snug line-clamp-2 mb-2 group-hover:text-primary transition-colors">
+                Escape UTF-8 characters properly in ledger CSV exports
+              </h3>
+<div class="flex items-center gap-1.5 mb-2.5 flex-wrap">
+<span class="px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-surface-container text-on-surface-variant">Reporting</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/40">
+<span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed font-semibold">2 pts</span>
+<img class="w-5 h-5 rounded-full border border-outline-variant" data-alt="Portrait of an experienced database reliability engineer in tech apparel with calm thoughtful gaze in a softly lit office." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhVGNwcr9SiLrIwx-Mh4rjXW9W0C0s6s8kwtmrYhG3qTRI37NPSKkPomtJyQEaZtaLcvHAdVjZSFpfQpB7cQCd_D6GG9oRs1-ItvQO9Oe7NIFDe5Sm3xSUYTtPV9OVGjDd-Es5Xix4n1o28bgvv-KSSfnhtfxusQb_yMnQ8ePUj0arO1sJlGEAf_UQ4pVVSFIWJRMkGf50T2OP2kALPxv0p0RxRQdpkGvHKyB1sDlC" title="Marcus Chen"/>
+</div>
+</div>
+</div>
+</div>
+<!-- ============================================== -->
+<!-- COLUMN 4: QA TESTING / STAGING (Count: 2, Limit: 4) -->
+<!-- ============================================== -->
+<div class="w-72 flex-shrink-0 flex flex-col max-h-full bg-surface-container-low/60 rounded-xl border border-outline-variant column" data-status="QA_TESTING">
+<!-- Column Header -->
+<div class="p-2.5 flex items-center justify-between border-b border-outline-variant/70">
+<div class="flex items-center space-x-2">
+<span class="text-body-sm font-body-sm font-bold text-on-surface uppercase tracking-wider">QA TESTING</span>
+<span class="px-2 py-0.5 rounded-full text-badge-text font-badge-text bg-surface-container-highest text-on-surface font-semibold col-count">2</span>
+<span class="text-label-sm font-label-sm text-outline">Max: 4</span>
+</div>
+<div class="flex items-center space-x-1">
+<button class="p-1 rounded hover:bg-surface-container text-outline hover:text-on-surface" title="Quick Add">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+<button class="p-1 rounded hover:bg-surface-container text-outline hover:text-on-surface" title="Column Options">
+<span class="material-symbols-outlined text-[16px]">more_horiz</span>
+</button>
+</div>
+</div>
+<div class="p-2 overflow-y-auto space-y-2.5 flex-1 cards-container">
+<!-- Card 4.1: MFA SMS fallback validation -->
+<div class="bg-surface-container-lowest border border-outline-variant hover:border-outline p-3 rounded-lg shadow-sm hover:shadow transition-all cursor-pointer group" data-key="PHX-264" data-type="Story" data-priority="High" data-points="5" data-assignee="Aria Stark" data-title="Validate Twilio Verify rate limiting and timeout callbacks" data-tags="Auth,Staging">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-secondary text-[16px]" title="Story">bookmark</span>
+<span class="text-label-sm font-label-sm text-primary font-semibold">PHX-264</span>
+</div>
+<span class="material-symbols-outlined text-error text-[16px]" title="High Priority">keyboard_arrow_up</span>
+</div>
+<h3 class="text-body-md font-body-md text-on-surface font-medium leading-snug line-clamp-2 mb-2 group-hover:text-primary transition-colors">
+                Validate Twilio Verify rate limiting and timeout callbacks
+              </h3>
+<div class="flex items-center gap-1.5 mb-2.5 flex-wrap">
+<span class="px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-surface-container text-on-surface-variant">Auth</span>
+<span class="px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-surface-container text-on-surface-variant">Staging</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/40">
+<span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed font-semibold">5 pts</span>
+<img class="w-5 h-5 rounded-full border border-outline-variant" data-alt="Portrait of a QA automation specialist in a modern bright workspace with soft depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2mboHl86gIbhCsUxGWQ2X4BWFf9DysZmQH5OAEaL9P2tEfZzhkWDW8CSYWgpPgzcpL0UB5XCJ15u4fUzYKWoVhX_jfj6CxBe2DN2coA3elfhSjEzPOXRlewXYdQI7rpWnBH6lvXoYWe8e039Kn8IBoV8zNGqBC-hEqSmshVRfhenNRa07y_2lF0pGn8i-nKmyvVKhLW74D1HbA1M1p2ef_CqiQX1nv56Qw5L7lj4f" title="Aria Stark"/>
+</div>
+</div>
+<!-- Card 4.2: End-to-end Cypress regression tests -->
+<div class="bg-surface-container-lowest border border-outline-variant hover:border-outline p-3 rounded-lg shadow-sm hover:shadow transition-all cursor-pointer group" data-key="PHX-280" data-type="Task" data-priority="Medium" data-points="3" data-assignee="Aria Stark" data-title="Stabilize flaky Cypress suites on project settings specs" data-tags="Testing">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-primary text-[16px]" title="Task">check_box</span>
+<span class="text-label-sm font-label-sm text-primary font-semibold">PHX-280</span>
+</div>
+<span class="material-symbols-outlined text-tertiary text-[16px]" title="Medium Priority">drag_handle</span>
+</div>
+<h3 class="text-body-md font-body-md text-on-surface font-medium leading-snug line-clamp-2 mb-2 group-hover:text-primary transition-colors">
+                Stabilize flaky Cypress suites on project settings specs
+              </h3>
+<div class="flex items-center gap-1.5 mb-2.5 flex-wrap">
+<span class="px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-surface-container text-on-surface-variant">Testing</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/40">
+<span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed font-semibold">3 pts</span>
+<img class="w-5 h-5 rounded-full border border-outline-variant" data-alt="Portrait of a QA automation specialist in a modern bright workspace with soft depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5ZAWc6sa7fu_JgyR-x9ZO8UCbZ8Oi7_8oQtmfSOS1M2FNbQTB1dkdYZvRJRAuIKv9OD16nOj_DUEurbRETf6IDePdMAFTy8afn20Au_w9tY1eyROqshvyCkRFzzvh2TJpkBa6bQel6zsiyINjZv1RurNEfrKXJ4kxCUKjyXEToT6s0IBnGoXcnYOldhabRKdZ7KAF5J0IY51Yeod9y7_svQ1uTWY2nkkT95CqnNMH" title="Aria Stark"/>
+</div>
+</div>
+</div>
+</div>
+<!-- ============================================== -->
+<!-- COLUMN 5: DONE (Count: 5)                     -->
+<!-- ============================================== -->
+<div class="w-72 flex-shrink-0 flex flex-col max-h-full bg-surface-container-low/60 rounded-xl border border-outline-variant column" data-status="DONE">
+<!-- Column Header -->
+<div class="p-2.5 flex items-center justify-between border-b border-outline-variant/70">
+<div class="flex items-center space-x-2">
+<span class="text-body-sm font-body-sm font-bold text-on-surface uppercase tracking-wider">DONE</span>
+<span class="px-2 py-0.5 rounded-full text-badge-text font-badge-text bg-secondary-fixed text-on-secondary-fixed font-semibold col-count">5</span>
+</div>
+<div class="flex items-center space-x-1">
+<button class="p-1 rounded hover:bg-surface-container text-outline hover:text-on-surface" title="Quick Add">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+<button class="p-1 rounded hover:bg-surface-container text-outline hover:text-on-surface" title="Column Options">
+<span class="material-symbols-outlined text-[16px]">more_horiz</span>
+</button>
+</div>
+</div>
+<div class="p-2 overflow-y-auto space-y-2.5 flex-1 opacity-95 cards-container">
+<!-- Card 5.1: Redis cluster shard rebalancing -->
+<div class="bg-surface-container-lowest border border-outline-variant p-3 rounded-lg shadow-sm cursor-pointer group" data-key="PHX-251" data-type="Task" data-priority="Medium" data-points="5" data-assignee="Marcus Chen" data-title="Rebalance AWS ElastiCache cluster slot assignments" data-tags="Infra">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-primary text-[16px]" title="Task">check_box</span>
+<span class="text-label-sm font-label-sm text-outline font-semibold line-through">PHX-251</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[16px]">done</span>
+</div>
+<h3 class="text-body-md font-body-md text-on-surface-variant font-medium leading-snug line-clamp-2 mb-2 line-through">
+                Rebalance AWS ElastiCache cluster slot assignments
+              </h3>
+<div class="flex items-center gap-1.5 mb-2.5 flex-wrap">
+<span class="px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-surface-container text-outline">Infra</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/40">
+<span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container text-outline font-semibold">5 pts</span>
+<img class="w-5 h-5 rounded-full border border-outline-variant opacity-80" data-alt="Portrait of an experienced database reliability engineer in tech apparel with calm thoughtful gaze in a softly lit office." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1UqQNro-0Z7ob6f0_-4fhqwtDCmpnCHb_B48vzSCr8pepbv2WeMhK453f0MMNom_yO9TM4C2lg4PkgjKXupZ8q4dhJ4UpM9z7SE2An0w_FnagBn-ZqLVzfEcEuyssWwJBVD6ObtWp-03a6T8e-SdIIwosgQsYiX8dxLmo8PqDaASDbNOgwBM0kGsjVCSzaX6752FOlN54suHay3HqVDj78Gxkr_3JREHhzZsdsE9Q" title="Marcus Chen"/>
+</div>
+</div>
+<!-- Card 5.2: Tailwind tokens migration -->
+<div class="bg-surface-container-lowest border border-outline-variant p-3 rounded-lg shadow-sm cursor-pointer group" data-key="PHX-244" data-type="Story" data-priority="High" data-points="8" data-assignee="Aria Stark" data-title="Sync enterprise typography scale and color primitives" data-tags="Design System">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-secondary text-[16px]" title="Story">bookmark</span>
+<span class="text-label-sm font-label-sm text-outline font-semibold line-through">PHX-244</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[16px]">done</span>
+</div>
+<h3 class="text-body-md font-body-md text-on-surface-variant font-medium leading-snug line-clamp-2 mb-2 line-through">
+                Sync enterprise typography scale and color primitives
+              </h3>
+<div class="flex items-center gap-1.5 mb-2.5 flex-wrap">
+<span class="px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-surface-container text-outline">Design System</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/40">
+<span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container text-outline font-semibold">8 pts</span>
+<img class="w-5 h-5 rounded-full border border-outline-variant opacity-80" data-alt="Headshot of a senior digital product designer in a clean minimal workspace with warm ambient overhead lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwCoGDMg5vehfcjk0VAdqGd0s65i3rAVEh3RzbPPiA9luBIOY9dYh5lTioTpU4p1O0KWpOv603Ko6ljLC4hI9278-uxNCGUf4DzH8XEDSYMVMOGlDwBbTq2x4oDMzQItQakuMHx6s8v2UvIQr7z8yLPngwd2dgcqk-zSyu_vJQtZFFn6pDX8fYMh-s7ARERKlXIZfz_73oaNPb-gnar86cyJU9qkSBiJ8D17Tkrhya" title="Aria Stark"/>
+</div>
+</div>
+<!-- Card 5.3: Security vulnerability patch in PyJWT -->
+<div class="bg-surface-container-lowest border border-outline-variant p-3 rounded-lg shadow-sm cursor-pointer group" data-key="PHX-230" data-type="Bug" data-priority="Low" data-points="2" data-assignee="Elena Vance" data-title="Bump PyJWT version to 2.8.0 to mitigate algorithm confusion" data-tags="Security">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-error text-[16px]" title="Bug">radio_button_checked</span>
+<span class="text-label-sm font-label-sm text-outline font-semibold line-through">PHX-230</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[16px]">done</span>
+</div>
+<h3 class="text-body-md font-body-md text-on-surface-variant font-medium leading-snug line-clamp-2 mb-2 line-through">
+                Bump PyJWT version to 2.8.0 to mitigate algorithm confusion
+              </h3>
+<div class="flex items-center gap-1.5 mb-2.5 flex-wrap">
+<span class="px-1.5 py-0.5 rounded text-label-sm font-label-sm bg-surface-container text-outline">Security</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/40">
+<span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container text-outline font-semibold">2 pts</span>
+<img class="w-5 h-5 rounded-full border border-outline-variant opacity-80" data-alt="Corporate headshot of an agile engineering lead with neutral expression and crisp professional lighting against a clean high-tech office background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOqDQ63IN6jKCmapkE0DOfn0dOjXarY8RhDIhb29KbrS5D0HgqY7SeFhswPCioTp-ey0qLzL5_iAgERx9lBpmu2OJD3evFzQZ4sZVtCoH2TQXSoGH8Gh10cZkZ-KN7Cja6uv-GHK9PfoetS796InrV494fq0L2Bh00ItYBGv1XXMsI_1MDHt3LOin0mRQpQ_mCkcSbQfs5bXMGx0Wx3ODycjl9RIawz_CIapWwbfp6" title="Elena Vance"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ============================================== -->
+<!-- 5. SLIDE-OUT QUICK ISSUE PREVIEW PANEL / DRAWER (PHX-304) -->
+<!-- ============================================== -->
+<aside id="issue-drawer" class="w-[440px] flex-shrink-0 bg-surface-container-lowest border-l border-outline-variant h-full flex flex-col z-20 shadow-xl overflow-hidden transition-all duration-200">
+<!-- Drawer Header with breadcrumbs & controls -->
+<div class="p-4 border-b border-outline-variant flex items-center justify-between bg-surface-container-low/40">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">bookmark</span>
+<span id="drawer-issue-key" class="text-label-md font-label-md text-primary font-bold">PHX-304</span>
+<span class="text-outline">/</span>
+<span class="text-body-sm font-body-sm text-outline truncate max-w-[150px]">Authentication Engine</span>
+</div>
+<div class="flex items-center space-x-1">
+<button class="p-1 rounded hover:bg-surface-container text-outline hover:text-on-surface" title="Share Issue">
+<span class="material-symbols-outlined text-[18px]">share</span>
+</button>
+<button class="p-1 rounded hover:bg-surface-container text-outline hover:text-on-surface" title="More Actions">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+<button id="close-drawer-btn" class="p-1 rounded hover:bg-surface-container text-outline hover:text-on-surface" title="Close Panel">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- Drawer Content Body -->
+<div class="flex-1 overflow-y-auto p-4 space-y-4">
+<!-- Title & Status Selector -->
+<div>
+<h2 id="drawer-issue-title" class="text-headline-lg font-headline-lg text-on-surface font-semibold leading-tight mb-3">
+              Implement OAuth2 refresh token rotation in Django auth backend
+            </h2>
+<div class="flex items-center space-x-3">
+<!-- Jira-Style Status Dropdown Selector -->
+<div class="relative inline-block">
+<button id="drawer-status-btn" class="bg-secondary-container hover:bg-secondary-fixed text-on-secondary-container px-3 py-1.5 rounded-lg text-body-sm font-body-sm font-bold flex items-center space-x-1.5 transition-colors">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span id="drawer-status-text">IN PROGRESS</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+</div>
+<!-- Quick action icon buttons -->
+<button class="p-1.5 rounded-lg border border-outline-variant hover:bg-surface-container-low text-on-surface-variant flex items-center text-body-sm font-body-sm" title="Pin / Watch">
+<span class="material-symbols-outlined text-[16px] mr-1">visibility</span>
+<span class="text-xs">4</span>
+</button>
+<button class="p-1.5 rounded-lg border border-outline-variant hover:bg-surface-container-low text-on-surface-variant flex items-center text-body-sm font-body-sm" title="Upvote">
+<span class="material-symbols-outlined text-[16px] mr-1">thumb_up</span>
+<span class="text-xs">7</span>
+</button>
+</div>
+</div>
+<!-- Issue Meta Grid (Assignee, Reporter, Priority, Story Points, etc.) -->
+<div class="bg-surface-container-low/50 rounded-xl p-3.5 border border-outline-variant/60 space-y-2.5">
+<!-- Row: Assignee -->
+<div class="grid grid-cols-3 items-center text-body-sm font-body-sm">
+<span class="text-outline text-xs">Assignee</span>
+<div class="col-span-2 flex items-center space-x-2">
+<img class="w-5 h-5 rounded-full border border-outline-variant" data-alt="Portrait of an experienced database reliability engineer in tech apparel with calm thoughtful gaze in a softly lit office." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqy3iEVAU3RaK5yLYVCXaGaDjArKMVFKpFPg5fKqv_EOEmq1dv7Byf1Nv71kik0-Fa5pMl8Qz7aEK4YHq3JDsT4djo_KvwLXo7NExzRqF0dK33LS-gZ8xSSC2-g8pSZYuX4buVfLKIIrOkL6JcA-B086tGKoi8g0peWzeHUGjBOKlGTmXW9gDvipr2zx-cDYEVXjSdmRnRoe8v4vaTjMa7gxEhWO-BTlCq7hD5PGTn"/>
+<span id="drawer-assignee-text" class="font-medium text-on-surface text-xs">Marcus Chen</span>
+</div>
+</div>
+<!-- Row: Reporter -->
+<div class="grid grid-cols-3 items-center text-body-sm font-body-sm">
+<span class="text-outline text-xs">Reporter</span>
+<div class="col-span-2 flex items-center space-x-2">
+<img class="w-5 h-5 rounded-full border border-outline-variant" data-alt="Studio portrait of a systems software engineer with short hair and modern glasses looking directly at the camera with sharp crisp clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz8KxvXt8mcLNs-XAgXxoKUjxwNLXm56OgDLhRFfMcxm5dgyNCDzYmDo2o69JLdqPLvSP5DE5UpoJQviTOiBVcvilIHNExUOzzi5DrB0XK8XXbP-XFS_KLY8aev8xKv---9MXBprGFhGay9iiFXuBYUU52aMusS3F4oht-1mM2Cg0-GTlyA-AqeojhVY3klsPhG0HT523u8LC17lM5ZoxRuULppzGZ6MwhebCZejWy"/>
+<span class="font-medium text-on-surface text-xs">Elena Vance</span>
+</div>
+</div>
+<!-- Row: Priority -->
+<div class="grid grid-cols-3 items-center text-body-sm font-body-sm">
+<span class="text-outline text-xs">Priority</span>
+<div class="col-span-2 flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-error text-[16px]">keyboard_double_arrow_up</span>
+<span id="drawer-priority-text" class="font-semibold text-error text-xs">Highest</span>
+</div>
+</div>
+<!-- Row: Story Points -->
+<div class="grid grid-cols-3 items-center text-body-sm font-body-sm">
+<span class="text-outline text-xs">Story Points</span>
+<div class="col-span-2">
+<span id="drawer-points-badge" class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed font-bold">8</span>
+</div>
+</div>
+<!-- Row: Fix Version -->
+<div class="grid grid-cols-3 items-center text-body-sm font-body-sm">
+<span class="text-outline text-xs">Fix Version</span>
+<div class="col-span-2 flex items-center space-x-1">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-label-sm font-label-sm font-medium">v2.4.0</span>
+</div>
+</div>
+<!-- Row: Epic -->
+<div class="grid grid-cols-3 items-center text-body-sm font-body-sm">
+<span class="text-outline text-xs">Epic</span>
+<div class="col-span-2 flex items-center space-x-1">
+<span class="px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed text-label-sm font-label-sm font-bold">Zero Trust Auth</span>
+</div>
+</div>
+</div>
+<!-- Description Section with Markdown Feel -->
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<h4 class="text-body-sm font-body-sm font-bold text-on-surface uppercase tracking-wider text-xs">Description</h4>
+<button class="text-primary hover:underline text-xs">Edit</button>
+</div>
+<div class="text-body-md font-body-md text-on-surface-variant bg-surface-container-lowest border border-outline-variant/70 p-3 rounded-lg text-xs leading-relaxed space-y-2">
+<p>
+                To prevent replay attacks and align with RFC 6749 security best practices, the authentication service must invalidate previous refresh tokens as soon as a new token pair is negotiated.
+              </p>
+<div class="font-label-sm text-[11px] bg-surface-container-low p-2 rounded border border-outline-variant/50 text-on-surface">
+<code>TokenFamily.objects.filter(token=old_token).update(revoked=True)</code>
+</div>
+<ul class="list-disc pl-4 space-y-1">
+<li>Store SHA-256 digests in Redis with 7-day TTL</li>
+<li>Trigger security alert if revoked token is re-submitted</li>
+</ul>
+</div>
+</div>
+<!-- Subtasks Checklist Section -->
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<h4 class="text-body-sm font-body-sm font-bold text-on-surface uppercase tracking-wider text-xs">Subtasks (3/4)</h4>
+<button class="text-primary hover:underline text-xs flex items-center">
+<span class="material-symbols-outlined text-[14px] mr-0.5">add</span> Add
+              </button>
+</div>
+<div class="space-y-1.5 text-xs">
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-primary text-[16px]">check_box</span>
+<span class="line-through text-outline">Database migration for TokenFamily model</span>
+</div>
+<span class="text-label-sm font-label-sm text-outline">DONE</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-primary text-[16px]">check_box</span>
+<span class="line-through text-outline">Redis blacklist synchronization hook</span>
+</div>
+<span class="text-label-sm font-label-sm text-outline">DONE</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-primary text-[16px]">check_box</span>
+<span class="line-through text-outline">Unit tests covering concurrent token requests</span>
+</div>
+<span class="text-label-sm font-label-sm text-outline">DONE</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-lowest border border-outline-variant">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-outline text-[16px]">check_box_outline_blank</span>
+<span class="text-on-surface font-medium">Update swagger &amp; Redoc API documentation</span>
+</div>
+<span class="text-label-sm font-label-sm text-primary font-bold">TODO</span>
+</div>
+</div>
+</div>
+<!-- Tabbed Activity / Comments / Work Log -->
+<div class="pt-2 border-t border-outline-variant">
+<div class="flex items-center space-x-4 border-b border-outline-variant pb-2">
+<button class="text-primary border-b-2 border-primary pb-1 font-semibold text-xs">Activity</button>
+<button class="text-on-surface-variant hover:text-on-surface pb-1 text-xs">Comments (3)</button>
+<button class="text-on-surface-variant hover:text-on-surface pb-1 text-xs">Work Log</button>
+</div>
+<!-- Activity List Feed -->
+<div class="py-3 space-y-3">
+<div class="flex items-start space-x-2 text-xs">
+<img class="w-6 h-6 rounded-full border border-outline-variant mt-0.5" data-alt="Portrait of an experienced database reliability engineer in tech apparel with calm thoughtful gaze in a softly lit office." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJLypVp2KLl4CK1jHBhx_cDKf-mMO3dtl-wrEJvydFzfqduiSt5UbJVCuEkZ91I8-d82xdzM3ykCw2b7kdSz9R6NjsAuNLDeHkQrB160b_9HXs02FB5_SCI2hNW4tTs_CcxzFBJVMVCdD1e05ZMXo5MFSyCxpzVTFA4AjrzJDMRnsdhHY7NTqvu2ZOmdOxSkSxNTFJ-Mbl1_Xaf53e7RrORK_UDzlooMynDc4QRZJg"/>
+<div class="flex-1">
+<div class="flex items-center space-x-1.5">
+<span class="font-semibold text-on-surface">Marcus Chen</span>
+<span class="text-outline text-[10px]">2 hours ago</span>
+</div>
+<p class="text-on-surface-variant mt-0.5">
+                    Completed PR review fixes. Added lock on Redis cluster key to prevent race conditions during parallel requests.
+                  </p>
+</div>
+</div>
+<!-- Quick Comment Input Box -->
+<div class="mt-3 flex items-start space-x-2">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center text-on-primary text-[10px] font-bold">
+                  U
+                </div>
+<div class="flex-1">
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-3 py-1.5 text-xs text-on-surface placeholder-outline focus:outline-none focus:border-primary" placeholder="Add a comment... (Type M to markdown)" type="text"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+
+<!-- Lightweight Vanilla JS for Micro-Interactions, Filters, & Drawer Controls -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Fallback for avatar images that fail to load
+      document.querySelectorAll('img').forEach(img => {
+        img.addEventListener('error', function() {
+          const alt = this.getAttribute('title') || this.getAttribute('data-alt') || 'User';
+          const initials = alt.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase() || 'U';
+          const placeholder = document.createElement('div');
+          placeholder.className = this.className + ' flex items-center justify-center bg-primary-container text-on-primary-container font-semibold text-[10px] uppercase select-none';
+          placeholder.innerText = initials;
+          placeholder.title = alt;
+          this.parentNode.replaceChild(placeholder, this);
+        });
+      });
+
+      // 2. Card click selection & Drawer Synchronization
+      const cards = document.querySelectorAll('.group');
+      const drawer = document.getElementById('issue-drawer');
+      const drawerKey = document.getElementById('drawer-issue-key');
+      const drawerTitle = document.getElementById('drawer-issue-title');
+      const drawerAssignee = document.getElementById('drawer-assignee-text');
+      const drawerPriority = document.getElementById('drawer-priority-text');
+      const drawerPoints = document.getElementById('drawer-points-badge');
+
+      cards.forEach(card => {
+        card.addEventListener('click', () => {
+          // Visual highlight
+          cards.forEach(c => {
+            c.classList.remove('ring-2', 'ring-primary');
+            c.classList.remove('bg-tertiary-fixed/30');
+            c.classList.remove('border-2');
+            c.classList.remove('border-primary');
+          });
+          card.classList.add('ring-2', 'ring-primary', 'bg-tertiary-fixed/20');
+
+          // Open drawer if closed
+          if (drawer.classList.contains('hidden')) {
+            drawer.classList.remove('hidden');
+          }
+
+          // Update drawer info if card has dataset
+          const key = card.dataset.key;
+          const title = card.dataset.title;
+          const assignee = card.dataset.assignee;
+          const priority = card.dataset.priority;
+          const points = card.dataset.points;
+
+          if (key && drawerKey) drawerKey.textContent = key;
+          if (title && drawerTitle) drawerTitle.textContent = title;
+          if (assignee && drawerAssignee) drawerAssignee.textContent = assignee;
+          if (priority && drawerPriority) drawerPriority.textContent = priority;
+          if (points && drawerPoints) drawerPoints.textContent = points;
+        });
+      });
+
+      // 3. Close & Toggle Drawer
+      const closeBtn = document.getElementById('close-drawer-btn');
+      if (closeBtn && drawer) {
+        closeBtn.addEventListener('click', () => {
+          drawer.classList.add('hidden');
+        });
+      }
+
+      // 4. Keyboard shortcut '/' to focus search
+      const quickSearch = document.getElementById('quick-search');
+      window.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          quickSearch && quickSearch.focus();
+        }
+      });
+
+      // 5. Quick filter chips active toggle & live filter
+      const filterChips = document.querySelectorAll('.filter-chip');
+      const clearFiltersBtn = document.getElementById('clear-filters-btn');
+      const filterInput = document.getElementById('filter-search');
+
+      function filterCards() {
+        const query = (filterInput?.value || '').toLowerCase().trim();
+        const activeChip = document.querySelector('.filter-chip.active-chip');
+        const chipType = activeChip?.dataset?.filter;
+
+        cards.forEach(card => {
+          const text = (card.innerText || '').toLowerCase();
+          const tags = (card.dataset.tags || '').toLowerCase();
+          const type = (card.dataset.type || '').toLowerCase();
+          const assignee = (card.dataset.assignee || '').toLowerCase();
+
+          let matchesQuery = !query || text.includes(query) || tags.includes(query);
+          let matchesChip = true;
+
+          if (chipType === 'bugs') {
+            matchesChip = type === 'bug' || text.includes('bug');
+          } else if (chipType === 'backend') {
+            matchesChip = tags.includes('backend');
+          } else if (chipType === 'frontend') {
+            matchesChip = tags.includes('ui/ux') || tags.includes('frontend') || tags.includes('design system');
+          } else if (chipType === 'my-issues') {
+            matchesChip = assignee.includes('marcus chen');
+          }
+
+          card.style.display = matchesQuery && matchesChip ? '' : 'none';
+        });
+      }
+
+      filterChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          const isActive = chip.classList.contains('active-chip');
+          filterChips.forEach(c => {
+            c.classList.remove('active-chip', 'bg-surface-container-high', 'text-primary', 'border-primary/40');
+            c.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+          });
+
+          if (!isActive) {
+            chip.classList.add('active-chip', 'bg-surface-container-high', 'text-primary', 'border-primary/40');
+            chip.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+          }
+          filterCards();
+        });
+      });
+
+      if (filterInput) {
+        filterInput.addEventListener('input', filterCards);
+      }
+
+      if (clearFiltersBtn) {
+        clearFiltersBtn.addEventListener('click', () => {
+          filterChips.forEach(c => {
+            c.classList.remove('active-chip', 'bg-surface-container-high', 'text-primary', 'border-primary/40');
+            c.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+          });
+          if (filterInput) filterInput.value = '';
+          filterCards();
+        });
+      }
+    });
+  </script>
+</body></html>
+

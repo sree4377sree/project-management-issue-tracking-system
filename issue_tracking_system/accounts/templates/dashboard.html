@@ -1,0 +1,884 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      AeroTrack — Enterprise Project Management &amp; Issue Tracking System
+    </title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'style/dashboard.css' %}" />
+  </head>
+  <body>
+    <!-- ============ HEADER ============ -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <div style="display: flex; align-items: center">
+          <a class="logo" href="#overview">
+            <span class="logo-icon"
+              ><span class="material-symbols-outlined"
+                >rocket_launch</span
+              ></span
+            >
+            <span class="logo-text">Aero<b>Track</b></span>
+          </a>
+          <span class="version"
+            ><span class="dot pulse"></span>v5.0 Enterprise</span
+          >
+        </div>
+        <nav class="nav-pill">
+          <a class="active" href="#overview">Home</a>
+          <a href="#features">Features</a>
+          <a href="#roles">Role Workspaces</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#documentation">API Docs</a>
+          <a class="demo-link" href="#demo"
+            ><span class="material-symbols-outlined" style="font-size: 14px"
+              >play_arrow</span
+            >Live Demo</a
+          >
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn-outline" href="index.html">Sign In</a>
+          <a class="btn btn-primary" href="index.html"
+            >Get Started
+            <span class="material-symbols-outlined" style="font-size: 15px"
+              >arrow_forward</span
+            ></a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============ HERO ============ -->
+      <section class="hero" id="overview">
+        <div class="hero-glow"></div>
+        <div class="container hero-grid">
+          <div>
+            <div class="stack-pill">
+              <span class="dot ping"></span>
+              <span>Django 5.0 • MySQL 8.0 • DRF • Bootstrap</span>
+              <em>MVT+REST</em>
+            </div>
+            <h1>
+              Engineering Velocity Meets
+              <span class="gradient-text">Relational Rigor</span>
+            </h1>
+            <p class="hero-sub">
+              A production-ready Issue Tracking &amp; Sprint Management system
+              engineered with strict relational integrity, 5-tier role-based
+              security clearance, and a dual-gate QA verification pipeline.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary btn-lg" href="#demo"
+                ><span class="material-symbols-outlined">play_circle</span
+                >Explore Interactive Demo</a
+              >
+              <a class="btn btn-outline btn-lg" href="#architecture"
+                ><span class="material-symbols-outlined">account_tree</span>View
+                Architecture Spec</a
+              >
+            </div>
+            <div class="trust">
+              <span
+                ><span class="material-symbols-outlined">verified_user</span
+                >Role-Guarded Endpoints</span
+              >
+              <span
+                ><span class="material-symbols-outlined">bolt</span>&lt; 5ms SQL
+                Query Times</span
+              >
+              <span
+                ><span class="material-symbols-outlined">lock_reset</span
+                >Dual-Gate Signoff Gatekeeper</span
+              >
+            </div>
+          </div>
+
+          <!-- Kanban preview -->
+          <div class="preview">
+            <div class="preview-bar">
+              <div class="win-dots">
+                <i></i><i></i><i></i
+                ><span class="win-title mono">sprint_24_live.kanban</span>
+              </div>
+              <div style="display: flex; gap: 0.5rem">
+                <span class="tag"
+                  ><span class="dot ping"></span>ACTIVE SPRINT</span
+                >
+                <span class="tag sq mono">4.2ms MySQL</span>
+              </div>
+            </div>
+            <div class="preview-body">
+              <div class="velocity">
+                <div class="velocity-top">
+                  <b>Sprint 24 Velocity (84 SP Committed)</b
+                  ><b class="mono">92% Complete</b>
+                </div>
+                <div class="bar">
+                  <span style="width: 78%; background: var(--primary)"></span
+                  ><span style="width: 14%; background: var(--tertiary)"></span
+                  ><span
+                    style="width: 8%; background: var(--outline-variant)"
+                  ></span>
+                </div>
+                <div class="legend mono">
+                  <span><i class="dot"></i>68 SP Done</span>
+                  <span
+                    ><i class="dot" style="background: var(--tertiary)"></i>12
+                    SP QA Verified</span
+                  >
+                  <span
+                    ><i
+                      class="dot"
+                      style="background: var(--outline-variant)"
+                    ></i
+                    >4 SP In Dev</span
+                  >
+                </div>
+              </div>
+              <div class="mini-grid">
+                <div class="mini-card">
+                  <div class="mini-top">
+                    <span class="issue-id mono">AERO-104</span
+                    ><span class="prio" style="background: var(--error)"></span>
+                  </div>
+                  <p>Dual-gate verify JWT refresh revocation token</p>
+                  <div class="mini-foot">
+                    <span>Tester Gate #2</span
+                    ><b style="color: var(--primary)">PASSED</b>
+                  </div>
+                </div>
+                <div class="mini-card">
+                  <div class="mini-top">
+                    <span class="issue-id mono">AERO-108</span
+                    ><span
+                      class="prio"
+                      style="background: var(--tertiary)"
+                    ></span>
+                  </div>
+                  <p>MySQL InnoDB deadlock audit table retry policy</p>
+                  <div class="mini-foot">
+                    <span>Dev Work Desk</span
+                    ><b style="color: var(--tertiary)">5 SP</b>
+                  </div>
+                </div>
+              </div>
+              <div class="qa-strip">
+                <div class="qa-left">
+                  <span class="qa-icon"
+                    ><span
+                      class="material-symbols-outlined"
+                      style="font-size: 18px"
+                      >fact_check</span
+                    ></span
+                  >
+                  <div>
+                    <b>Dual-Gate QA Verification</b
+                    ><small>Gate 1: Dev Fix • Gate 2: QA Signoff</small>
+                  </div>
+                </div>
+                <span class="tag"
+                  ><span class="dot pulse"></span>Active Signoff</span
+                >
+              </div>
+              <div class="session">
+                <span class="who"
+                  ><span class="avatar-sm mono">PM</span>Logged as:
+                  <b>Sprint Lead</b></span
+                >
+                <span
+                  class="mono"
+                  style="font-size: 0.62rem; color: var(--outline)"
+                  >Tier 2 Clearance • Session Active</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ STATS ============ -->
+      <section class="stats-section">
+        <div class="container">
+          <div class="stat-grid">
+            <div class="stat">
+              <h3>5 Roles</h3>
+              <h4>Granular RBAC</h4>
+              <p>Admin, PM, Developer, QA Tester, &amp; Client stakeholders.</p>
+            </div>
+            <div class="stat">
+              <h3>&lt; 5ms</h3>
+              <h4>Query Latency</h4>
+              <p>Optimized MySQL InnoDB indices with connection pooling.</p>
+            </div>
+            <div class="stat">
+              <h3>100%</h3>
+              <h4>Relational Auditing</h4>
+              <p>Immutable change logs for every ticket and sprint mutation.</p>
+            </div>
+            <div class="stat">
+              <h3>Dual-Gate</h3>
+              <h4>QA Verification</h4>
+              <p>Mandatory developer resolution + independent QA sign-off.</p>
+            </div>
+          </div>
+          <div class="tech-row">
+            <span class="label">Built With Enterprise Foundations:</span>
+            <span class="tech"
+              ><i style="background: var(--primary)"></i>Django 5.0</span
+            >
+            <span class="tech"
+              ><i style="background: var(--tertiary)"></i>MySQL 8.0</span
+            >
+            <span class="tech"
+              ><i style="background: var(--primary-container)"></i>Django REST
+              Framework</span
+            >
+            <span class="tech"
+              ><i style="background: #006398"></i>Bootstrap 5</span
+            >
+            <span class="tech"
+              ><i style="background: var(--secondary)"></i>Vanilla JS
+              (ES6)</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FEATURES ============ -->
+      <section class="features" id="features">
+        <div class="container">
+          <div class="section-head">
+            <span class="pill">System Capabilities</span>
+            <h2>The 6 Architectural Core Modules</h2>
+            <p>
+              Structured around high-assurance software engineering paradigms,
+              combining relational database precision with modern agile
+              collaboration.
+            </p>
+          </div>
+          <div class="card-grid">
+            <div class="feature">
+              <div>
+                <div class="f-icon">
+                  <span class="material-symbols-outlined"
+                    >admin_panel_settings</span
+                  >
+                </div>
+                <h3>Role-Based Access Control (RBAC)</h3>
+                <p>
+                  Five distinct clearance tiers. Custom Django middleware and
+                  DRF permission classes enforce strict role isolation on every
+                  API request.
+                </p>
+              </div>
+              <div class="f-foot">
+                <span>5 Tiers Clearance</span
+                ><span class="mono">Scoped Permissions</span>
+              </div>
+            </div>
+            <div class="feature">
+              <div>
+                <div class="f-icon">
+                  <span class="material-symbols-outlined">view_kanban</span>
+                </div>
+                <h3>Agile Sprints &amp; Kanban Pipelines</h3>
+                <p>
+                  Dynamic backlog grooming, story point estimation,
+                  drag-and-drop Kanban swimlanes, and sprint lifecycle
+                  transitions governed by atomic state machine validation.
+                </p>
+              </div>
+              <div class="f-foot">
+                <span>Story Points</span
+                ><span class="mono">Drag &amp; Drop DOM</span>
+              </div>
+            </div>
+            <div class="feature">
+              <div>
+                <div class="f-icon">
+                  <span class="material-symbols-outlined">checklist_rtl</span>
+                </div>
+                <h3>Dual-Gate QA &amp; Bug Lifecycles</h3>
+                <p>
+                  Structured defect lifecycles requiring environment logs, repro
+                  steps, and git commit linkage. Issues cannot close without
+                  independent QA pass confirmation.
+                </p>
+              </div>
+              <div class="f-foot">
+                <span>Dual-Gate Signoff</span
+                ><span class="mono">Crash Stacks</span>
+              </div>
+            </div>
+            <div class="feature">
+              <div>
+                <div class="f-icon">
+                  <span class="material-symbols-outlined">query_stats</span>
+                </div>
+                <h3>Executive Analytics &amp; Burndown</h3>
+                <p>
+                  Real-time sprint velocity charts, committed vs. delivered
+                  story point burndown, blocker severity heatmaps, and workload
+                  balance calculated via DB aggregates.
+                </p>
+              </div>
+              <div class="f-foot">
+                <span>Burndown Chart</span
+                ><span class="mono">Velocity Tracker</span>
+              </div>
+            </div>
+            <div class="feature">
+              <div>
+                <div class="f-icon">
+                  <span class="material-symbols-outlined">rate_review</span>
+                </div>
+                <h3>Client Stakeholder Feedback Hub</h3>
+                <p>
+                  Executive milestone transparency without internal dev chatter.
+                  Clients review release notes, verify deliverables, and provide
+                  formal acceptance sign-off.
+                </p>
+              </div>
+              <div class="f-foot">
+                <span>Milestone Signoff</span
+                ><span class="mono">Executive Portal</span>
+              </div>
+            </div>
+            <div class="feature">
+              <div>
+                <div class="f-icon">
+                  <span class="material-symbols-outlined">history_edu</span>
+                </div>
+                <h3>Relational Core &amp; Audit Trails</h3>
+                <p>
+                  Complete transactional audit ledger for compliance. Every
+                  status change, assignment swap, and severity escalation
+                  records timestamp, author, and delta state.
+                </p>
+              </div>
+              <div class="f-foot">
+                <span>Immutable Logs</span
+                ><span class="mono">MySQL 8.0 InnoDB</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ROLE EXPLORER ============ -->
+      <section class="roles" id="roles">
+        <div class="container">
+          <div class="section-head">
+            <span class="pill">Role Matrix Explorer</span>
+            <h2>Tailored Workspaces for Every Stakeholder</h2>
+            <p>
+              Explore the tailored UI, security boundary, and permissions
+              granted to each of the 5 clearance tiers.
+            </p>
+          </div>
+          <div class="role-tabs">
+            <button
+              class="role-btn active"
+              data-role="admin"
+              onclick="switchRole('admin')"
+            >
+              1. System Administrator
+            </button>
+            <button class="role-btn" data-role="pm" onclick="switchRole('pm')">
+              2. Project Manager
+            </button>
+            <button
+              class="role-btn"
+              data-role="dev"
+              onclick="switchRole('dev')"
+            >
+              3. Software Developer
+            </button>
+            <button
+              class="role-btn"
+              data-role="tester"
+              onclick="switchRole('tester')"
+            >
+              4. QA &amp; Tester
+            </button>
+            <button
+              class="role-btn"
+              data-role="client"
+              onclick="switchRole('client')"
+            >
+              5. Client Stakeholder
+            </button>
+          </div>
+
+          <div class="role-box">
+            <!-- Admin -->
+            <div class="role-panel show" id="role-panel-admin">
+              <div class="role-info">
+                <div class="tier">
+                  <span class="material-symbols-outlined"
+                    >admin_panel_settings</span
+                  >Tier 1 Clearance (Superadmin)
+                </div>
+                <h3>System Administrator</h3>
+                <p>
+                  Oversees system-level workspace settings, JWT authentication
+                  lifecycle policies, database health checks, tenant isolation,
+                  and immutable audit logs.
+                </p>
+                <div class="checks">
+                  <div>
+                    <span class="material-symbols-outlined">check_circle</span
+                    >Workspace &amp; Team User Provisioning
+                  </div>
+                  <div>
+                    <span class="material-symbols-outlined">check_circle</span
+                    >DRF Token Rotation &amp; Scoped Permissions Policy
+                  </div>
+                  <div>
+                    <span class="material-symbols-outlined">check_circle</span
+                    >MySQL Connection Pools &amp; Schema Migrations
+                  </div>
+                </div>
+              </div>
+              <div class="role-demo">
+                <div class="demo-head">
+                  <b>Admin Global Audit Log</b
+                  ><span class="mono">Live SQL Connection: 3.8ms</span>
+                </div>
+                <div class="log mono">
+                  <div class="hl">
+                    [2026-11-02 10:41:02] AUTH_SUCCESS: User #104 assigned role
+                    'Tester'
+                  </div>
+                  <div>
+                    [2026-11-02 10:41:19] SPRINT_LOCK: PM initialized Sprint_24
+                    (Target: 84 SP)
+                  </div>
+                  <div>
+                    [2026-11-02 10:42:04] DB_MIGRATION: Schema checked (14
+                    tables, 0 conflicts)
+                  </div>
+                  <div class="dim">
+                    [2026-11-02 10:43:10] BACKUP: MySQL transaction log rotated
+                    successfully
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PM -->
+            <div class="role-panel" id="role-panel-pm">
+              <div class="role-info">
+                <div class="tier">
+                  <span class="material-symbols-outlined">assignment_ind</span
+                  >Tier 2 Clearance (Sprint Lead)
+                </div>
+                <h3>Project Manager</h3>
+                <p>
+                  Maintains sprint cadences, prioritizes backlog tickets,
+                  calculates velocity metrics, and allocates story points across
+                  team capacity.
+                </p>
+                <div class="checks">
+                  <div>
+                    <span class="material-symbols-outlined">check_circle</span
+                    >Create &amp; Manage Sprint Cycles and Milestones
+                  </div>
+                  <div>
+                    <span class="material-symbols-outlined">check_circle</span
+                    >Assign Tickets &amp; Track Resource Capacity
+                  </div>
+                  <div>
+                    <span class="material-symbols-outlined">check_circle</span
+                    >Story Point Burndown Forecasts &amp; Audits
+                  </div>
+                </div>
+              </div>
+              <div class="role-demo">
+                <div class="demo-head">
+                  <b>Sprint Planning Matrix</b
+                  ><span class="mono">Sprint 24: Active (92% SP Done)</span>
+                </div>
+                <div class="row-item">
+                  <b>AERO-102: Refactor MySQL connection pool</b
+                  ><span class="badge">5 SP • Dev Assigned</span>
+                </div>
+                <div class="row-item">
+                  <b>AERO-104: Dual-gate verify auth token revocation</b
+                  ><span class="badge">3 SP • QA Queued</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Developer -->
+            <div class="role-panel" id="role-panel-dev">
+              <div class="role-info">
+                <div class="tier">
+                  <span class="material-symbols-outlined">code</span>Tier 3
+                  Clearance (Engineering)
+                </div>
+                <h3>Software Developer</h3>
+                <p>
+                  Pulls assigned sprint tasks, submits code commit references,
+                  attaches unit test notes, and escalates resolved issues to the
+                  QA gate.
+                </p>
+                <div class="checks">
+                  <div>
+                    <span class="material-symbols-outlined">check_circle</span
+                    >Personal My Tasks Kanban View
+                  </div>
+                  <div>
+                    <span class="material-symbols-outlined">check_circle</span
+                    >Git Branch &amp; Commit Hash Linkage
+                  </div>
+                  <div>
+                    <span class="material-symbols-outlined">check_circle</span
+                    >One-Click "Submit for QA Verification"
+                  </div>
+                </div>
+              </div>
+              <div class="role-demo">
+                <div class="demo-head">
+                  <b>Developer Work Desk</b
+                  ><span class="mono">Branch: feature/auth-v2</span>
+                </div>
+                <div class="log mono">
+                  <div style="color: var(--on-surface); font-weight: 600">
+                    git commit -m "fix(auth): close session on refresh
+                    [AERO-104]"
+                  </div>
+                  <div class="dim">
+                    DRF Test Suite: 42 passed, 0 failed (0.44s)
+                  </div>
+                  <div class="hl">Ready for Gate 2: Tester Hand-off</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tester -->
+            <div class="role-panel" id="role-panel-tester">
+              <div class="role-info">
+                <div class="tier">
+                  <span class="material-symbols-outlined">bug_report</span>Tier
+                  4 Clearance (QA Gatekeeper)
+                </div>
+                <h3>QA &amp; Tester</h3>
+                <p>
+                  Logs reproducible defects with attachments, tests fixes
+                  deployed by developers, and serves as the authoritative
+                  gatekeeper for release.
+                </p>
+                <div class="checks">
+                  <div>
+                    <span class="material-symbols-outlined">check_circle</span
+                    >Dual-Gate Verification Sign-Off Authority
+                  </div>
+                  <div>
+                    <span class="material-symbols-outlined">check_circle</span
+                    >Regression Logging &amp; Steps-to-Reproduce
+                  </div>
+                  <div>
+                    <span class="material-symbols-outlined">check_circle</span
+                    >Reject &amp; Reopen Flow with Screenshot Attachments
+                  </div>
+                </div>
+              </div>
+              <div class="role-demo">
+                <div class="demo-head">
+                  <b>QA Verification Checklist</b
+                  ><span class="tag">Gate 2 Active</span>
+                </div>
+                <div class="row-item">
+                  <span>Step 1: Repro on Chrome 124 (macOS)</span
+                  ><span class="ok">PASSED</span>
+                </div>
+                <div class="row-item">
+                  <span>Step 2: Verify DRF status code 200 on refresh</span
+                  ><span class="ok">PASSED</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Client -->
+            <div class="role-panel" id="role-panel-client">
+              <div class="role-info">
+                <div class="tier">
+                  <span class="material-symbols-outlined">visibility</span>Tier
+                  5 Clearance (Read &amp; Signoff)
+                </div>
+                <h3>Client Stakeholder</h3>
+                <p>
+                  Enjoys an executive read-only view of progress, milestone
+                  deliveries, product demos, and formal acceptance signing.
+                </p>
+                <div class="checks">
+                  <div>
+                    <span class="material-symbols-outlined">check_circle</span
+                    >High-Level Milestone Progress Percentage
+                  </div>
+                  <div>
+                    <span class="material-symbols-outlined">check_circle</span
+                    >Formal Deliverable Acceptance Signoff
+                  </div>
+                  <div>
+                    <span class="material-symbols-outlined">check_circle</span
+                    >Filtered UI without Internal Ticket Chatter
+                  </div>
+                </div>
+              </div>
+              <div class="role-demo">
+                <div class="demo-head">
+                  <b>Client Milestone Portal</b
+                  ><span class="mono">Milestone 2.0: Ready</span>
+                </div>
+                <div class="milestone">
+                  <div class="top">
+                    <span>Phase 2 Release Acceptance</span
+                    ><span>100% Ready</span>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="this.textContent = '✓ Deliverable Approved'"
+                  >
+                    Approve Deliverable Sign-Off
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ARCHITECTURE ============ -->
+      <section class="arch" id="architecture">
+        <div class="container">
+          <div class="section-head">
+            <span class="pill">Engineered with Precision</span>
+            <h2>Modern MVT &amp; REST Architecture</h2>
+            <p>
+              A resilient multi-tier design combining Django server-side
+              template rendering with high-speed RESTful JSON endpoints.
+            </p>
+          </div>
+          <div class="arch-grid">
+            <div class="layer">
+              <div>
+                <div class="layer-top">
+                  <span class="mono">LAYER 01</span
+                  ><span class="material-symbols-outlined">web</span>
+                </div>
+                <h4>Presentation Layer</h4>
+                <p>
+                  Responsive Bootstrap 5 templates paired with lightweight
+                  Vanilla JS handlers for real-time drag-and-drop Kanban state
+                  and UI feedback.
+                </p>
+              </div>
+              <div class="foot mono">DOM • Vanilla JS • CSS Grid</div>
+            </div>
+            <div class="layer">
+              <div>
+                <div class="layer-top">
+                  <span class="mono">LAYER 02</span
+                  ><span class="material-symbols-outlined">api</span>
+                </div>
+                <h4>REST API &amp; Routing</h4>
+                <p>
+                  Django REST Framework ViewSets paired with custom permission
+                  classes: <code>IsProjectAdmin</code>,
+                  <code>IsQAVerifier</code>, and JWT auth.
+                </p>
+              </div>
+              <div class="foot mono">DRF Serializers • JWT Auth</div>
+            </div>
+            <div class="layer">
+              <div>
+                <div class="layer-top">
+                  <span class="mono">LAYER 03</span
+                  ><span class="material-symbols-outlined">memory</span>
+                </div>
+                <h4>Business Logic &amp; ORM</h4>
+                <p>
+                  Atomic transactional service layers governing sprint velocity,
+                  state machine transitions, signals, and verification rules.
+                </p>
+              </div>
+              <div class="foot mono">Django ORM • Signals • MVT</div>
+            </div>
+            <div class="layer">
+              <div>
+                <div class="layer-top">
+                  <span class="mono">LAYER 04</span
+                  ><span class="material-symbols-outlined">database</span>
+                </div>
+                <h4>MySQL 8.0 Engine</h4>
+                <p>
+                  Strict relational schema with foreign key constraints,
+                  composite indexes for sprint queries, and immutable change
+                  audit tables.
+                </p>
+              </div>
+              <div class="foot mono">ACID • InnoDB • Foreign Keys</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ DEMO SANDBOX ============ -->
+      <section class="sandbox" id="demo">
+        <div class="container">
+          <div class="sandbox-box">
+            <div>
+              <span class="tier" style="margin: 0"
+                ><span class="material-symbols-outlined">school</span>Academic
+                Evaluation Sandbox</span
+              >
+              <h3>Experience the Pre-Loaded Sandbox</h3>
+              <p>
+                The platform contains 120 pre-populated issues across 3 sprint
+                milestones with realistic bug logs, burndown graphs, and active
+                role profiles for immediate presentation and review.
+              </p>
+            </div>
+            <div class="sandbox-actions">
+              <a class="btn btn-primary btn-lg" href="index.html"
+                ><span class="material-symbols-outlined" style="font-size: 18px"
+                  >play_arrow</span
+                >Launch Live Demo Session</a
+              >
+              <a class="btn btn-outline btn-lg" href="#"
+                ><span class="material-symbols-outlined" style="font-size: 18px"
+                  >download</span
+                >Viva Presentation Deck</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BOTTOM CTA ============ -->
+      <section class="cta">
+        <div class="container">
+          <h2>Ready to initialize your workspace?</h2>
+          <p>
+            Sign up to initialize a clean project or authenticate into an
+            existing workspace using your assigned student or team credentials.
+          </p>
+          <div class="btns">
+            <a class="btn btn-primary btn-lg" href="index.html"
+              >Register Workspace</a
+            >
+            <a class="btn btn-outline btn-lg" href="index.html"
+              >Sign In to Account</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer" id="documentation">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-logo">
+              <i><span class="material-symbols-outlined">rocket_launch</span></i
+              >AeroTrack
+            </div>
+            <p>
+              Unified Project Management &amp; Issue Tracking System. Engineered
+              as a College Capstone Project.
+            </p>
+            <div class="mono" style="font-size: 0.72rem; color: var(--outline)">
+              Django 5.0 • MySQL 8.0 • DRF
+            </div>
+          </div>
+          <div>
+            <h5>Product Modules</h5>
+            <ul>
+              <li><a href="#features">Role-Based Access Control</a></li>
+              <li><a href="#features">Sprint &amp; Backlog Matrix</a></li>
+              <li><a href="#features">Dual-Gate QA Verification</a></li>
+              <li><a href="#features">Executive Burndown Charts</a></li>
+              <li><a href="#features">Client Acceptance Hub</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5>Academic &amp; API</h5>
+            <ul>
+              <li><a href="#architecture">MVT Architecture Spec</a></li>
+              <li><a href="#documentation">DRF OpenAPI Documentation</a></li>
+              <li><a href="#documentation">MySQL Schema ER Diagram</a></li>
+              <li>
+                <a href="#documentation">Project Report &amp; Viva Deck</a>
+              </li>
+              <li><a href="#demo">Demo Seed Data Generator</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5>Governance &amp; Rights</h5>
+            <p>
+              Released under the MIT License for educational and academic
+              evaluation purposes.
+            </p>
+            <span class="tag sq" style="padding: 0.25rem 0.5rem"
+              ><span class="material-symbols-outlined" style="font-size: 14px"
+                >terminal</span
+              >DRF REST API v1.0</span
+            >
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div>
+            © 2026 AeroTrack Engineering Team. College Final-Year Project.
+          </div>
+          <div>
+            <a href="#">Privacy Policy</a><a href="#">System Status</a
+            ><a href="#">Academic Credits</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      /* Role tab switcher */
+      function switchRole(key) {
+        document
+          .querySelectorAll(".role-panel")
+          .forEach((p) => p.classList.remove("show"));
+        document.getElementById("role-panel-" + key).classList.add("show");
+        document
+          .querySelectorAll(".role-btn")
+          .forEach((b) => b.classList.toggle("active", b.dataset.role === key));
+      }
+      /* Highlight nav link of the section in view */
+      const links = document.querySelectorAll(
+        '.nav-pill a[href^="#"]:not(.demo-link)',
+      );
+      const sections = [...links]
+        .map((a) => document.querySelector(a.getAttribute("href")))
+        .filter(Boolean);
+      window.addEventListener("scroll", () => {
+        let cur = sections[0];
+        sections.forEach((s) => {
+          if (s.getBoundingClientRect().top < 140) cur = s;
+        });
+        links.forEach((a) =>
+          a.classList.toggle("active", a.getAttribute("href") === "#" + cur.id),
+        );
+      });
+    </script>
+  </body>
+</html>

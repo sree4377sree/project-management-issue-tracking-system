@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sprint Board | ProjectFlow</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration verbatim -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#87d1ec",
+            "primary-container": "#2178c3",
+            "on-secondary-fixed-variant": "#004e60",
+            "on-surface-variant": "#414751",
+            "inverse-on-surface": "#eef0ff",
+            "on-secondary": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-primary-container": "#fdfcff",
+            "on-secondary-container": "#00667e",
+            "outline": "#717782",
+            "surface-container-high": "#e2e7ff",
+            "tertiary-fixed": "#ebe2c8",
+            "secondary-container": "#98e2fd",
+            "surface-container-low": "#f2f3ff",
+            "outline-variant": "#c0c7d3",
+            "surface-dim": "#d2d9f4",
+            "primary": "#005ea1",
+            "on-error": "#ffffff",
+            "on-tertiary-container": "#fffbff",
+            "secondary-fixed": "#b7eaff",
+            "background": "#faf8ff",
+            "primary-fixed": "#d2e4ff",
+            "tertiary-container": "#7b745e",
+            "tertiary": "#615c47",
+            "on-tertiary-fixed": "#1f1c0b",
+            "surface-container-highest": "#dae2fd",
+            "inverse-surface": "#283044",
+            "on-tertiary-fixed-variant": "#4c4733",
+            "on-background": "#131b2e",
+            "secondary": "#02677f",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#001d37",
+            "surface-variant": "#dae2fd",
+            "inverse-primary": "#9fcaff",
+            "surface-container": "#eaedff",
+            "surface-container-lowest": "#ffffff",
+            "on-primary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "surface-bright": "#faf8ff",
+            "surface": "#faf8ff",
+            "surface-tint": "#0061a5",
+            "tertiary-fixed-dim": "#cec6ad",
+            "on-secondary-fixed": "#001f28",
+            "on-surface": "#131b2e",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#00497e",
+            "primary-fixed-dim": "#9fcaff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin-sm": "1rem",
+            "margin-lg": "2rem",
+            "space-md": "0.75rem",
+            "space-lg": "1.25rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "gutter-sm": "0.5rem",
+            "gutter-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "label-md": ["JetBrains Mono"],
+            "headline-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-xl-mobile": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-xl": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "label-sm": ["JetBrains Mono"],
+            "badge-text": ["Inter"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "headline-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "headline-xl-mobile": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-xl": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+            "badge-text": ["11px", { "lineHeight": "14px", "fontWeight": "600" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 18px;
+      line-height: 1;
+      display: inline-block;
+      text-transform: none;
+      letter-spacing: normal;
+      word-wrap: normal;
+      white-space: nowrap;
+      direction: ltr;
+      -webkit-font-smoothing: antialiased;
+    }
+    summary { list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    /* Custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased overflow-hidden select-none">
+<!-- ========================================================================= -->
+<!-- 1. TOP GLOBAL NAVIGATION                                                  -->
+<!-- ========================================================================= -->
+<header class="flex justify-between items-center px-4 w-full h-12 border-b border-outline-variant dark:border-outline fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest dark:bg-inverse-surface">
+<!-- Left Section: Monogram + Product Name + Links -->
+<div class="flex items-center space-x-6">
+{% include 'partials/brand.html' %}
+<!-- Navigation Links -->
+<nav class="hidden md:flex items-center space-x-1 h-12">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low px-3 h-full flex items-center text-body-md font-body-md transition-colors duration-150" href="{% url 'projects' %}">Projects</a>
+<a class="text-primary dark:text-inverse-primary border-b-2 border-primary font-semibold px-3 h-full flex items-center text-body-md font-body-md" href="{% url 'sprint_board' %}">Issues</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low px-3 h-full flex items-center text-body-md font-body-md transition-colors duration-150" href="{% url 'dashboard' %}">Dashboards</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-container-low px-3 h-full flex items-center text-body-md font-body-md transition-colors duration-150" href="{% url 'tasks' %}">Tasks</a>
+</nav>
+</div>
+<!-- Center/Left Search Box -->
+<div class="flex-1 max-w-md mx-4 hidden lg:block">
+<form action="{% url 'search' %}" method="get" class="relative flex items-center" role="search">
+<span class="material-symbols-outlined absolute left-2.5 text-outline text-[18px]">search</span>
+<input id="quick-search" name="q" value="{{ query }}" class="w-full bg-surface-container-low border border-outline-variant rounded-lg pl-8 pr-12 py-1 text-body-sm font-body-sm text-on-surface placeholder-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Search issues, code, boards... (Press /)" type="search" aria-label="Search projects, tasks, and issues"/>
+<span class="absolute right-2 px-1.5 py-0.5 border border-outline-variant rounded bg-surface-container-lowest text-label-sm font-label-sm text-outline">/</span>
+</form>
+</div>
+<!-- Right Controls -->
+<div class="flex items-center space-x-3">
+<!-- Project Manager Filter -->
+<details class="dropdown relative hidden sm:block">
+<summary class="flex items-center space-x-1.5 bg-surface-container-low border border-outline-variant px-2.5 py-1 rounded-lg cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-label-sm font-label-sm text-on-surface font-medium max-w-[120px] truncate">{{ selected_manager_name|default:"Project Managers" }}</span>
+<span class="material-symbols-outlined text-[16px] text-outline">expand_more</span>
+</summary>
+<div class="absolute right-0 mt-1 w-60 bg-surface-container-lowest border border-outline-variant rounded-lg shadow-xl z-50 py-1">
+<p class="px-3 py-1.5 text-label-sm font-label-sm text-outline uppercase tracking-wider">Filter by manager</p>
+<a href="{% url 'sprint_board' %}{% if filter_query %}?{{ filter_query }}{% endif %}" class="flex items-center justify-between px-3 py-1.5 text-body-sm hover:bg-surface-container-low {% if not selected_manager %}text-primary font-semibold{% endif %}">
+  <span>All managers</span>
+  {% if not selected_manager %}<span class="material-symbols-outlined text-[16px]">check</span>{% endif %}
+</a>
+{% for manager in managers %}
+<a href="{% url 'sprint_board' %}?manager={{ manager.user_id }}{% if filter_query %}&{{ filter_query }}{% endif %}" class="flex items-center justify-between px-3 py-1.5 text-body-sm hover:bg-surface-container-low {% if selected_manager == manager.user_id|stringformat:'s' %}text-primary font-semibold{% endif %}">
+  <span class="truncate">{{ manager.full_name }}</span>
+  {% if selected_manager == manager.user_id|stringformat:'s' %}<span class="material-symbols-outlined text-[16px]">check</span>{% endif %}
+</a>
+{% empty %}
+<p class="px-3 py-2 text-body-sm text-outline">No project managers found.</p>
+{% endfor %}
+</div>
+</details>
+<a id="create-issue-btn" href="{% url 'create_issue' %}" class="bg-primary text-on-primary hover:bg-primary-container px-3.5 py-1 rounded-lg text-body-sm font-body-sm font-semibold flex items-center space-x-1 shadow-sm transition-all duration-150 active:scale-95">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Create Issue</span>
+</a>
+<div class="flex items-center space-x-1 text-on-surface-variant">
+<!-- Notifications -->
+<details class="dropdown relative">
+<summary class="relative p-1.5 rounded-lg hover:bg-surface-container-low transition-colors duration-150 cursor-pointer" title="Notifications">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+{% if high_priority_issues %}<span class="absolute top-1 right-1 min-w-[14px] h-[14px] px-0.5 rounded-full bg-error text-white text-[9px] leading-[14px] text-center font-bold">{{ high_priority_issues|length }}</span>{% endif %}
+</summary>
+<div class="absolute right-0 mt-1 w-80 bg-surface-container-lowest border border-outline-variant rounded-lg shadow-xl z-50 overflow-hidden">
+<div class="px-3 py-2 border-b border-outline-variant flex items-center justify-between">
+  <span class="text-label-md font-label-md font-semibold text-on-surface">Notifications</span>
+  <span class="text-[10px] text-outline">High priority</span>
+</div>
+{% for issue in high_priority_issues %}
+<a href="{% url 'issue_detail' issue.issue_id %}" class="block px-3 py-2 border-b border-outline-variant/50 hover:bg-surface-container-low transition-colors">
+  <div class="flex items-center justify-between gap-2">
+    <span class="text-body-sm font-semibold text-on-surface truncate">{{ issue.issue_title }}</span>
+    <span class="text-[10px] text-primary font-bold whitespace-nowrap">ISS-{{ issue.issue_id }}</span>
+  </div>
+  <p class="text-[11px] text-outline mt-0.5 truncate">{{ issue.project.project_name }} · {{ issue.status }} · {{ issue.priority }}</p>
+</a>
+{% empty %}
+<p class="px-3 py-6 text-body-sm text-outline text-center">No high priority issues.</p>
+{% endfor %}
+<a href="{% url 'sprint_board' %}" class="block px-3 py-2 text-center text-body-sm text-primary font-semibold hover:bg-surface-container-low">View sprint board</a>
+</div>
+</details>
+{% if request.session.user_id %}
+<a href="{% url 'logout' %}" class="px-2 py-1 rounded-lg hover:bg-surface-container-low text-body-sm font-medium" title="Sign out">Sign Out</a>
+<a href="#" class="p-1.5 rounded-lg hover:bg-surface-container-low transition-colors duration-150" title="{{ request.session.user_name|default:'Account' }}">
+<span class="material-symbols-outlined text-[20px]">account_circle</span>
+</a>
+{% else %}
+<a href="{% url 'login' %}" class="px-2 py-1 rounded-lg bg-primary text-on-primary hover:bg-primary-container text-body-sm font-semibold">Sign In</a>
+{% endif %}
+</div>
+</div>
+</header>
+<!-- ========================================================================= -->
+<!-- 2. PERSISTENT SIDEBAR                                                     -->
+<!-- ========================================================================= -->
+<aside class="fixed left-0 top-12 bottom-0 w-60 flex flex-col justify-between p-3 border-r border-outline-variant dark:border-outline z-40 bg-surface-container-low dark:bg-inverse-surface">
+<div class="flex flex-col space-y-3">
+<!-- Project Identifier Header -->
+<div class="flex items-center space-x-2.5 px-2 py-1.5 border border-outline-variant rounded-lg bg-surface-container-lowest">
+<div class="w-7 h-7 rounded bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold text-headline-md">
+<span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="text-headline-md font-headline-md text-on-surface dark:text-inverse-on-surface font-semibold truncate leading-tight">{{ current_project.project_name|default:"No project" }}</span>
+<span class="text-label-sm font-label-sm text-outline truncate">Software Project</span>
+</div>
+</div>
+<!-- Quick CTA -->
+<a href="{% url 'create_sprint' %}{% if current_project %}?project={{ current_project.project_id }}{% endif %}" class="w-full flex items-center justify-center space-x-1.5 bg-surface-container-lowest hover:bg-surface-container-high border border-outline-variant text-primary py-1.5 px-2 rounded-lg text-body-sm font-body-sm font-medium transition-colors duration-150">
+<span class="material-symbols-outlined text-[16px]">add_circle</span>
+<span>Create Sprint</span>
+</a>
+<!-- Navigation Tabs -->
+<nav class="flex flex-col space-y-1">
+<a class="flex items-center space-x-3 px-3 py-1.5 text-on-surface-variant dark:text-surface-variant rounded-lg hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="{% url 'dashboard' %}">
+<span class="material-symbols-outlined text-[18px]">dashboard</span>
+<span class="text-label-md font-label-md">Summary</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-1.5 bg-surface-container-high dark:bg-surface-container-highest text-primary dark:text-inverse-primary font-semibold rounded-lg" href="{% url 'sprint_board' %}">
+<span class="material-symbols-outlined text-[18px]">view_kanban</span>
+<span class="text-label-md font-label-md">Sprint Board</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-1.5 text-on-surface-variant dark:text-surface-variant rounded-lg hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="{% url 'tasks' %}">
+<span class="material-symbols-outlined text-[18px]">list_alt</span>
+<span class="text-label-md font-label-md">Tasks Board</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-1.5 text-on-surface-variant dark:text-surface-variant rounded-lg hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="{% url 'projects' %}">
+<span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+<span class="text-label-md font-label-md">Projects</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-1.5 text-on-surface-variant dark:text-surface-variant rounded-lg hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="{% url 'admin_dashboard' %}">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+<span class="text-label-md font-label-md">Admin Portal</span>
+</a>
+</nav>
+</div>
+<div class="border-t border-outline-variant pt-2 flex flex-col space-y-1">
+<a class="flex items-center space-x-3 px-3 py-1.5 text-on-surface-variant rounded-lg hover:bg-surface-container text-label-md font-label-md transition-colors duration-150" href="{% url 'home' %}">
+<span class="material-symbols-outlined text-[18px]">home</span>
+<span>Home Page</span>
+</a>
+</div>
+</aside>
+<!-- ========================================================================= -->
+<!-- 3. MAIN WORKSPACE / SPRINT BOARD CANVAS                                   -->
+<!-- ========================================================================= -->
+<main class="ml-60 pt-12 h-screen flex flex-col bg-surface overflow-hidden">
+<!-- Top Context & Sprint Control Bar -->
+<section class="border-b border-outline-variant bg-surface-container-lowest px-6 py-3 flex-shrink-0">
+{% if messages %}
+  <div class="mb-3 space-y-1.5">
+    {% for message in messages %}
+      <div class="px-3 py-1.5 rounded-lg text-body-sm font-medium {% if message.tags == 'error' %}bg-error-container text-on-error-container{% else %}bg-secondary-container text-on-secondary-container{% endif %}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+<div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+<div class="flex flex-col">
+<div class="flex items-center space-x-2 text-body-sm font-body-sm text-outline">
+<span>Projects</span>
+<span class="text-outline-variant">/</span>
+{% if current_project %}
+<a href="{% url 'project_detail' current_project.project_id %}" class="text-primary hover:underline">{{ current_project.project_name }}</a>
+{% else %}
+<span class="text-primary">No project</span>
+{% endif %}
+<span class="text-outline-variant">/</span>
+<span>Sprints</span>
+<span class="text-outline-variant">/</span>
+<span class="text-on-surface font-medium">{{ active_sprint.name|default:"No active sprint" }}</span>
+</div>
+<div class="flex items-center space-x-3 mt-1 flex-wrap">
+<h1 class="text-headline-xl font-headline-xl text-on-surface font-semibold tracking-tight">{{ active_sprint.name|default:"Sprint Board" }}</h1>
+{% if active_sprint %}
+  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-badge-text font-badge-text bg-secondary-container text-on-secondary-container">Active</span>
+  {% if active_sprint.start_date or active_sprint.end_date %}
+    <span class="text-body-sm font-body-sm text-on-surface-variant font-medium">
+      {{ active_sprint.start_date|date:"M d"|default:"—" }} - {{ active_sprint.end_date|date:"M d"|default:"—" }}
+    </span>
+  {% endif %}
+  {% if days_remaining is not None %}
+    <span class="inline-flex items-center px-2 py-0.5 rounded text-badge-text font-badge-text {% if days_remaining < 0 %}bg-error-container text-on-error-container{% else %}bg-tertiary-fixed text-on-tertiary-fixed{% endif %} font-semibold">
+      <span class="material-symbols-outlined text-[13px] mr-1">schedule</span>
+      {% if days_remaining < 0 %}{{ days_remaining|slice:"1:" }} days overdue{% else %}{{ days_remaining }} day{{ days_remaining|pluralize }} remaining{% endif %}
+    </span>
+  {% endif %}
+{% else %}
+  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-badge-text font-badge-text bg-surface-container-high text-on-surface-variant">No Sprint</span>
+  <a href="{% url 'create_sprint' %}" class="text-body-sm text-primary font-semibold hover:underline">Create a sprint →</a>
+{% endif %}
+</div>
+</div>
+<!-- Sprint Action Buttons -->
+<div class="flex items-center space-x-2">
+<button id="share-btn" type="button" class="bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low text-on-surface px-3 py-1.5 rounded-lg text-body-sm font-body-sm font-medium flex items-center space-x-1.5 shadow-sm transition-all duration-150">
+<span class="material-symbols-outlined text-[16px]">share</span>
+<span>Share</span>
+</button>
+{% if active_sprint %}
+<form method="post" action="{% url 'complete_sprint' active_sprint.sprint_id %}" class="m-0" onsubmit="return confirm('Complete this sprint? The board will keep its issues, but the sprint will be marked completed.');">
+  {% csrf_token %}
+  <button type="submit" class="bg-primary text-on-primary hover:bg-primary-container px-3.5 py-1.5 rounded-lg text-body-sm font-body-sm font-semibold flex items-center space-x-1.5 shadow-sm transition-all duration-150">
+  <span class="material-symbols-outlined text-[16px]">check_circle</span>
+  <span>Complete Sprint</span>
+  </button>
+</form>
+{% else %}
+<button type="button" disabled class="bg-surface-container-high text-outline px-3.5 py-1.5 rounded-lg text-body-sm font-body-sm font-semibold flex items-center space-x-1.5 cursor-not-allowed opacity-70">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Complete Sprint</span>
+</button>
+{% endif %}
+</div>
+</div>
+<!-- Quick Filter Bar -->
+<form id="board-filter" method="get" action="{% url 'sprint_board' %}" class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-outline-variant/60">
+<div class="flex flex-wrap items-center gap-2">
+<!-- Filter Search -->
+<div class="relative w-48">
+<span class="material-symbols-outlined absolute left-2 text-outline text-[16px]">filter_list</span>
+<input id="filter-search" name="q" value="{{ query }}" class="w-full bg-surface-container-low border border-outline-variant rounded-lg pl-7 pr-2 py-1 text-body-sm font-body-sm text-on-surface placeholder-on-surface-variant focus:outline-none focus:border-primary text-xs" placeholder="Filter board..." type="search" aria-label="Filter issues on the board"/>
+</div>
+<select name="assignee" aria-label="Filter by assignee" class="bg-surface-container-low border border-outline-variant rounded-lg py-1 pl-2 pr-7 text-xs text-on-surface focus:outline-none focus:border-primary" onchange="this.form.submit()">
+<option value="">All Assignees</option>
+<option value="unassigned" {% if selected_assignee == 'unassigned' %}selected{% endif %}>Unassigned</option>
+{% for user in users %}
+<option value="{{ user.user_id }}" {% if selected_assignee == user.user_id|stringformat:'s' %}selected{% endif %}>{{ user.full_name }}</option>
+{% endfor %}
+</select>
+<select name="priority" aria-label="Filter by priority" class="bg-surface-container-low border border-outline-variant rounded-lg py-1 pl-2 pr-7 text-xs text-on-surface focus:outline-none focus:border-primary" onchange="this.form.submit()">
+<option value="">All Priorities</option>
+{% for value, label in priorities %}
+<option value="{{ value }}" {% if selected_priority == value %}selected{% endif %}>{{ label }}</option>
+{% endfor %}
+</select>
+<select name="project" aria-label="Filter by project" class="bg-surface-container-low border border-outline-variant rounded-lg py-1 pl-2 pr-7 text-xs text-on-surface focus:outline-none focus:border-primary" onchange="this.form.submit()">
+<option value="">All Projects</option>
+{% for project in projects %}
+<option value="{{ project.project_id }}" {% if selected_project == project.project_id|stringformat:'s' %}selected{% endif %}>{{ project.project_name }}</option>
+{% endfor %}
+</select>
+<button type="submit" class="bg-surface-container-high hover:bg-surface-container-highest text-primary border border-primary/20 px-2.5 py-1 rounded-lg text-label-sm font-label-sm font-semibold transition-colors">Apply</button>
+{% if filters_active %}
+<a href="{% url 'sprint_board' %}" class="text-body-sm text-primary hover:underline text-xs px-1.5">Clear filters</a>
+{% endif %}
+</div>
+<div class="flex items-center gap-2">
+{% if selected_manager_name %}<span class="text-label-sm font-label-sm text-outline">Manager: {{ selected_manager_name }}</span>{% endif %}
+<span class="text-label-sm font-label-sm text-outline">{{ total_issues }} issue{{ total_issues|pluralize }}</span>
+</div>
+</form>
+</section>
+<!-- Kanban Canvas + Detail Drawer Layout -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Kanban Grid -->
+<div class="flex-1 flex overflow-x-auto p-4 space-x-3.5 items-start h-full" id="kanban-board">
+<!-- COLUMN 1: TO DO -->
+<div class="w-72 flex-shrink-0 flex flex-col max-h-full bg-surface-container-low/60 rounded-xl border border-outline-variant column" data-status="TODO">
+<div class="p-2.5 flex items-center justify-between border-b border-outline-variant/70">
+<div class="flex items-center space-x-2">
+<span class="text-body-sm font-body-sm font-bold text-on-surface uppercase tracking-wider">TO DO</span>
+<span class="px-2 py-0.5 rounded-full text-badge-text font-badge-text bg-surface-container-highest text-on-surface font-semibold col-count">{{ open_issues|length }}</span>
+</div>
+</div>
+<div class="p-2 overflow-y-auto space-y-2.5 flex-1 cards-container">
+{% for issue in open_issues %}
+  {% include 'sprint_board_card.html' with issue=issue %}
+{% empty %}
+  <p class="text-xs text-outline text-center py-6">No open issues match these filters.</p>
+{% endfor %}
+</div>
+</div>
+
+<!-- COLUMN 2: IN PROGRESS -->
+<div class="w-72 flex-shrink-0 flex flex-col max-h-full bg-surface-container-low/60 rounded-xl border border-outline-variant column" data-status="IN_PROGRESS">
+<div class="p-2.5 flex items-center justify-between border-b border-outline-variant/70">
+<div class="flex items-center space-x-2">
+<span class="text-body-sm font-body-sm font-bold text-primary uppercase tracking-wider">IN PROGRESS</span>
+<span class="px-2 py-0.5 rounded-full text-badge-text font-badge-text bg-secondary-container text-on-secondary-container font-semibold col-count">{{ in_progress_issues|length }}</span>
+</div>
+</div>
+<div class="p-2 overflow-y-auto space-y-2.5 flex-1 cards-container">
+{% for issue in in_progress_issues %}
+  {% include 'sprint_board_card.html' with issue=issue %}
+{% empty %}
+  <p class="text-xs text-outline text-center py-6">No issues in progress.</p>
+{% endfor %}
+</div>
+</div>
+
+<!-- COLUMN 3: RESOLVED -->
+<div class="w-72 flex-shrink-0 flex flex-col max-h-full bg-surface-container-low/60 rounded-xl border border-outline-variant column" data-status="RESOLVED">
+<div class="p-2.5 flex items-center justify-between border-b border-outline-variant/70">
+<div class="flex items-center space-x-2">
+<span class="text-body-sm font-body-sm font-bold text-secondary uppercase tracking-wider">RESOLVED</span>
+<span class="px-2 py-0.5 rounded-full text-badge-text font-badge-text bg-surface-container-highest text-on-surface font-semibold col-count">{{ resolved_issues|length }}</span>
+</div>
+</div>
+<div class="p-2 overflow-y-auto space-y-2.5 flex-1 cards-container">
+{% for issue in resolved_issues %}
+  {% include 'sprint_board_card.html' with issue=issue %}
+{% empty %}
+  <p class="text-xs text-outline text-center py-6">No resolved issues.</p>
+{% endfor %}
+</div>
+</div>
+
+<!-- COLUMN 4: CLOSED -->
+<div class="w-72 flex-shrink-0 flex flex-col max-h-full bg-surface-container-low/60 rounded-xl border border-outline-variant column" data-status="CLOSED">
+<div class="p-2.5 flex items-center justify-between border-b border-outline-variant/70">
+<div class="flex items-center space-x-2">
+<span class="text-body-sm font-body-sm font-bold text-outline uppercase tracking-wider">CLOSED</span>
+<span class="px-2 py-0.5 rounded-full text-badge-text font-badge-text bg-secondary-fixed text-on-secondary-fixed font-semibold col-count">{{ closed_issues|length }}</span>
+</div>
+</div>
+<div class="p-2 overflow-y-auto space-y-2.5 flex-1 cards-container">
+{% for issue in closed_issues %}
+  {% include 'sprint_board_card.html' with issue=issue %}
+{% empty %}
+  <p class="text-xs text-outline text-center py-6">No closed issues.</p>
+{% endfor %}
+</div>
+</div>
+</div>
+
+<!-- SLIDE-OUT DETAIL DRAWER -->
+<aside id="issue-drawer" class="w-[440px] flex-shrink-0 bg-surface-container-lowest border-l border-outline-variant h-full flex flex-col z-20 shadow-xl overflow-hidden transition-all duration-200">
+<div class="p-4 border-b border-outline-variant flex items-center justify-between bg-surface-container-low/40">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">bookmark</span>
+<span id="drawer-issue-key" class="text-label-md font-label-md text-primary font-bold">{% if first_issue %}ISS-{{ first_issue.issue_id }}{% else %}—{% endif %}</span>
+<span class="text-outline">/</span>
+<span id="drawer-issue-project" class="text-body-sm font-body-sm text-outline truncate max-w-[150px]">{% if first_issue %}{{ first_issue.project.project_name }}{% else %}No issue selected{% endif %}</span>
+</div>
+<div class="flex items-center space-x-1">
+<button id="close-drawer-btn" class="p-1 rounded hover:bg-surface-container text-outline hover:text-on-surface" title="Close Panel">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-4">
+<div>
+<h2 id="drawer-issue-title" class="text-headline-lg font-headline-lg text-on-surface font-semibold leading-tight mb-3">
+{% if first_issue %}{{ first_issue.issue_title }}{% else %}No issues on the board yet{% endif %}
+</h2>
+<div class="flex items-center space-x-3">
+<button id="drawer-status-text" class="bg-secondary-container text-on-secondary-container px-3 py-1.5 rounded-lg text-body-sm font-body-sm font-bold flex items-center space-x-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>{% if first_issue %}{{ first_issue.status }}{% else %}—{% endif %}</span>
+</button>
+</div>
+</div>
+
+<div class="bg-surface-container-low/50 rounded-xl p-3.5 border border-outline-variant/60 space-y-2.5">
+<div class="grid grid-cols-3 items-center text-body-sm">
+<span class="text-outline text-xs">Assignee</span>
+<div class="col-span-2 font-medium text-on-surface text-xs" id="drawer-assignee-text">{% if first_issue %}{{ first_issue.assigned_to.full_name|default:"Unassigned" }}{% else %}—{% endif %}</div>
+</div>
+<div class="grid grid-cols-3 items-center text-body-sm">
+<span class="text-outline text-xs">Priority</span>
+<div class="col-span-2 font-semibold text-error text-xs" id="drawer-priority-text">{% if first_issue %}{{ first_issue.priority }}{% else %}—{% endif %}</div>
+</div>
+<div class="grid grid-cols-3 items-center text-body-sm">
+<span class="text-outline text-xs">Project</span>
+<div class="col-span-2 font-medium text-on-surface text-xs" id="drawer-project-text">{% if first_issue %}{{ first_issue.project.project_name }}{% else %}—{% endif %}</div>
+</div>
+</div>
+
+<div class="space-y-2">
+<h4 class="text-body-sm font-bold text-on-surface uppercase tracking-wider text-xs">Description</h4>
+<div class="text-body-md text-on-surface-variant bg-surface-container-lowest border border-outline-variant/70 p-3 rounded-lg text-xs leading-relaxed space-y-2">
+<p id="drawer-description-text">{% if first_issue %}{{ first_issue.description|default:"No description provided." }}{% else %}Create an issue to get started.{% endif %}</p>
+</div>
+</div>
+
+{% if first_issue %}
+<a id="drawer-open-link" href="{% url 'issue_detail' first_issue.issue_id %}" class="inline-flex items-center space-x-1.5 bg-primary text-on-primary hover:bg-primary-container px-3 py-1.5 rounded-lg text-body-sm font-semibold">
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+<span>Open full issue</span>
+</a>
+{% endif %}
+</div>
+</aside>
+</div>
+</main>
+
+<div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-4 py-2 rounded-lg shadow-xl text-body-sm z-[100]"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const cards = document.querySelectorAll('.issue-card');
+  const drawer = document.getElementById('issue-drawer');
+  const drawerKey = document.getElementById('drawer-issue-key');
+  const drawerProject = document.getElementById('drawer-issue-project');
+  const drawerTitle = document.getElementById('drawer-issue-title');
+  const drawerStatus = document.getElementById('drawer-status-text');
+  const drawerAssignee = document.getElementById('drawer-assignee-text');
+  const drawerPriority = document.getElementById('drawer-priority-text');
+  const drawerProjectText = document.getElementById('drawer-project-text');
+  const drawerDescription = document.getElementById('drawer-description-text');
+  const drawerOpenLink = document.getElementById('drawer-open-link');
+
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.remove('hidden');
+    clearTimeout(window.__pfToast);
+    window.__pfToast = setTimeout(() => toast.classList.add('hidden'), 2600);
+  }
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      cards.forEach(c => c.classList.remove('ring-2', 'ring-primary', 'bg-tertiary-fixed/20'));
+      card.classList.add('ring-2', 'ring-primary', 'bg-tertiary-fixed/20');
+      if (drawer.classList.contains('hidden')) drawer.classList.remove('hidden');
+
+      const statusText = drawerStatus?.querySelector('span:last-child');
+      if (drawerKey && card.dataset.key) drawerKey.textContent = card.dataset.key;
+      if (drawerTitle && card.dataset.title) drawerTitle.textContent = card.dataset.title;
+      if (drawerProject && card.dataset.project) drawerProject.textContent = card.dataset.project;
+      if (drawerAssignee) drawerAssignee.textContent = card.dataset.assignee || 'Unassigned';
+      if (drawerPriority) drawerPriority.textContent = card.dataset.priority || 'Medium';
+      if (drawerProjectText) drawerProjectText.textContent = card.dataset.project || '—';
+      if (drawerDescription) drawerDescription.textContent = card.dataset.description || 'No description provided.';
+      if (statusText && card.dataset.status) statusText.textContent = card.dataset.status;
+      if (drawerOpenLink && card.dataset.url) drawerOpenLink.setAttribute('href', card.dataset.url);
+    });
+  });
+
+  const closeBtn = document.getElementById('close-drawer-btn');
+  if (closeBtn && drawer) {
+    closeBtn.addEventListener('click', () => drawer.classList.add('hidden'));
+  }
+
+  const shareBtn = document.getElementById('share-btn');
+  if (shareBtn) {
+    shareBtn.addEventListener('click', async () => {
+      const url = window.location.href;
+      try {
+        if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+          await navigator.share({ title: document.title, url });
+        } else if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(url);
+          showToast('Board link copied to clipboard');
+        } else {
+          window.prompt('Copy this board link:', url);
+        }
+      } catch (error) {
+        if (error && error.name !== 'AbortError') window.prompt('Copy this board link:', url);
+      }
+    });
+  }
+
+  const quickSearch = document.getElementById('quick-search');
+  document.addEventListener('keydown', event => {
+    const tag = document.activeElement?.tagName;
+    if (event.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) {
+      event.preventDefault();
+      quickSearch?.focus();
+    }
+  });
+
+  document.querySelectorAll('details.dropdown').forEach(details => {
+    document.addEventListener('click', event => {
+      if (!details.contains(event.target)) details.removeAttribute('open');
+    });
+  });
+});
+</script>
+</body></html>

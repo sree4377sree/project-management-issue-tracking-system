@@ -5,8 +5,9 @@
 Django==6.1.2
 djangorestframework==3.18.3
 
-# Database (MySQL backend configured in settings.py)
+# Database drivers (MySQL default; PostgreSQL supported for Render/managed DBs)
 mysqlclient==2.3.0
+psycopg[binary]==3.2.9
 
 # Excel report export (dashboard.views.excel_export)
 openpyxl==3.1.5

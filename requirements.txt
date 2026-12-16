@@ -7,7 +7,7 @@ djangorestframework==3.18.3
 
 # Database drivers (MySQL default; PostgreSQL supported for Render/managed DBs)
 mysqlclient==2.3.0
-psycopg[binary]==3.2.9
+psycopg[binary]>=3.2.10,<3.4
 
 # Excel report export (dashboard.views.excel_export)
 openpyxl==3.1.5
